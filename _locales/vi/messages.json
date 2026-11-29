@@ -89,6 +89,15 @@
   "app_interface": {
     "message": "Giao diện"
   },
+  "xtranslate_website": {
+    "message": "Trang web XTranslate"
+  },
+  "sign_in_to_xtranslate": {
+    "message": "Đăng nhập vào XTranslate"
+  },
+  "open_xtranslate_account": {
+    "message": "Mở tài khoản XTranslate của tôi"
+  },
   "account_pro": {
     "message": "Tài khoản và Pro"
   },

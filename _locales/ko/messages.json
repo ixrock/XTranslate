@@ -89,6 +89,15 @@
   "app_interface": {
     "message": "인터페이스"
   },
+  "xtranslate_website": {
+    "message": "XTranslate 웹사이트"
+  },
+  "sign_in_to_xtranslate": {
+    "message": "XTranslate에 로그인"
+  },
+  "open_xtranslate_account": {
+    "message": "내 XTranslate 계정 열기"
+  },
   "account_pro": {
     "message": "계정 및 Pro"
   },

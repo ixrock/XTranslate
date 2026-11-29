@@ -89,6 +89,15 @@
   "app_interface": {
     "message": "Rozhranie"
   },
+  "xtranslate_website": {
+    "message": "Web XTranslate"
+  },
+  "sign_in_to_xtranslate": {
+    "message": "Prihlásiť sa do XTranslate"
+  },
+  "open_xtranslate_account": {
+    "message": "Otvoriť môj účet XTranslate"
+  },
   "account_pro": {
     "message": "Účet a Pro"
   },

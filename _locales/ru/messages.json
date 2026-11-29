@@ -98,6 +98,15 @@
   "app_interface": {
     "message": "Интерфейс"
   },
+  "xtranslate_website": {
+    "message": "Сайт XTranslate"
+  },
+  "sign_in_to_xtranslate": {
+    "message": "Войти в XTranslate"
+  },
+  "open_xtranslate_account": {
+    "message": "Открыть мой аккаунт XTranslate"
+  },
   "account_pro": {
     "message": "Аккаунт и Pro"
   },

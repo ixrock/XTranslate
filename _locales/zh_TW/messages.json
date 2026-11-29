@@ -89,6 +89,15 @@
   "app_interface": {
     "message": "介面"
   },
+  "xtranslate_website": {
+    "message": "XTranslate 官方網站"
+  },
+  "sign_in_to_xtranslate": {
+    "message": "登入 XTranslate"
+  },
+  "open_xtranslate_account": {
+    "message": "查看我的 XTranslate 帳戶"
+  },
   "account_pro": {
     "message": "帳戶與 Pro"
   },

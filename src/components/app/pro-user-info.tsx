@@ -5,6 +5,7 @@ import { formatTime, cssNames } from "@/utils";
 import { formatNumber, getIntlLocale, getMessage } from "@/i18n";
 import { Tooltip } from "@/components/tooltip";
 import { Button } from "@/components/button";
+import { Icon } from "@/components/icon";
 import { userStore } from "@/pro";
 import { SummaryExample } from "../popup/summary-example";
 
@@ -21,6 +22,11 @@ export function ProUserInfoRaw() {
     apiProvider,
     isProExpired,
   } = userStore;
+
+  const accountLink = <a className="pro-account-link" href={user ? apiProvider.billingPageUrl : apiProvider.loginUrl}
+    target="_blank" rel="noreferrer">
+    {getMessage(user ? "open_xtranslate_account" : "sign_in_to_xtranslate")}<Icon material="open_in_new" size={14}/>
+  </a>;
 
   const offer = !(isProActive && userStore.isPaidUser) && <div className="pro-offer">
     <p>{getMessage("pro_version_ai_summarize_feature")}</p>
@@ -92,10 +98,11 @@ export function ProUserInfoRaw() {
           </div>
         </div>
         <div className="subscription-details">{subscriptionInfoTooltip}</div>
+        {accountLink}
         {offer}
       </div>
     )
   }
 
-  return offer;
+  return <div className="ProUserInfo flex column">{accountLink}{offer}</div>;
 }

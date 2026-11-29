@@ -89,6 +89,15 @@
   "app_interface": {
     "message": "Antarmuka"
   },
+  "xtranslate_website": {
+    "message": "Situs web XTranslate"
+  },
+  "sign_in_to_xtranslate": {
+    "message": "Masuk ke XTranslate"
+  },
+  "open_xtranslate_account": {
+    "message": "Buka akun XTranslate saya"
+  },
   "account_pro": {
     "message": "Akun dan Pro"
   },

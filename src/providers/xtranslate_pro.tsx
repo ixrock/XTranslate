@@ -37,6 +37,7 @@ export class XTranslatePro extends Translator {
   override publicUrl = websiteURL;
   override apiUrl = `${websiteURL}/api`;
   public subscribePageUrl = `${websiteURL}/subscribe`;
+  public billingPageUrl = `${websiteURL}/billing`;
   public loginUrl = `${websiteURL}/api/auth/signin?callbackUrl=/billing`;
 
   private disconnectTtsStream?: () => void;

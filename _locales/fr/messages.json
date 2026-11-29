@@ -89,6 +89,15 @@
   "app_interface": {
     "message": "Interface"
   },
+  "xtranslate_website": {
+    "message": "Site de XTranslate"
+  },
+  "sign_in_to_xtranslate": {
+    "message": "Se connecter à XTranslate"
+  },
+  "open_xtranslate_account": {
+    "message": "Accéder à mon compte XTranslate"
+  },
   "account_pro": {
     "message": "Compte et Pro"
   },

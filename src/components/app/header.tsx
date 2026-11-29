@@ -1,6 +1,7 @@
 import "./header.scss";
 import React from "react";
 import { observer } from "mobx-react";
+import { websiteURL } from "@/config";
 import { getUrlParams, navigate } from "@/navigation";
 import { getLanguageName, getMessage } from "@/i18n";
 import { getTranslator } from "@/providers";
@@ -19,7 +20,11 @@ export const Header = observer(() => {
   useProLiteBannerNotification();
   return <header className="app-header">
     <div className="brand-bar">
-      <div className="brand"><img src="assets/icons/48.png" alt="" width="24" height="24"/>XTranslate
+      <div className="brand">
+        <a className="brand-home" href={websiteURL} target="_blank" rel="noreferrer"
+          aria-label={getMessage("xtranslate_website")} title={getMessage("xtranslate_website")}>
+          <img src="assets/icons/48.png" alt="" width="24" height="24"/>XTranslate
+        </a>
         <button className="pro-link" title={proTitle} aria-label={proTitle}
           onClick={() => void navigate({ page: "settings", section: "account" })}>
           {!paid && <Icon small material="auto_awesome"/>}Pro

@@ -89,6 +89,15 @@
   "app_interface": {
     "message": "Arayüz"
   },
+  "xtranslate_website": {
+    "message": "XTranslate web sitesi"
+  },
+  "sign_in_to_xtranslate": {
+    "message": "XTranslate’e giriş yap"
+  },
+  "open_xtranslate_account": {
+    "message": "XTranslate hesabımı aç"
+  },
   "account_pro": {
     "message": "Hesap ve Pro"
   },

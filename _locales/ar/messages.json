@@ -89,6 +89,15 @@
   "app_interface": {
     "message": "الواجهة"
   },
+  "xtranslate_website": {
+    "message": "موقع XTranslate"
+  },
+  "sign_in_to_xtranslate": {
+    "message": "تسجيل الدخول إلى XTranslate"
+  },
+  "open_xtranslate_account": {
+    "message": "فتح حساب XTranslate"
+  },
   "account_pro": {
     "message": "الحساب وPro"
   },

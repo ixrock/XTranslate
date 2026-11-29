@@ -89,6 +89,15 @@
   "app_interface": {
     "message": "Интерфејс"
   },
+  "xtranslate_website": {
+    "message": "Веб-сајт XTranslate"
+  },
+  "sign_in_to_xtranslate": {
+    "message": "Пријави се на XTranslate"
+  },
+  "open_xtranslate_account": {
+    "message": "Отвори мој XTranslate налог"
+  },
   "account_pro": {
     "message": "Налог и Pro"
   },

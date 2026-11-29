@@ -89,6 +89,15 @@
   "app_interface": {
     "message": "इंटरफ़ेस"
   },
+  "xtranslate_website": {
+    "message": "XTranslate की वेबसाइट"
+  },
+  "sign_in_to_xtranslate": {
+    "message": "XTranslate में साइन इन करें"
+  },
+  "open_xtranslate_account": {
+    "message": "मेरा XTranslate खाता खोलें"
+  },
   "account_pro": {
     "message": "खाता और Pro"
   },

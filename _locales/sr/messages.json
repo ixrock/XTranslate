@@ -89,6 +89,15 @@
   "app_interface": {
     "message": "Interfejs"
   },
+  "xtranslate_website": {
+    "message": "Veb-sajt XTranslate"
+  },
+  "sign_in_to_xtranslate": {
+    "message": "Prijavi se na XTranslate"
+  },
+  "open_xtranslate_account": {
+    "message": "Otvori moj XTranslate nalog"
+  },
   "account_pro": {
     "message": "Nalog i Pro"
   },

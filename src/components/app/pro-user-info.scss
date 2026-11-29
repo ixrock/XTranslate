@@ -3,6 +3,11 @@
   margin: auto;
   font-size: small;
 
+  .pro-account-link {
+    display: inline-flex; align-self: flex-start; align-items: center; gap: 4px; margin-block: 4px;
+    color: var(--theme-color-primary); text-underline-offset: 2px;
+  }
+
   .pro-status {
     &.active {
     }
