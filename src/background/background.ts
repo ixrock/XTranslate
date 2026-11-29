@@ -8,12 +8,14 @@ import "./metrics.bgc";
 import "./user.bgc";
 import "./translate-page.bgc";
 import "./selected-text.bgc";
+import { clearReaderOnClose } from "./reader.bgc";
 
 import { installOrUpdateAppActions } from "./install.bgc";
 import { initActiveTabWatcher } from "./tabs.bgc";
 import { initContextMenu } from "./contextMenu.bgc";
 import { listenProxyConnection, listenProxyRequestActions } from "./httpProxy.bgc";
 
+chrome.tabs.onRemoved.addListener(clearReaderOnClose);
 initContextMenu();
 initActiveTabWatcher();
 installOrUpdateAppActions();

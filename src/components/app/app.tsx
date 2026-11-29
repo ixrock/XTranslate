@@ -56,10 +56,7 @@ export class App extends React.Component {
       <div className="App" style={{ direction }}>
         <DisplayModeSync/>
         <Header/>
-        <div
-          className="PageContent"
-          children={Page ? <Page key={pageId === "history" ? [filter, tools].join("/") : pageId}/> : <p className="notFound">Page not found</p>}
-        />
+        <PageContent page={pageId} viewKey={[filter, tools].join("/")} Page={Page}/>
         {pageId === "translate" && <SiteTranslation/>}
         <Notifications/>
         <ExportSettingsDialog/>
@@ -67,6 +64,16 @@ export class App extends React.Component {
       </div>
     );
   }
+}
+
+function PageContent({ page, viewKey, Page }: { page: NavigationParams["page"]; viewKey: string; Page?: React.ComponentType }) {
+  const [visited, setVisited] = React.useState(page === "translate");
+  React.useEffect(() => { if (page === "translate") setVisited(true); }, [page]);
+  const Translate = pageManager.getComponents("translate").Page;
+  return <div className="PageContent">
+    {(visited || page === "translate") && <div hidden={page !== "translate"}><Translate/></div>}
+    {page !== "translate" && (Page ? <Page key={viewKey}/> : <p>Page not found</p>)}
+  </div>;
 }
 
 // Render app
