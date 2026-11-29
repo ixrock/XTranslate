@@ -1,14 +1,17 @@
 .SearchInput {
   > label {
     color: inherit;
-    background: none;
     padding: var(--theme-spacing-half);
-    transition: box-shadow 100ms;
+    border: 1px solid var(--theme-border-color);
+    border-radius: var(--theme-border-radius);
 
-    &:hover, &:focus-within {
-      border-radius: var(--theme-border-radius);
-      box-shadow: 0 0 0 1px var(--theme-border-color);
+    &:focus-within {
+      outline: 1px solid var(--theme-color-primary);
+      outline-offset: -1px;
     }
+
+    &::after { content: none; }
+    input:focus-visible { outline: none; }
 
     .Icon {
       height: var(--theme-spacing-double);
