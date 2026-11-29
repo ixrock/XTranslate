@@ -1,7 +1,7 @@
 .app-header {
   .brand-bar, .brand, .primary-nav, .primary-nav button { display: flex; align-items: center; }
   .brand-bar { gap: 8px; min-height: 48px; }
-  .brand { gap: 9px; font-size: 20px; font-weight: 700; letter-spacing: -.045em; margin-inline-end: auto; }
+  .brand { gap: 9px; font-size: 18px; font-weight: 700; letter-spacing: -.045em; margin-inline-end: auto; }
   .header-icon { display: grid; place-items: center; width: 36px; height: 36px; color: var(--theme-color-text2); }
   .header-icon:hover, .header-icon[aria-current] { background: var(--surface-soft); }
   .pro-link { display: inline-flex; align-items: center; gap: 3px; border-radius: 5px; padding: 3px 7px; font-size: 13px; letter-spacing: normal; font-weight: 650; color: var(--theme-color-primary); background: var(--surface-result); }

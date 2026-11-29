@@ -18,7 +18,7 @@ export const Header = observer(() => {
   useProLiteBannerNotification();
   return <header className="app-header">
     <div className="brand-bar">
-      <div className="brand"><img src="assets/icons/48.png" alt="" width="28" height="28"/>XTranslate
+      <div className="brand"><img src="assets/icons/48.png" alt="" width="24" height="24"/>XTranslate
         <button className="pro-link" title={proTitle} aria-label={proTitle}
           onClick={() => void navigate({ page: "settings", section: "account" })}>
           {!paid && <Icon small material="auto_awesome"/>}Pro
