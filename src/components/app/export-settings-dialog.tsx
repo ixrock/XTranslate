@@ -13,6 +13,7 @@ import { FileInput, ImportingFile } from "../input";
 import { Notifications } from "../notifications";
 import { SubTitle } from "../sub-title";
 import { FullPageHotkeyStorageModel, fullPageTranslateHotkey, popupHotkey, PopupHotkeyStorageModel, popupSkipInjectionUrls, settingsStorage, SettingsStorageModel } from "../settings/settings.storage";
+import { editLanguagePairs, getLanguagePairs } from "../select-language/language-pairs.storage";
 import { customFont, CustomFontStorageModel, themeStorage, ThemeStorageModel } from "../theme-manager/theme.storage";
 import { favoritesStorage, FavoriteStorageModel } from "../user-history/favorites.storage";
 import { pageTranslationStorage, PageTranslationStorageSettings } from "@/user-script/page-translator";
@@ -66,7 +67,8 @@ export class ExportSettingsDialog extends React.Component<ExportSettingsDialogPr
         Notifications.error(importCommonErrorMessage);
       } else {
         if (settings) {
-          settingsStorage.set(settings.data);
+          await editLanguagePairs({ replace: settings.data.languagePairs ?? [] });
+          settingsStorage.set({ ...settings.data, languagePairs: [] });
           Notifications.ok(getMessage("imported_setting_successful", { key: "settings" }));
         }
         if (theme) {
@@ -110,7 +112,7 @@ export class ExportSettingsDialog extends React.Component<ExportSettingsDialogPr
     const appSettings: ExportImportSettings = {
       appVersion: this.appVersion,
       settings: {
-        data: settingsStorage.toJS(),
+        data: { ...settingsStorage.toJS(), languagePairs: getLanguagePairs() },
       },
       theme: {
         data: themeStorage.toJS(),

@@ -2,6 +2,7 @@ import { action, IObservableArray, makeObservable } from "mobx";
 import { Hotkey } from "@/utils/parseHotkey";
 import { createStorage } from "@/storage";
 import { getTranslator, ProviderCodeName } from "@/providers";
+import type { LanguagePair } from "../select-language/language-pairs.storage";
 
 export type PopupPosition = "" /*auto*/ | "left top" | "left bottom" | "right top" | "right bottom";
 export type DisplayMode = "day" | "night" | "auto";
@@ -57,7 +58,7 @@ export const settingsStorage = createStorage("settings", {
     historySaveWordsOnly: true,
     historyPageSize: 50,
     favorites: {} as FavoritesList,
-    languagePairs: [] as [from: string, to: string][],
+    languagePairs: [] as LanguagePair[], // saved by earlier versions and included in settings backups
     popupPosition: "" as PopupPosition,
     iconPosition: {} as XIconPosition,
     customPdfViewer: false,

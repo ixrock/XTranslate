@@ -2,6 +2,7 @@
 
 import "../setup";
 import "./storage.bgc";
+import "../components/select-language/language-pairs.storage";
 import "./scripting.bgc";
 import "./history.bgc";
 import "./metrics.bgc";

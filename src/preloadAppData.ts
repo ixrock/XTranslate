@@ -5,6 +5,7 @@
 import { i18nInit } from "./i18n";
 import { createLogger, LoggerColor } from "./utils/createLogger";
 import { settingsStore } from "./components/settings/settings.storage";
+import { loadLanguagePairs } from "./components/select-language/language-pairs.storage";
 import { themeStore } from "./components/theme-manager/theme.storage";
 import { favoritesStorage } from "./components/user-history/favorites.storage";
 import { pageTranslationStorage } from "@/user-script/page-translator";
@@ -18,6 +19,7 @@ export async function preloadAppData(...extras: Promise<any>[]) {
     await Promise.all([
       i18nInit(),
       settingsStore.load(),
+      loadLanguagePairs(),
       themeStore.load(),
       favoritesStorage.load(),
       pageTranslationStorage.load(),
