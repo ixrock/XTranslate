@@ -217,7 +217,8 @@ export class Popup extends React.Component<PopupProps> {
   renderLanguagePairs() {
     const { lastParams, onPairChange } = this.props;
     if (!this.isVisible || !lastParams || !onPairChange) return;
-    return <LanguagePairs compact provider={lastParams.provider} from={lastParams.from} to={lastParams.to} onSelect={onPairChange}/>;
+    return <LanguagePairs compact provider={lastParams.provider} from={lastParams.from} to={lastParams.to}
+      translation={this.translation} onSelect={onPairChange}/>;
   }
 
   renderProviderSelectIcon(): React.ReactNode {

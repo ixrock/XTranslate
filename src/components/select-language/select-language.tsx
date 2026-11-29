@@ -4,7 +4,7 @@ import { action } from "mobx";
 import { observer } from "mobx-react";
 import { ReactSelect, ReactSelectGroup, ReactSelectOption } from "../select";
 import { cssNames } from "@/utils";
-import { getTranslator, ProviderCodeName } from "@/providers";
+import { getTranslator, type ITranslationResult, ProviderCodeName } from "@/providers";
 import { getMessage } from "@/i18n";
 import { Icon } from "../icon";
 import { FavoriteLangDirection, settingsStore } from "../settings/settings.storage";
@@ -15,6 +15,7 @@ export interface SelectLanguageProps {
   provider: ProviderCodeName;
   from: string;
   to: string;
+  translation?: ITranslationResult;
   className?: string;
   showReverseTranslation?: boolean;
   field?: "source" | "target" | "reverse";
@@ -238,7 +239,7 @@ export class SelectLanguage extends React.Component<SelectLanguageProps> {
           </>
         )}
       </div>
-      {!field && <LanguagePairs provider={provider} from={langFrom} to={langTo}
+      {!field && <LanguagePairs provider={provider} from={langFrom} to={langTo} translation={this.props.translation}
         onSelect={(sourceLang, targetLang) => this.onChange({ sourceLang, targetLang })}/>}
     </>;
   }

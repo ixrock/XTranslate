@@ -323,7 +323,7 @@ export class InputTranslation extends React.Component {
     const { provider, from, to, text } = this.params;
     const canTranslate = Boolean(text.trim());
     return <main className="InputTranslation">
-      <SelectLanguage provider={provider} from={from} to={to} onChange={({ langFrom, langTo }) => {
+      <SelectLanguage provider={provider} from={from} to={to} translation={this.translation} onChange={({ langFrom, langTo }) => {
         this.update({ from: langFrom, to: langTo });
         if (provider === settingsStore.data.vendor) Object.assign(settingsStore.data, { langFrom, langTo });
       }}/>
