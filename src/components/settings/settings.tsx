@@ -5,7 +5,7 @@ import { getMessage } from "@/i18n";
 import { getUrlParams, navigate, type NavigationParams } from "@/navigation";
 import { Icon } from "../icon";
 import { Popup } from "../popup";
-import { catalog } from "./catalog";
+import { catalog, pageTranslationDefaults } from "./catalog";
 import { settingGroups, type Setting, type SettingGroup } from "./catalog-types";
 import { settingsStore } from "./settings.storage";
 import { pageTranslationStorage } from "@/user-script/page-translator";
@@ -64,6 +64,18 @@ const SettingsSection = observer(({ section, target }: { section: SettingGroup; 
   return <main className="settings-section">
     <button className="back-link" onClick={() => void navigate({ page: "settings" })}>‹ {getMessage("tab_settings")}</button>
     <h1>{getMessage(settingGroups[section].label)}</h1>
+    {section === "translate" && <>
+      <section className="page-translation-defaults" aria-labelledby="page-translation-heading">
+        <header>
+          <h2 id="page-translation-heading">{getMessage("settings_title_full_page_translation")}</h2>
+          <button onClick={() => void navigate({ page: "settings", section: "pages" })}>
+            {getMessage("pages_pdf")}<Icon small material="chevron_right"/>
+          </button>
+        </header>
+        <div className="page-translation-fields">{pageTranslationDefaults.map(renderEntry)}</div>
+      </section>
+      <h2>{getMessage("text_and_selections")}</h2>
+    </>}
     {section === "card" && <div className="card-preview"><Popup previewMode translation={null} error={null} lastParams={null}/></div>}
     {entries.filter(item => !item.advanced).map(renderEntry)}
     {entries.some(item => item.advanced) && <>

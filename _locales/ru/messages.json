@@ -32,6 +32,9 @@
   "app_version": {
     "message": "Версия"
   },
+  "text_and_selections": {
+    "message": "Текст и выделенные фрагменты"
+  },
   "pages_pdf": {
     "message": "Страницы и PDF"
   },

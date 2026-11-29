@@ -23,6 +23,9 @@
   "type_shadow": {
     "message": "文字の影"
   },
+  "text_and_selections": {
+    "message": "テキストと選択範囲"
+  },
   "pages_pdf": {
     "message": "ウェブページと PDF"
   },

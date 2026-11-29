@@ -23,6 +23,9 @@
   "type_shadow": {
     "message": "文字阴影"
   },
+  "text_and_selections": {
+    "message": "文本和选中内容"
+  },
   "pages_pdf": {
     "message": "网页和 PDF"
   },

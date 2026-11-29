@@ -23,6 +23,9 @@
   "type_shadow": {
     "message": "ظل النص"
   },
+  "text_and_selections": {
+    "message": "النص والمقاطع المحددة"
+  },
   "pages_pdf": {
     "message": "صفحات الويب وملفات PDF"
   },

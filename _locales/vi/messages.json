@@ -23,6 +23,9 @@
   "type_shadow": {
     "message": "Bóng chữ"
   },
+  "text_and_selections": {
+    "message": "Văn bản và đoạn được chọn"
+  },
   "pages_pdf": {
     "message": "Trang web và PDF"
   },

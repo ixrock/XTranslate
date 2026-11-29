@@ -23,6 +23,9 @@
   "type_shadow": {
     "message": "टेक्स्ट की छाया"
   },
+  "text_and_selections": {
+    "message": "टेक्स्ट और चुने गए अंश"
+  },
   "pages_pdf": {
     "message": "वेब पेज और PDF"
   },

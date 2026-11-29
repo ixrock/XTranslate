@@ -23,6 +23,9 @@
   "type_shadow": {
     "message": "Tieň textu"
   },
+  "text_and_selections": {
+    "message": "Text a vybrané úryvky"
+  },
   "pages_pdf": {
     "message": "Webové stránky a PDF"
   },

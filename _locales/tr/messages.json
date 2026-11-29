@@ -23,6 +23,9 @@
   "type_shadow": {
     "message": "Metin gölgesi"
   },
+  "text_and_selections": {
+    "message": "Metin ve seçili bölümler"
+  },
   "pages_pdf": {
     "message": "Web sayfaları ve PDF"
   },

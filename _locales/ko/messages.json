@@ -23,6 +23,9 @@
   "type_shadow": {
     "message": "텍스트 그림자"
   },
+  "text_and_selections": {
+    "message": "텍스트 및 선택 영역"
+  },
   "pages_pdf": {
     "message": "웹페이지 및 PDF"
   },

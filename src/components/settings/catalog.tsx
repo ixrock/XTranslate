@@ -102,6 +102,8 @@ const VoiceDemo = observer(({ provider }: { provider: ProviderCodeName }) => {
   </div>;
 });
 
+export const pageTranslationDefaults = [language("target", true), provider(true)];
+
 export const catalog: Record<SettingGroup, Setting[]> = {
   translate: [
     language("source"), language("target"), provider(), language("reverse"), favoriteLanguages("source"), favoriteLanguages("target"),
@@ -119,7 +121,7 @@ export const catalog: Record<SettingGroup, Setting[]> = {
     }},
   ],
   pages: [
-    language("source", true), language("target", true), provider(true),
+    ...pageTranslationDefaults, language("source", true),
     { id: "alwaysTranslatePages", label: "settings_title_full_page_always_translate", control: id =>
       <SettingsUrlList inputId={id} originsOnly urlList={pageTranslationStorage.get().alwaysTranslatePages} title={getMessage("settings_title_full_page_always_translate")}/> },
     flag("customPdfViewer", "pdf_use_custom_viewer"),

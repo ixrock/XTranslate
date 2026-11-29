@@ -23,6 +23,9 @@
   "type_shadow": {
     "message": "লেখার ছায়া"
   },
+  "text_and_selections": {
+    "message": "লেখা ও নির্বাচিত অংশ"
+  },
   "pages_pdf": {
     "message": "ওয়েব পৃষ্ঠা ও PDF"
   },

@@ -23,6 +23,9 @@
   "type_shadow": {
     "message": "Sombra del texto"
   },
+  "text_and_selections": {
+    "message": "Texto y fragmentos seleccionados"
+  },
   "pages_pdf": {
     "message": "Páginas web y PDF"
   },

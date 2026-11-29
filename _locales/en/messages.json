@@ -32,6 +32,9 @@
   "app_version": {
     "message": "Version"
   },
+  "text_and_selections": {
+    "message": "Text and selections"
+  },
   "pages_pdf": {
     "message": "Web pages and PDF"
   },

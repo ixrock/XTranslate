@@ -23,6 +23,9 @@
   "type_shadow": {
     "message": "Ombra del testo"
   },
+  "text_and_selections": {
+    "message": "Testo e brani selezionati"
+  },
   "pages_pdf": {
     "message": "Pagine web e PDF"
   },
