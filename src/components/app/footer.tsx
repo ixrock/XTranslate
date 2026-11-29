@@ -31,8 +31,7 @@ export class Footer extends React.Component {
     return (
       <div className="Footer flex gaps">
         <div className="social-icons">
-          {getMessage("share_with_friends")}:{" "}
-          <CopyToClipboardIcon iconName="share" content={this.shareText}/>
+          <CopyToClipboardIcon iconName="share" tooltip={getMessage("share_with_friends")} content={this.shareText}/>
         </div>
       </div>
     );

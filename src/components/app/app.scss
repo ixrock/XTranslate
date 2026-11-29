@@ -89,7 +89,7 @@ h4 {
   }
 }
 
-html { min-width: var(--theme-content-min-width); }
+html[data-view="popup"] { min-width: var(--theme-content-min-width); }
 body { line-height: 1.45; }
 .App button { font: inherit; cursor: pointer; }
 .app-header button, .settings-home button, .settings-section button, .site-action, .workspace-action, .history-tabs button {

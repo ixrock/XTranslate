@@ -30,7 +30,7 @@ press hotkey (`title` or `alt` attributes will be used when applicable).
 
 3) Create your unique design (theme) for the popup with translation results
 
-4) Customize ways of getting translation and other options in app's settings
+4) Open **Settings** to browse translation, appearance, keyboard and history preferences. Use **⌘K** on macOS or **Ctrl+K** inside the extension to find a setting or open a section directly.
 
 5) Type any text in the app's action window and get translation with dictionary support for single words
 
@@ -84,8 +84,7 @@ XTranslate architecture overview:
          │ messages channgel / sync store
          ▼
 ┌─────────────── Action Window ─────────────┐
-│ — settings page                           │
-│ — popup theming and customization page    │
+│ — settings and quick search               │
 │ — text input                              │
 │ — history page                            │
 └───────────────────────────────────────────┘

@@ -4,6 +4,8 @@
   &::backdrop { background: #17102155; }
   .search-bar { display: flex; align-items: center; gap: 8px; padding: 12px; border-bottom: 1px solid var(--theme-border-color); }
   input { background: transparent; font: inherit; flex: 1; min-width: 0; padding: 4px; }
+  input:focus-visible { outline: none; }
+  .search-bar:focus-within { border-bottom-color: var(--theme-color-primary); }
   button { color: var(--theme-color-text2); background: var(--surface-soft); padding: 4px; border-radius: 4px; }
   .search-results { max-height: min(380px, 55vh); overflow: auto; padding: 4px; }
   [role=option] { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px; cursor: pointer; border-radius: 7px; }

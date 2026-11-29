@@ -2,7 +2,6 @@ import "./pro-user-info.scss";
 import React from "react";
 import { observer } from "mobx-react";
 import { formatTime, cssNames } from "@/utils";
-import { Icon } from "../icon";
 import { formatNumber, getIntlLocale, getMessage } from "@/i18n";
 import { Tooltip } from "@/components/tooltip";
 import { Button } from "@/components/button";
@@ -70,10 +69,6 @@ export function ProUserInfoRaw() {
           })}
         </div>
         <div className="flex align-center">
-          <Icon small material="info_outline" tooltip={{
-            following: true,
-            children: subscriptionInfoTooltip,
-          }}/>
           <div>
             {getMessage("pro_user_status", {
               status: (
@@ -84,6 +79,7 @@ export function ProUserInfoRaw() {
             })}
           </div>
         </div>
+        <div className="subscription-details">{subscriptionInfoTooltip}</div>
       </div>
     )
   }

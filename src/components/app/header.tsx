@@ -7,7 +7,6 @@ import { userStore } from "@/pro";
 import { activeTabStorage } from "@/background/tabs.bgc";
 import { translateActivePageAction } from "@/background/translate-page.bgc";
 import { pageTranslationStorage } from "@/user-script/page-translator";
-import { isSystemPage } from "@/config";
 import { QuickSearch } from "./quick-search";
 import { Icon } from "../icon";
 import { useProLiteBannerNotification } from "./hooks/use-pro-lite-banner-notification";
@@ -36,11 +35,12 @@ export const Header = observer(() => {
 
 export const SiteTranslation = observer(() => {
   const tab = activeTabStorage.get();
-  if (!tab.url || isSystemPage(tab.url)) return null;
-  const origin = new URL(tab.url).origin;
+  const site = URL.parse(tab.url);
+  if (!site || !["https:", "http:", "file:"].includes(site.protocol)) return null;
+  const origin = site.origin;
   const active = pageTranslationStorage.get().alwaysTranslatePages.includes(origin);
   return <button className="site-action" aria-pressed={active} onClick={async () => {
     await translateActivePageAction({ action: "toggle" });
     window.close();
-  }}><Icon small material="language"/><span>{getMessage("always_this_site")}</span><span className="site-domain">{new URL(origin).hostname}</span></button>;
+  }}><Icon small material="language"/><span>{getMessage(site.protocol === "file:" ? "always_local_files" : "always_this_site")}</span><span className="site-domain">{site.hostname}</span></button>;
 });
