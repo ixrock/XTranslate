@@ -1,4 +1,136 @@
 {
+  "always_local_files": {
+    "message": "始终翻译本地文件"
+  },
+  "more_actions": {
+    "message": "更多操作"
+  },
+  "card_shadow": {
+    "message": "卡片阴影"
+  },
+  "type_shadow": {
+    "message": "文字阴影"
+  },
+  "pages_pdf": {
+    "message": "网页和 PDF"
+  },
+  "selection_card": {
+    "message": "划词卡片"
+  },
+  "keyboard_shortcuts": {
+    "message": "键盘快捷键"
+  },
+  "history_data": {
+    "message": "历史记录和数据"
+  },
+  "app_interface": {
+    "message": "界面"
+  },
+  "account_pro": {
+    "message": "账户和 Pro"
+  },
+  "quick_search": {
+    "message": "搜索设置和功能"
+  },
+  "no_results": {
+    "message": "无搜索结果"
+  },
+  "saved_items": {
+    "message": "已收藏"
+  },
+  "save_item": {
+    "message": "收藏"
+  },
+  "saved_item": {
+    "message": "已收藏"
+  },
+  "input_auto": {
+    "message": "输入时自动翻译"
+  },
+  "selection_limit": {
+    "message": "翻译较长选区前询问（字符数）"
+  },
+  "interface_language": {
+    "message": "界面语言"
+  },
+  "theme_system": {
+    "message": "跟随系统"
+  },
+  "theme_light": {
+    "message": "浅色"
+  },
+  "theme_dark": {
+    "message": "深色"
+  },
+  "box_shadow_blur": {
+    "message": "卡片阴影模糊度"
+  },
+  "google_domain": {
+    "message": "Google 翻译域名"
+  },
+  "icon_position": {
+    "message": "划词图标位置"
+  },
+  "pro_voice": {
+    "message": "Pro 语音"
+  },
+  "keep_history": {
+    "message": "将翻译保存到历史记录"
+  },
+  "always_this_site": {
+    "message": "始终翻译此网站"
+  },
+  "empty_history": {
+    "message": "你的翻译将显示在这里。"
+  },
+  "empty_saved": {
+    "message": "收藏译文后，即可在此找到。"
+  },
+  "original_text": {
+    "message": "原文"
+  },
+  "result_text": {
+    "message": "译文"
+  },
+  "dictionary_title": {
+    "message": "词典"
+  },
+  "summary_title": {
+    "message": "摘要"
+  },
+  "summary_example": {
+    "message": "摘要示例"
+  },
+  "summary_example_text": {
+    "message": "每天花一点时间阅读，有助于逐步扩大词汇量。"
+  },
+  "copy_action": {
+    "message": "复制"
+  },
+  "copied_action": {
+    "message": "已复制"
+  },
+  "advanced_settings": {
+    "message": "高级设置"
+  },
+  "secondary_background": {
+    "message": "渐变结束颜色"
+  },
+  "back_button": {
+    "message": "返回"
+  },
+  "case_auto": {
+    "message": "匹配句子大小写"
+  },
+  "app_version": {
+    "message": "版本"
+  },
+  "theme_custom": {
+    "message": "自定义"
+  },
+  "remove_entry": {
+    "message": "删除记录"
+  },
   "short_description": {
     "message": "轻松翻译网页上的文本"
   },

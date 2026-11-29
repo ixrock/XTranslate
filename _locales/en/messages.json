@@ -1,4 +1,16 @@
 {
+  "always_local_files": {
+    "message": "Always translate local files"
+  },
+  "more_actions": {
+    "message": "More actions"
+  },
+  "card_shadow": {
+    "message": "Card shadow"
+  },
+  "type_shadow": {
+    "message": "Text shadow"
+  },
   "theme_custom": {
     "message": "Custom"
   },

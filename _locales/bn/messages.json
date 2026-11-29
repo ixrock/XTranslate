@@ -1,4 +1,136 @@
 {
+  "always_local_files": {
+    "message": "স্থানীয় ফাইল সবসময় অনুবাদ করুন"
+  },
+  "more_actions": {
+    "message": "আরও বিকল্প"
+  },
+  "card_shadow": {
+    "message": "কার্ডের ছায়া"
+  },
+  "type_shadow": {
+    "message": "লেখার ছায়া"
+  },
+  "pages_pdf": {
+    "message": "ওয়েব পৃষ্ঠা ও PDF"
+  },
+  "selection_card": {
+    "message": "নির্বাচিত লেখার কার্ড"
+  },
+  "keyboard_shortcuts": {
+    "message": "কিবোর্ড শর্টকাট"
+  },
+  "history_data": {
+    "message": "ইতিহাস ও ডেটা"
+  },
+  "app_interface": {
+    "message": "ইন্টারফেস"
+  },
+  "account_pro": {
+    "message": "অ্যাকাউন্ট ও Pro"
+  },
+  "quick_search": {
+    "message": "সেটিংস ও বিভাগ খুঁজুন"
+  },
+  "no_results": {
+    "message": "কিছু পাওয়া যায়নি"
+  },
+  "saved_items": {
+    "message": "সংরক্ষিত"
+  },
+  "save_item": {
+    "message": "সংরক্ষণ করুন"
+  },
+  "saved_item": {
+    "message": "সংরক্ষিত"
+  },
+  "input_auto": {
+    "message": "টাইপ করার সময় অনুবাদ করুন"
+  },
+  "selection_limit": {
+    "message": "দীর্ঘ নির্বাচন অনুবাদের আগে জিজ্ঞাসা করুন (অক্ষর সংখ্যা)"
+  },
+  "interface_language": {
+    "message": "ইন্টারফেসের ভাষা"
+  },
+  "theme_system": {
+    "message": "সিস্টেম"
+  },
+  "theme_light": {
+    "message": "হালকা"
+  },
+  "theme_dark": {
+    "message": "গাঢ়"
+  },
+  "box_shadow_blur": {
+    "message": "কার্ডের ছায়ার ঝাপসা ভাব"
+  },
+  "google_domain": {
+    "message": "Google অনুবাদের ডোমেন"
+  },
+  "icon_position": {
+    "message": "নির্বাচন আইকনের অবস্থান"
+  },
+  "pro_voice": {
+    "message": "Pro কণ্ঠস্বর"
+  },
+  "keep_history": {
+    "message": "ইতিহাসে অনুবাদ সংরক্ষণ করুন"
+  },
+  "always_this_site": {
+    "message": "এই সাইটটি সবসময় অনুবাদ করুন"
+  },
+  "empty_history": {
+    "message": "আপনার অনুবাদ এখানে দেখা যাবে।"
+  },
+  "empty_saved": {
+    "message": "এখানে খুঁজে পেতে অনুবাদটি সংরক্ষণ করুন।"
+  },
+  "original_text": {
+    "message": "মূল লেখা"
+  },
+  "result_text": {
+    "message": "অনুবাদ"
+  },
+  "dictionary_title": {
+    "message": "অভিধান"
+  },
+  "summary_title": {
+    "message": "সারাংশ"
+  },
+  "summary_example": {
+    "message": "সারাংশের উদাহরণ"
+  },
+  "summary_example_text": {
+    "message": "প্রতিদিন অল্প পড়ার অভ্যাস ধীরে ধীরে শব্দভান্ডার বাড়াতে সাহায্য করে।"
+  },
+  "copy_action": {
+    "message": "কপি করুন"
+  },
+  "copied_action": {
+    "message": "কপি করা হয়েছে"
+  },
+  "advanced_settings": {
+    "message": "উন্নত সেটিংস"
+  },
+  "secondary_background": {
+    "message": "গ্রেডিয়েন্টের শেষ রং"
+  },
+  "back_button": {
+    "message": "ফিরে যান"
+  },
+  "case_auto": {
+    "message": "বাক্যের বড় ও ছোট হাতের অক্ষর মেলান"
+  },
+  "app_version": {
+    "message": "সংস্করণ"
+  },
+  "theme_custom": {
+    "message": "কাস্টম"
+  },
+  "remove_entry": {
+    "message": "এন্ট্রি সরান"
+  },
   "short_description": {
     "message": "ওয়েব পেজে টেক্সট সহজে অনুবাদ করুন"
   },

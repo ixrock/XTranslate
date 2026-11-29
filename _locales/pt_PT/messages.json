@@ -1,4 +1,136 @@
 {
+  "always_local_files": {
+    "message": "Traduzir sempre os ficheiros locais"
+  },
+  "more_actions": {
+    "message": "Mais ações"
+  },
+  "card_shadow": {
+    "message": "Sombra do cartão"
+  },
+  "type_shadow": {
+    "message": "Sombra do texto"
+  },
+  "pages_pdf": {
+    "message": "Páginas Web e PDF"
+  },
+  "selection_card": {
+    "message": "Cartão de seleção"
+  },
+  "keyboard_shortcuts": {
+    "message": "Atalhos de teclado"
+  },
+  "history_data": {
+    "message": "Histórico e dados"
+  },
+  "app_interface": {
+    "message": "Interface"
+  },
+  "account_pro": {
+    "message": "Conta e Pro"
+  },
+  "quick_search": {
+    "message": "Pesquisar definições e secções"
+  },
+  "no_results": {
+    "message": "Sem resultados"
+  },
+  "saved_items": {
+    "message": "Guardados"
+  },
+  "save_item": {
+    "message": "Guardar"
+  },
+  "saved_item": {
+    "message": "Guardado"
+  },
+  "input_auto": {
+    "message": "Traduzir ao escrever"
+  },
+  "selection_limit": {
+    "message": "Pedir confirmação para seleções longas (caracteres)"
+  },
+  "interface_language": {
+    "message": "Idioma da interface"
+  },
+  "theme_system": {
+    "message": "Sistema"
+  },
+  "theme_light": {
+    "message": "Claro"
+  },
+  "theme_dark": {
+    "message": "Escuro"
+  },
+  "box_shadow_blur": {
+    "message": "Desfoque da sombra do cartão"
+  },
+  "google_domain": {
+    "message": "Domínio de tradução do Google"
+  },
+  "icon_position": {
+    "message": "Posição do ícone de seleção"
+  },
+  "pro_voice": {
+    "message": "Voz Pro"
+  },
+  "keep_history": {
+    "message": "Guardar traduções no histórico"
+  },
+  "always_this_site": {
+    "message": "Traduzir sempre este site"
+  },
+  "empty_history": {
+    "message": "As traduções aparecerão aqui."
+  },
+  "empty_saved": {
+    "message": "Guarde uma tradução para a encontrar aqui."
+  },
+  "original_text": {
+    "message": "Original"
+  },
+  "result_text": {
+    "message": "Tradução"
+  },
+  "dictionary_title": {
+    "message": "Dicionário"
+  },
+  "summary_title": {
+    "message": "Resumo"
+  },
+  "summary_example": {
+    "message": "Exemplo de resumo"
+  },
+  "summary_example_text": {
+    "message": "Ler um pouco todos os dias ajuda a alargar o vocabulário ao longo do tempo."
+  },
+  "copy_action": {
+    "message": "Copiar"
+  },
+  "copied_action": {
+    "message": "Copiado"
+  },
+  "advanced_settings": {
+    "message": "Definições avançadas"
+  },
+  "secondary_background": {
+    "message": "Cor final do gradiente"
+  },
+  "back_button": {
+    "message": "Voltar"
+  },
+  "case_auto": {
+    "message": "Ajustar maiúsculas e minúsculas"
+  },
+  "app_version": {
+    "message": "Versão"
+  },
+  "theme_custom": {
+    "message": "Personalizado"
+  },
+  "remove_entry": {
+    "message": "Remover entrada"
+  },
   "short_description": {
     "message": "Traduza texto em páginas web facilmente"
   },

@@ -1,4 +1,136 @@
 {
+  "always_local_files": {
+    "message": "로컬 파일 항상 번역"
+  },
+  "more_actions": {
+    "message": "추가 작업"
+  },
+  "card_shadow": {
+    "message": "카드 그림자"
+  },
+  "type_shadow": {
+    "message": "텍스트 그림자"
+  },
+  "pages_pdf": {
+    "message": "웹페이지 및 PDF"
+  },
+  "selection_card": {
+    "message": "선택 영역 카드"
+  },
+  "keyboard_shortcuts": {
+    "message": "키보드 단축키"
+  },
+  "history_data": {
+    "message": "기록 및 데이터"
+  },
+  "app_interface": {
+    "message": "인터페이스"
+  },
+  "account_pro": {
+    "message": "계정 및 Pro"
+  },
+  "quick_search": {
+    "message": "설정 및 메뉴 검색"
+  },
+  "no_results": {
+    "message": "검색 결과 없음"
+  },
+  "saved_items": {
+    "message": "저장됨"
+  },
+  "save_item": {
+    "message": "저장"
+  },
+  "saved_item": {
+    "message": "저장됨"
+  },
+  "input_auto": {
+    "message": "입력할 때 번역"
+  },
+  "selection_limit": {
+    "message": "긴 선택 영역을 번역하기 전에 확인(글자 수)"
+  },
+  "interface_language": {
+    "message": "인터페이스 언어"
+  },
+  "theme_system": {
+    "message": "시스템"
+  },
+  "theme_light": {
+    "message": "밝게"
+  },
+  "theme_dark": {
+    "message": "어둡게"
+  },
+  "box_shadow_blur": {
+    "message": "카드 그림자 흐림"
+  },
+  "google_domain": {
+    "message": "Google 번역 도메인"
+  },
+  "icon_position": {
+    "message": "선택 아이콘 위치"
+  },
+  "pro_voice": {
+    "message": "Pro 음성"
+  },
+  "keep_history": {
+    "message": "번역을 기록에 저장"
+  },
+  "always_this_site": {
+    "message": "이 사이트 항상 번역"
+  },
+  "empty_history": {
+    "message": "번역 기록이 여기에 표시됩니다."
+  },
+  "empty_saved": {
+    "message": "번역을 저장하면 여기에서 찾을 수 있습니다."
+  },
+  "original_text": {
+    "message": "원문"
+  },
+  "result_text": {
+    "message": "번역"
+  },
+  "dictionary_title": {
+    "message": "사전"
+  },
+  "summary_title": {
+    "message": "요약"
+  },
+  "summary_example": {
+    "message": "요약 예시"
+  },
+  "summary_example_text": {
+    "message": "매일 조금씩 읽는 습관은 어휘력을 키우는 데 도움이 됩니다."
+  },
+  "copy_action": {
+    "message": "복사"
+  },
+  "copied_action": {
+    "message": "복사됨"
+  },
+  "advanced_settings": {
+    "message": "고급 설정"
+  },
+  "secondary_background": {
+    "message": "그라데이션 끝 색상"
+  },
+  "back_button": {
+    "message": "뒤로"
+  },
+  "case_auto": {
+    "message": "문장의 대소문자 맞추기"
+  },
+  "app_version": {
+    "message": "버전"
+  },
+  "theme_custom": {
+    "message": "사용자 지정"
+  },
+  "remove_entry": {
+    "message": "항목 삭제"
+  },
   "short_description": {
     "message": "웹 페이지의 텍스트를 쉽게 번역"
   },

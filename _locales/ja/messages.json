@@ -1,4 +1,136 @@
 {
+  "always_local_files": {
+    "message": "ローカルファイルを常に翻訳"
+  },
+  "more_actions": {
+    "message": "その他の操作"
+  },
+  "card_shadow": {
+    "message": "カードの影"
+  },
+  "type_shadow": {
+    "message": "文字の影"
+  },
+  "pages_pdf": {
+    "message": "ウェブページと PDF"
+  },
+  "selection_card": {
+    "message": "選択テキストのカード"
+  },
+  "keyboard_shortcuts": {
+    "message": "キーボードショートカット"
+  },
+  "history_data": {
+    "message": "履歴とデータ"
+  },
+  "app_interface": {
+    "message": "インターフェース"
+  },
+  "account_pro": {
+    "message": "アカウントと Pro"
+  },
+  "quick_search": {
+    "message": "設定や項目を検索"
+  },
+  "no_results": {
+    "message": "見つかりませんでした"
+  },
+  "saved_items": {
+    "message": "保存済み"
+  },
+  "save_item": {
+    "message": "保存"
+  },
+  "saved_item": {
+    "message": "保存済み"
+  },
+  "input_auto": {
+    "message": "入力中に翻訳"
+  },
+  "selection_limit": {
+    "message": "長い選択範囲の翻訳前に確認（文字数）"
+  },
+  "interface_language": {
+    "message": "表示言語"
+  },
+  "theme_system": {
+    "message": "システム"
+  },
+  "theme_light": {
+    "message": "ライト"
+  },
+  "theme_dark": {
+    "message": "ダーク"
+  },
+  "box_shadow_blur": {
+    "message": "カードの影のぼかし"
+  },
+  "google_domain": {
+    "message": "Google 翻訳のドメイン"
+  },
+  "icon_position": {
+    "message": "選択アイコンの位置"
+  },
+  "pro_voice": {
+    "message": "Pro 音声"
+  },
+  "keep_history": {
+    "message": "翻訳を履歴に保存"
+  },
+  "always_this_site": {
+    "message": "このサイトを常に翻訳"
+  },
+  "empty_history": {
+    "message": "翻訳履歴がここに表示されます。"
+  },
+  "empty_saved": {
+    "message": "翻訳を保存すると、ここで確認できます。"
+  },
+  "original_text": {
+    "message": "原文"
+  },
+  "result_text": {
+    "message": "訳文"
+  },
+  "dictionary_title": {
+    "message": "辞書"
+  },
+  "summary_title": {
+    "message": "要約"
+  },
+  "summary_example": {
+    "message": "要約の例"
+  },
+  "summary_example_text": {
+    "message": "毎日少しずつ読む習慣は、語彙を増やすのに役立ちます。"
+  },
+  "copy_action": {
+    "message": "コピー"
+  },
+  "copied_action": {
+    "message": "コピーしました"
+  },
+  "advanced_settings": {
+    "message": "詳細設定"
+  },
+  "secondary_background": {
+    "message": "グラデーションの終了色"
+  },
+  "back_button": {
+    "message": "戻る"
+  },
+  "case_auto": {
+    "message": "文の大文字と小文字を合わせる"
+  },
+  "app_version": {
+    "message": "バージョン"
+  },
+  "theme_custom": {
+    "message": "カスタム"
+  },
+  "remove_entry": {
+    "message": "項目を削除"
+  },
   "short_description": {
     "message": "ウェブページ上のテキストを簡単に翻訳"
   },

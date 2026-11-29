@@ -1,4 +1,136 @@
 {
+  "always_local_files": {
+    "message": "Yerel dosyaları her zaman çevir"
+  },
+  "more_actions": {
+    "message": "Diğer işlemler"
+  },
+  "card_shadow": {
+    "message": "Kart gölgesi"
+  },
+  "type_shadow": {
+    "message": "Metin gölgesi"
+  },
+  "pages_pdf": {
+    "message": "Web sayfaları ve PDF"
+  },
+  "selection_card": {
+    "message": "Seçim kartı"
+  },
+  "keyboard_shortcuts": {
+    "message": "Klavye kısayolları"
+  },
+  "history_data": {
+    "message": "Geçmiş ve veriler"
+  },
+  "app_interface": {
+    "message": "Arayüz"
+  },
+  "account_pro": {
+    "message": "Hesap ve Pro"
+  },
+  "quick_search": {
+    "message": "Ayar ve bölüm ara"
+  },
+  "no_results": {
+    "message": "Sonuç bulunamadı"
+  },
+  "saved_items": {
+    "message": "Kaydedilenler"
+  },
+  "save_item": {
+    "message": "Kaydet"
+  },
+  "saved_item": {
+    "message": "Kaydedildi"
+  },
+  "input_auto": {
+    "message": "Yazarken çevir"
+  },
+  "selection_limit": {
+    "message": "Uzun seçimleri çevirmeden önce sor (karakter)"
+  },
+  "interface_language": {
+    "message": "Arayüz dili"
+  },
+  "theme_system": {
+    "message": "Sistem"
+  },
+  "theme_light": {
+    "message": "Açık"
+  },
+  "theme_dark": {
+    "message": "Koyu"
+  },
+  "box_shadow_blur": {
+    "message": "Kart gölgesinin bulanıklığı"
+  },
+  "google_domain": {
+    "message": "Google çeviri alan adı"
+  },
+  "icon_position": {
+    "message": "Seçim simgesinin konumu"
+  },
+  "pro_voice": {
+    "message": "Pro sesi"
+  },
+  "keep_history": {
+    "message": "Çevirileri geçmişe kaydet"
+  },
+  "always_this_site": {
+    "message": "Bu siteyi her zaman çevir"
+  },
+  "empty_history": {
+    "message": "Çevirileriniz burada görünecek."
+  },
+  "empty_saved": {
+    "message": "Burada bulmak için bir çeviri kaydedin."
+  },
+  "original_text": {
+    "message": "Kaynak metin"
+  },
+  "result_text": {
+    "message": "Çeviri"
+  },
+  "dictionary_title": {
+    "message": "Sözlük"
+  },
+  "summary_title": {
+    "message": "Özet"
+  },
+  "summary_example": {
+    "message": "Örnek özet"
+  },
+  "summary_example_text": {
+    "message": "Her gün biraz okumak zamanla kelime dağarcığını geliştirir."
+  },
+  "copy_action": {
+    "message": "Kopyala"
+  },
+  "copied_action": {
+    "message": "Kopyalandı"
+  },
+  "advanced_settings": {
+    "message": "Gelişmiş ayarlar"
+  },
+  "secondary_background": {
+    "message": "Geçişin bitiş rengi"
+  },
+  "back_button": {
+    "message": "Geri"
+  },
+  "case_auto": {
+    "message": "Cümlenin büyük ve küçük harf düzenini koru"
+  },
+  "app_version": {
+    "message": "Sürüm"
+  },
+  "theme_custom": {
+    "message": "Özel"
+  },
+  "remove_entry": {
+    "message": "Kaydı kaldır"
+  },
   "short_description": {
     "message": "Web sayfalarındaki metni kolayca çevirin"
   },

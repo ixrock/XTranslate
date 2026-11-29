@@ -1,4 +1,16 @@
 {
+  "always_local_files": {
+    "message": "Всегда переводить локальные файлы"
+  },
+  "more_actions": {
+    "message": "Ещё действия"
+  },
+  "card_shadow": {
+    "message": "Тень карточки"
+  },
+  "type_shadow": {
+    "message": "Тень текста"
+  },
   "theme_custom": {
     "message": "Своя"
   },

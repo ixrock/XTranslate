@@ -1,4 +1,136 @@
 {
+  "always_local_files": {
+    "message": "Vždy prekladať lokálne súbory"
+  },
+  "more_actions": {
+    "message": "Ďalšie akcie"
+  },
+  "card_shadow": {
+    "message": "Tieň karty"
+  },
+  "type_shadow": {
+    "message": "Tieň textu"
+  },
+  "pages_pdf": {
+    "message": "Webové stránky a PDF"
+  },
+  "selection_card": {
+    "message": "Karta výberu"
+  },
+  "keyboard_shortcuts": {
+    "message": "Klávesové skratky"
+  },
+  "history_data": {
+    "message": "História a údaje"
+  },
+  "app_interface": {
+    "message": "Rozhranie"
+  },
+  "account_pro": {
+    "message": "Účet a Pro"
+  },
+  "quick_search": {
+    "message": "Hľadať nastavenia a sekcie"
+  },
+  "no_results": {
+    "message": "Nič sa nenašlo"
+  },
+  "saved_items": {
+    "message": "Uložené"
+  },
+  "save_item": {
+    "message": "Uložiť"
+  },
+  "saved_item": {
+    "message": "Uložené"
+  },
+  "input_auto": {
+    "message": "Prekladať pri písaní"
+  },
+  "selection_limit": {
+    "message": "Potvrdiť preklad dlhého výberu (znaky)"
+  },
+  "interface_language": {
+    "message": "Jazyk rozhrania"
+  },
+  "theme_system": {
+    "message": "Systémová"
+  },
+  "theme_light": {
+    "message": "Svetlá"
+  },
+  "theme_dark": {
+    "message": "Tmavá"
+  },
+  "box_shadow_blur": {
+    "message": "Rozmazanie tieňa karty"
+  },
+  "google_domain": {
+    "message": "Doména prekladača Google"
+  },
+  "icon_position": {
+    "message": "Poloha ikony výberu"
+  },
+  "pro_voice": {
+    "message": "Hlas Pro"
+  },
+  "keep_history": {
+    "message": "Ukladať preklady do histórie"
+  },
+  "always_this_site": {
+    "message": "Vždy prekladať túto lokalitu"
+  },
+  "empty_history": {
+    "message": "Tu sa zobrazia vaše preklady."
+  },
+  "empty_saved": {
+    "message": "Uložte si preklad a nájdete ho tu."
+  },
+  "original_text": {
+    "message": "Originál"
+  },
+  "result_text": {
+    "message": "Preklad"
+  },
+  "dictionary_title": {
+    "message": "Slovník"
+  },
+  "summary_title": {
+    "message": "Zhrnutie"
+  },
+  "summary_example": {
+    "message": "Ukážkové zhrnutie"
+  },
+  "summary_example_text": {
+    "message": "Každodenné krátke čítanie postupne rozširuje slovnú zásobu."
+  },
+  "copy_action": {
+    "message": "Kopírovať"
+  },
+  "copied_action": {
+    "message": "Skopírované"
+  },
+  "advanced_settings": {
+    "message": "Rozšírené nastavenia"
+  },
+  "secondary_background": {
+    "message": "Koncová farba prechodu"
+  },
+  "back_button": {
+    "message": "Späť"
+  },
+  "case_auto": {
+    "message": "Prispôsobiť veľkosť písmen vo vetách"
+  },
+  "app_version": {
+    "message": "Verzia"
+  },
+  "theme_custom": {
+    "message": "Vlastná"
+  },
+  "remove_entry": {
+    "message": "Odstrániť záznam"
+  },
   "short_description": {
     "message": "Jednoduchý preklad textu na webových stránkach"
   },

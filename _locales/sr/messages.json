@@ -1,4 +1,136 @@
 {
+  "always_local_files": {
+    "message": "Uvek prevodi lokalne datoteke"
+  },
+  "more_actions": {
+    "message": "Još radnji"
+  },
+  "card_shadow": {
+    "message": "Senka kartice"
+  },
+  "type_shadow": {
+    "message": "Senka teksta"
+  },
+  "pages_pdf": {
+    "message": "Veb-stranice i PDF"
+  },
+  "selection_card": {
+    "message": "Kartica za izabrani tekst"
+  },
+  "keyboard_shortcuts": {
+    "message": "Prečice na tastaturi"
+  },
+  "history_data": {
+    "message": "Istorija i podaci"
+  },
+  "app_interface": {
+    "message": "Interfejs"
+  },
+  "account_pro": {
+    "message": "Nalog i Pro"
+  },
+  "quick_search": {
+    "message": "Pretražite podešavanja i odeljke"
+  },
+  "no_results": {
+    "message": "Nema rezultata"
+  },
+  "saved_items": {
+    "message": "Sačuvano"
+  },
+  "save_item": {
+    "message": "Sačuvaj"
+  },
+  "saved_item": {
+    "message": "Sačuvano"
+  },
+  "input_auto": {
+    "message": "Prevodi dok kucam"
+  },
+  "selection_limit": {
+    "message": "Traži potvrdu za dugačke izbore (broj znakova)"
+  },
+  "interface_language": {
+    "message": "Jezik interfejsa"
+  },
+  "theme_system": {
+    "message": "Sistemska"
+  },
+  "theme_light": {
+    "message": "Svetla"
+  },
+  "theme_dark": {
+    "message": "Tamna"
+  },
+  "box_shadow_blur": {
+    "message": "Zamućenje senke kartice"
+  },
+  "google_domain": {
+    "message": "Domen Google prevodioca"
+  },
+  "icon_position": {
+    "message": "Položaj ikone za izbor"
+  },
+  "pro_voice": {
+    "message": "Pro glas"
+  },
+  "keep_history": {
+    "message": "Čuvaj prevode u istoriji"
+  },
+  "always_this_site": {
+    "message": "Uvek prevodi ovaj sajt"
+  },
+  "empty_history": {
+    "message": "Ovde će se pojaviti vaši prevodi."
+  },
+  "empty_saved": {
+    "message": "Sačuvajte prevod da biste ga ovde pronašli."
+  },
+  "original_text": {
+    "message": "Original"
+  },
+  "result_text": {
+    "message": "Prevod"
+  },
+  "dictionary_title": {
+    "message": "Rečnik"
+  },
+  "summary_title": {
+    "message": "Sažetak"
+  },
+  "summary_example": {
+    "message": "Primer sažetka"
+  },
+  "summary_example_text": {
+    "message": "Svakodnevno kratko čitanje vremenom proširuje rečnik."
+  },
+  "copy_action": {
+    "message": "Kopiraj"
+  },
+  "copied_action": {
+    "message": "Kopirano"
+  },
+  "advanced_settings": {
+    "message": "Napredna podešavanja"
+  },
+  "secondary_background": {
+    "message": "Završna boja preliva"
+  },
+  "back_button": {
+    "message": "Nazad"
+  },
+  "case_auto": {
+    "message": "Uskladi velika i mala slova u rečenicama"
+  },
+  "app_version": {
+    "message": "Verzija"
+  },
+  "theme_custom": {
+    "message": "Prilagođena"
+  },
+  "remove_entry": {
+    "message": "Ukloni stavku"
+  },
   "short_description": {
     "message": "Lako prevedite tekst na veb stranicama"
   },

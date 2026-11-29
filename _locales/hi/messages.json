@@ -1,4 +1,136 @@
 {
+  "always_local_files": {
+    "message": "स्थानीय फ़ाइलों का हमेशा अनुवाद करें"
+  },
+  "more_actions": {
+    "message": "अन्य कार्रवाइयाँ"
+  },
+  "card_shadow": {
+    "message": "कार्ड की छाया"
+  },
+  "type_shadow": {
+    "message": "टेक्स्ट की छाया"
+  },
+  "pages_pdf": {
+    "message": "वेब पेज और PDF"
+  },
+  "selection_card": {
+    "message": "चुने हुए टेक्स्ट का कार्ड"
+  },
+  "keyboard_shortcuts": {
+    "message": "कीबोर्ड शॉर्टकट"
+  },
+  "history_data": {
+    "message": "इतिहास और डेटा"
+  },
+  "app_interface": {
+    "message": "इंटरफ़ेस"
+  },
+  "account_pro": {
+    "message": "खाता और Pro"
+  },
+  "quick_search": {
+    "message": "सेटिंग और अनुभाग खोजें"
+  },
+  "no_results": {
+    "message": "कोई नतीजा नहीं"
+  },
+  "saved_items": {
+    "message": "सहेजे गए"
+  },
+  "save_item": {
+    "message": "सहेजें"
+  },
+  "saved_item": {
+    "message": "सहेजा गया"
+  },
+  "input_auto": {
+    "message": "टाइप करते समय अनुवाद करें"
+  },
+  "selection_limit": {
+    "message": "लंबे चयन का अनुवाद करने से पहले पूछें (वर्णों की संख्या)"
+  },
+  "interface_language": {
+    "message": "इंटरफ़ेस की भाषा"
+  },
+  "theme_system": {
+    "message": "सिस्टम"
+  },
+  "theme_light": {
+    "message": "हल्का"
+  },
+  "theme_dark": {
+    "message": "गहरा"
+  },
+  "box_shadow_blur": {
+    "message": "कार्ड की छाया का धुंधलापन"
+  },
+  "google_domain": {
+    "message": "Google अनुवाद का डोमेन"
+  },
+  "icon_position": {
+    "message": "चयन आइकन की स्थिति"
+  },
+  "pro_voice": {
+    "message": "Pro आवाज़"
+  },
+  "keep_history": {
+    "message": "अनुवाद इतिहास में सहेजें"
+  },
+  "always_this_site": {
+    "message": "इस साइट का हमेशा अनुवाद करें"
+  },
+  "empty_history": {
+    "message": "आपके अनुवाद यहाँ दिखाई देंगे।"
+  },
+  "empty_saved": {
+    "message": "अनुवाद यहाँ देखने के लिए उसे सहेजें।"
+  },
+  "original_text": {
+    "message": "मूल पाठ"
+  },
+  "result_text": {
+    "message": "अनुवाद"
+  },
+  "dictionary_title": {
+    "message": "शब्दकोश"
+  },
+  "summary_title": {
+    "message": "सारांश"
+  },
+  "summary_example": {
+    "message": "सारांश का उदाहरण"
+  },
+  "summary_example_text": {
+    "message": "हर दिन थोड़ा पढ़ने की आदत से धीरे-धीरे शब्दावली बढ़ती है।"
+  },
+  "copy_action": {
+    "message": "कॉपी करें"
+  },
+  "copied_action": {
+    "message": "कॉपी किया गया"
+  },
+  "advanced_settings": {
+    "message": "उन्नत सेटिंग"
+  },
+  "secondary_background": {
+    "message": "ग्रेडिएंट का अंतिम रंग"
+  },
+  "back_button": {
+    "message": "वापस"
+  },
+  "case_auto": {
+    "message": "वाक्य के अनुसार बड़े और छोटे अक्षर रखें"
+  },
+  "app_version": {
+    "message": "संस्करण"
+  },
+  "theme_custom": {
+    "message": "कस्टम"
+  },
+  "remove_entry": {
+    "message": "प्रविष्टि हटाएँ"
+  },
   "short_description": {
     "message": "वेब पेजों पर टेक्स्ट का आसानी से अनुवाद करें"
   },

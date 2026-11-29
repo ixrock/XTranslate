@@ -1,4 +1,136 @@
 {
+  "always_local_files": {
+    "message": "Lokale Dateien immer übersetzen"
+  },
+  "more_actions": {
+    "message": "Weitere Aktionen"
+  },
+  "card_shadow": {
+    "message": "Kartenschatten"
+  },
+  "type_shadow": {
+    "message": "Textschatten"
+  },
+  "pages_pdf": {
+    "message": "Webseiten und PDF"
+  },
+  "selection_card": {
+    "message": "Übersetzungskarte"
+  },
+  "keyboard_shortcuts": {
+    "message": "Tastenkürzel"
+  },
+  "history_data": {
+    "message": "Verlauf und Daten"
+  },
+  "app_interface": {
+    "message": "Oberfläche"
+  },
+  "account_pro": {
+    "message": "Konto und Pro"
+  },
+  "quick_search": {
+    "message": "Einstellungen und Bereiche suchen"
+  },
+  "no_results": {
+    "message": "Keine Treffer"
+  },
+  "saved_items": {
+    "message": "Gespeichert"
+  },
+  "save_item": {
+    "message": "Speichern"
+  },
+  "saved_item": {
+    "message": "Gespeichert"
+  },
+  "input_auto": {
+    "message": "Beim Tippen übersetzen"
+  },
+  "selection_limit": {
+    "message": "Bei langen Auswahlen nachfragen (Zeichen)"
+  },
+  "interface_language": {
+    "message": "Sprache der Oberfläche"
+  },
+  "theme_system": {
+    "message": "System"
+  },
+  "theme_light": {
+    "message": "Hell"
+  },
+  "theme_dark": {
+    "message": "Dunkel"
+  },
+  "box_shadow_blur": {
+    "message": "Unschärfe des Kartenschattens"
+  },
+  "google_domain": {
+    "message": "Google-Übersetzungsdomain"
+  },
+  "icon_position": {
+    "message": "Position des Auswahlsymbols"
+  },
+  "pro_voice": {
+    "message": "Pro-Stimme"
+  },
+  "keep_history": {
+    "message": "Übersetzungen im Verlauf speichern"
+  },
+  "always_this_site": {
+    "message": "Diese Website immer übersetzen"
+  },
+  "empty_history": {
+    "message": "Hier erscheinen deine Übersetzungen."
+  },
+  "empty_saved": {
+    "message": "Speichere eine Übersetzung, um sie hier wiederzufinden."
+  },
+  "original_text": {
+    "message": "Original"
+  },
+  "result_text": {
+    "message": "Übersetzung"
+  },
+  "dictionary_title": {
+    "message": "Wörterbuch"
+  },
+  "summary_title": {
+    "message": "Zusammenfassung"
+  },
+  "summary_example": {
+    "message": "Beispielzusammenfassung"
+  },
+  "summary_example_text": {
+    "message": "Tägliches Lesen erweitert mit der Zeit den Wortschatz."
+  },
+  "copy_action": {
+    "message": "Kopieren"
+  },
+  "copied_action": {
+    "message": "Kopiert"
+  },
+  "advanced_settings": {
+    "message": "Erweiterte Einstellungen"
+  },
+  "secondary_background": {
+    "message": "Endfarbe des Verlaufs"
+  },
+  "back_button": {
+    "message": "Zurück"
+  },
+  "case_auto": {
+    "message": "Groß- und Kleinschreibung anpassen"
+  },
+  "app_version": {
+    "message": "Version"
+  },
+  "theme_custom": {
+    "message": "Benutzerdefiniert"
+  },
+  "remove_entry": {
+    "message": "Eintrag entfernen"
+  },
   "short_description": {
     "message": "Text auf Webseiten einfach übersetzen"
   },

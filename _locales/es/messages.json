@@ -1,4 +1,136 @@
 {
+  "always_local_files": {
+    "message": "Traducir siempre los archivos locales"
+  },
+  "more_actions": {
+    "message": "Más acciones"
+  },
+  "card_shadow": {
+    "message": "Sombra de la tarjeta"
+  },
+  "type_shadow": {
+    "message": "Sombra del texto"
+  },
+  "pages_pdf": {
+    "message": "Páginas web y PDF"
+  },
+  "selection_card": {
+    "message": "Tarjeta de selección"
+  },
+  "keyboard_shortcuts": {
+    "message": "Atajos de teclado"
+  },
+  "history_data": {
+    "message": "Historial y datos"
+  },
+  "app_interface": {
+    "message": "Interfaz"
+  },
+  "account_pro": {
+    "message": "Cuenta y Pro"
+  },
+  "quick_search": {
+    "message": "Buscar ajustes y secciones"
+  },
+  "no_results": {
+    "message": "Sin resultados"
+  },
+  "saved_items": {
+    "message": "Guardados"
+  },
+  "save_item": {
+    "message": "Guardar"
+  },
+  "saved_item": {
+    "message": "Guardado"
+  },
+  "input_auto": {
+    "message": "Traducir mientras escribo"
+  },
+  "selection_limit": {
+    "message": "Pedir confirmación para selecciones largas (caracteres)"
+  },
+  "interface_language": {
+    "message": "Idioma de la interfaz"
+  },
+  "theme_system": {
+    "message": "Sistema"
+  },
+  "theme_light": {
+    "message": "Claro"
+  },
+  "theme_dark": {
+    "message": "Oscuro"
+  },
+  "box_shadow_blur": {
+    "message": "Desenfoque de la sombra de la tarjeta"
+  },
+  "google_domain": {
+    "message": "Dominio de traducción de Google"
+  },
+  "icon_position": {
+    "message": "Posición del icono de selección"
+  },
+  "pro_voice": {
+    "message": "Voz Pro"
+  },
+  "keep_history": {
+    "message": "Guardar traducciones en el historial"
+  },
+  "always_this_site": {
+    "message": "Traducir siempre este sitio"
+  },
+  "empty_history": {
+    "message": "Aquí aparecerán tus traducciones."
+  },
+  "empty_saved": {
+    "message": "Guarda una traducción para encontrarla aquí."
+  },
+  "original_text": {
+    "message": "Original"
+  },
+  "result_text": {
+    "message": "Traducción"
+  },
+  "dictionary_title": {
+    "message": "Diccionario"
+  },
+  "summary_title": {
+    "message": "Resumen"
+  },
+  "summary_example": {
+    "message": "Ejemplo de resumen"
+  },
+  "summary_example_text": {
+    "message": "Leer un poco cada día ayuda a ampliar el vocabulario con el tiempo."
+  },
+  "copy_action": {
+    "message": "Copiar"
+  },
+  "copied_action": {
+    "message": "Copiado"
+  },
+  "advanced_settings": {
+    "message": "Ajustes avanzados"
+  },
+  "secondary_background": {
+    "message": "Color final del degradado"
+  },
+  "back_button": {
+    "message": "Atrás"
+  },
+  "case_auto": {
+    "message": "Ajustar mayúsculas y minúsculas"
+  },
+  "app_version": {
+    "message": "Versión"
+  },
+  "theme_custom": {
+    "message": "Personalizado"
+  },
+  "remove_entry": {
+    "message": "Eliminar entrada"
+  },
   "short_description": {
     "message": "Traduce fácilmente texto en páginas web"
   },

@@ -1,4 +1,136 @@
 {
+  "always_local_files": {
+    "message": "Luôn dịch tệp cục bộ"
+  },
+  "more_actions": {
+    "message": "Thao tác khác"
+  },
+  "card_shadow": {
+    "message": "Bóng thẻ"
+  },
+  "type_shadow": {
+    "message": "Bóng chữ"
+  },
+  "pages_pdf": {
+    "message": "Trang web và PDF"
+  },
+  "selection_card": {
+    "message": "Thẻ dịch văn bản đã chọn"
+  },
+  "keyboard_shortcuts": {
+    "message": "Phím tắt"
+  },
+  "history_data": {
+    "message": "Lịch sử và dữ liệu"
+  },
+  "app_interface": {
+    "message": "Giao diện"
+  },
+  "account_pro": {
+    "message": "Tài khoản và Pro"
+  },
+  "quick_search": {
+    "message": "Tìm cài đặt và mục"
+  },
+  "no_results": {
+    "message": "Không tìm thấy kết quả"
+  },
+  "saved_items": {
+    "message": "Đã lưu"
+  },
+  "save_item": {
+    "message": "Lưu"
+  },
+  "saved_item": {
+    "message": "Đã lưu"
+  },
+  "input_auto": {
+    "message": "Dịch khi nhập"
+  },
+  "selection_limit": {
+    "message": "Hỏi trước khi dịch vùng chọn dài (số ký tự)"
+  },
+  "interface_language": {
+    "message": "Ngôn ngữ giao diện"
+  },
+  "theme_system": {
+    "message": "Hệ thống"
+  },
+  "theme_light": {
+    "message": "Sáng"
+  },
+  "theme_dark": {
+    "message": "Tối"
+  },
+  "box_shadow_blur": {
+    "message": "Độ nhòe của bóng thẻ"
+  },
+  "google_domain": {
+    "message": "Tên miền Google Dịch"
+  },
+  "icon_position": {
+    "message": "Vị trí biểu tượng vùng chọn"
+  },
+  "pro_voice": {
+    "message": "Giọng đọc Pro"
+  },
+  "keep_history": {
+    "message": "Lưu bản dịch vào lịch sử"
+  },
+  "always_this_site": {
+    "message": "Luôn dịch trang web này"
+  },
+  "empty_history": {
+    "message": "Các bản dịch của bạn sẽ xuất hiện ở đây."
+  },
+  "empty_saved": {
+    "message": "Lưu bản dịch để tìm lại tại đây."
+  },
+  "original_text": {
+    "message": "Văn bản gốc"
+  },
+  "result_text": {
+    "message": "Bản dịch"
+  },
+  "dictionary_title": {
+    "message": "Từ điển"
+  },
+  "summary_title": {
+    "message": "Tóm tắt"
+  },
+  "summary_example": {
+    "message": "Ví dụ tóm tắt"
+  },
+  "summary_example_text": {
+    "message": "Duy trì thói quen đọc một chút mỗi ngày giúp bạn dần mở rộng vốn từ."
+  },
+  "copy_action": {
+    "message": "Sao chép"
+  },
+  "copied_action": {
+    "message": "Đã sao chép"
+  },
+  "advanced_settings": {
+    "message": "Cài đặt nâng cao"
+  },
+  "secondary_background": {
+    "message": "Màu cuối của dải chuyển sắc"
+  },
+  "back_button": {
+    "message": "Quay lại"
+  },
+  "case_auto": {
+    "message": "Giữ cách viết hoa và viết thường của câu"
+  },
+  "app_version": {
+    "message": "Phiên bản"
+  },
+  "theme_custom": {
+    "message": "Tùy chỉnh"
+  },
+  "remove_entry": {
+    "message": "Xóa mục"
+  },
   "short_description": {
     "message": "Dịch văn bản trên trang web dễ dàng"
   },

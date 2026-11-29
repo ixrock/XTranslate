@@ -1,4 +1,136 @@
 {
+  "always_local_files": {
+    "message": "Увек преводи локалне датотеке"
+  },
+  "more_actions": {
+    "message": "Још радњи"
+  },
+  "card_shadow": {
+    "message": "Сенка картице"
+  },
+  "type_shadow": {
+    "message": "Сенка текста"
+  },
+  "pages_pdf": {
+    "message": "Веб-странице и PDF"
+  },
+  "selection_card": {
+    "message": "Картица за изабрани текст"
+  },
+  "keyboard_shortcuts": {
+    "message": "Пречице на тастатури"
+  },
+  "history_data": {
+    "message": "Историја и подаци"
+  },
+  "app_interface": {
+    "message": "Интерфејс"
+  },
+  "account_pro": {
+    "message": "Налог и Pro"
+  },
+  "quick_search": {
+    "message": "Претражите подешавања и одељке"
+  },
+  "no_results": {
+    "message": "Нема резултата"
+  },
+  "saved_items": {
+    "message": "Сачувано"
+  },
+  "save_item": {
+    "message": "Сачувај"
+  },
+  "saved_item": {
+    "message": "Сачувано"
+  },
+  "input_auto": {
+    "message": "Преводи док куцам"
+  },
+  "selection_limit": {
+    "message": "Тражи потврду за дугачке изборе (број знакова)"
+  },
+  "interface_language": {
+    "message": "Језик интерфејса"
+  },
+  "theme_system": {
+    "message": "Системска"
+  },
+  "theme_light": {
+    "message": "Светла"
+  },
+  "theme_dark": {
+    "message": "Тамна"
+  },
+  "box_shadow_blur": {
+    "message": "Замућење сенке картице"
+  },
+  "google_domain": {
+    "message": "Домен Google преводиоца"
+  },
+  "icon_position": {
+    "message": "Положај иконе за избор"
+  },
+  "pro_voice": {
+    "message": "Pro глас"
+  },
+  "keep_history": {
+    "message": "Чувај преводе у историји"
+  },
+  "always_this_site": {
+    "message": "Увек преводи овај сајт"
+  },
+  "empty_history": {
+    "message": "Овде ће се појавити ваши преводи."
+  },
+  "empty_saved": {
+    "message": "Сачувајте превод да бисте га овде пронашли."
+  },
+  "original_text": {
+    "message": "Оригинал"
+  },
+  "result_text": {
+    "message": "Превод"
+  },
+  "dictionary_title": {
+    "message": "Речник"
+  },
+  "summary_title": {
+    "message": "Сажетак"
+  },
+  "summary_example": {
+    "message": "Пример сажетка"
+  },
+  "summary_example_text": {
+    "message": "Свакодневно кратко читање временом проширује речник."
+  },
+  "copy_action": {
+    "message": "Копирај"
+  },
+  "copied_action": {
+    "message": "Копирано"
+  },
+  "advanced_settings": {
+    "message": "Напредна подешавања"
+  },
+  "secondary_background": {
+    "message": "Завршна боја прелива"
+  },
+  "back_button": {
+    "message": "Назад"
+  },
+  "case_auto": {
+    "message": "Усклади велика и мала слова у реченицама"
+  },
+  "app_version": {
+    "message": "Верзија"
+  },
+  "theme_custom": {
+    "message": "Прилагођена"
+  },
+  "remove_entry": {
+    "message": "Уклони ставку"
+  },
   "short_description": {
     "message": "Лако преведите текст на веб страницама"
   },

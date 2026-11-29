@@ -1,4 +1,136 @@
 {
+  "always_local_files": {
+    "message": "Selalu terjemahkan berkas lokal"
+  },
+  "more_actions": {
+    "message": "Tindakan lainnya"
+  },
+  "card_shadow": {
+    "message": "Bayangan kartu"
+  },
+  "type_shadow": {
+    "message": "Bayangan teks"
+  },
+  "pages_pdf": {
+    "message": "Halaman web dan PDF"
+  },
+  "selection_card": {
+    "message": "Kartu teks pilihan"
+  },
+  "keyboard_shortcuts": {
+    "message": "Pintasan keyboard"
+  },
+  "history_data": {
+    "message": "Riwayat dan data"
+  },
+  "app_interface": {
+    "message": "Antarmuka"
+  },
+  "account_pro": {
+    "message": "Akun dan Pro"
+  },
+  "quick_search": {
+    "message": "Cari pengaturan dan bagian"
+  },
+  "no_results": {
+    "message": "Tidak ada hasil"
+  },
+  "saved_items": {
+    "message": "Tersimpan"
+  },
+  "save_item": {
+    "message": "Simpan"
+  },
+  "saved_item": {
+    "message": "Tersimpan"
+  },
+  "input_auto": {
+    "message": "Terjemahkan saat mengetik"
+  },
+  "selection_limit": {
+    "message": "Minta konfirmasi untuk pilihan panjang (karakter)"
+  },
+  "interface_language": {
+    "message": "Bahasa antarmuka"
+  },
+  "theme_system": {
+    "message": "Sistem"
+  },
+  "theme_light": {
+    "message": "Terang"
+  },
+  "theme_dark": {
+    "message": "Gelap"
+  },
+  "box_shadow_blur": {
+    "message": "Keburaman bayangan kartu"
+  },
+  "google_domain": {
+    "message": "Domain Google Terjemahan"
+  },
+  "icon_position": {
+    "message": "Posisi ikon pilihan"
+  },
+  "pro_voice": {
+    "message": "Suara Pro"
+  },
+  "keep_history": {
+    "message": "Simpan terjemahan dalam riwayat"
+  },
+  "always_this_site": {
+    "message": "Selalu terjemahkan situs ini"
+  },
+  "empty_history": {
+    "message": "Terjemahan Anda akan muncul di sini."
+  },
+  "empty_saved": {
+    "message": "Simpan terjemahan untuk menemukannya di sini."
+  },
+  "original_text": {
+    "message": "Teks asli"
+  },
+  "result_text": {
+    "message": "Terjemahan"
+  },
+  "dictionary_title": {
+    "message": "Kamus"
+  },
+  "summary_title": {
+    "message": "Ringkasan"
+  },
+  "summary_example": {
+    "message": "Contoh ringkasan"
+  },
+  "summary_example_text": {
+    "message": "Membaca sebentar setiap hari membantu memperkaya kosakata seiring waktu."
+  },
+  "copy_action": {
+    "message": "Salin"
+  },
+  "copied_action": {
+    "message": "Disalin"
+  },
+  "advanced_settings": {
+    "message": "Pengaturan lanjutan"
+  },
+  "secondary_background": {
+    "message": "Warna akhir gradasi"
+  },
+  "back_button": {
+    "message": "Kembali"
+  },
+  "case_auto": {
+    "message": "Sesuaikan huruf besar dan kecil dalam kalimat"
+  },
+  "app_version": {
+    "message": "Versi"
+  },
+  "theme_custom": {
+    "message": "Kustom"
+  },
+  "remove_entry": {
+    "message": "Hapus entri"
+  },
   "short_description": {
     "message": "Terjemahkan teks di halaman web dengan mudah"
   },

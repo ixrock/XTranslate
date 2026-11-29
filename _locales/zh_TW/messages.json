@@ -1,4 +1,136 @@
 {
+  "always_local_files": {
+    "message": "一律翻譯本機檔案"
+  },
+  "more_actions": {
+    "message": "更多操作"
+  },
+  "card_shadow": {
+    "message": "卡片陰影"
+  },
+  "type_shadow": {
+    "message": "文字陰影"
+  },
+  "pages_pdf": {
+    "message": "網頁與 PDF"
+  },
+  "selection_card": {
+    "message": "選取文字卡片"
+  },
+  "keyboard_shortcuts": {
+    "message": "鍵盤快速鍵"
+  },
+  "history_data": {
+    "message": "歷史記錄與資料"
+  },
+  "app_interface": {
+    "message": "介面"
+  },
+  "account_pro": {
+    "message": "帳戶與 Pro"
+  },
+  "quick_search": {
+    "message": "搜尋設定與功能"
+  },
+  "no_results": {
+    "message": "找不到結果"
+  },
+  "saved_items": {
+    "message": "已收藏"
+  },
+  "save_item": {
+    "message": "收藏"
+  },
+  "saved_item": {
+    "message": "已收藏"
+  },
+  "input_auto": {
+    "message": "輸入時自動翻譯"
+  },
+  "selection_limit": {
+    "message": "翻譯較長的選取文字前詢問（字元數）"
+  },
+  "interface_language": {
+    "message": "介面語言"
+  },
+  "theme_system": {
+    "message": "跟隨系統"
+  },
+  "theme_light": {
+    "message": "淺色"
+  },
+  "theme_dark": {
+    "message": "深色"
+  },
+  "box_shadow_blur": {
+    "message": "卡片陰影模糊程度"
+  },
+  "google_domain": {
+    "message": "Google 翻譯網域"
+  },
+  "icon_position": {
+    "message": "選取圖示位置"
+  },
+  "pro_voice": {
+    "message": "Pro 語音"
+  },
+  "keep_history": {
+    "message": "將翻譯儲存至歷史記錄"
+  },
+  "always_this_site": {
+    "message": "一律翻譯這個網站"
+  },
+  "empty_history": {
+    "message": "你的翻譯會顯示在這裡。"
+  },
+  "empty_saved": {
+    "message": "收藏譯文後，即可在此找到。"
+  },
+  "original_text": {
+    "message": "原文"
+  },
+  "result_text": {
+    "message": "譯文"
+  },
+  "dictionary_title": {
+    "message": "字典"
+  },
+  "summary_title": {
+    "message": "摘要"
+  },
+  "summary_example": {
+    "message": "摘要範例"
+  },
+  "summary_example_text": {
+    "message": "每天花一點時間閱讀，有助於逐步增加詞彙量。"
+  },
+  "copy_action": {
+    "message": "複製"
+  },
+  "copied_action": {
+    "message": "已複製"
+  },
+  "advanced_settings": {
+    "message": "進階設定"
+  },
+  "secondary_background": {
+    "message": "漸層結束顏色"
+  },
+  "back_button": {
+    "message": "返回"
+  },
+  "case_auto": {
+    "message": "配合句子的大小寫"
+  },
+  "app_version": {
+    "message": "版本"
+  },
+  "theme_custom": {
+    "message": "自訂"
+  },
+  "remove_entry": {
+    "message": "刪除記錄"
+  },
   "short_description": {
     "message": "簡單翻譯網頁上的文字"
   },
