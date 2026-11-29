@@ -137,7 +137,6 @@ export const catalog: Record<SettingGroup, Setting[]> = {
   card: [
     flag("showIconNearSelection", "display_icon_near_selection"), flag("showPopupAfterSelection", "display_popup_after_text_selected"),
     flag("showPopupOnClickBySelection", "display_on_click_by_selected_text"), flag("showPopupOnDoubleClick", "display_popup_on_double_click"),
-    flag("customPdfViewer", "translate_pdf_selection"),
     ...appearanceSettings,
     { id: "popupPosition", label: "popup_position_title", control: id => <select id={id} value={settingsStore.data.popupPosition} onChange={e =>
       settingsStore.data.popupPosition = e.target.value as PopupPosition}>{positionOptions()}</select> },
