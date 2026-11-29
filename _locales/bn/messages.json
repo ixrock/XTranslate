@@ -38,6 +38,12 @@
   "account_pro": {
     "message": "অ্যাকাউন্ট ও Pro"
   },
+  "listen_original": {
+    "message": "মূল লেখা শুনুন"
+  },
+  "listen_translation": {
+    "message": "অনুবাদ শুনুন"
+  },
   "quick_search": {
     "message": "সেটিংস ও বিভাগ খুঁজুন"
   },

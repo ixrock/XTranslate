@@ -38,6 +38,12 @@
   "account_pro": {
     "message": "계정 및 Pro"
   },
+  "listen_original": {
+    "message": "원문 듣기"
+  },
+  "listen_translation": {
+    "message": "번역문 듣기"
+  },
   "quick_search": {
     "message": "설정 및 메뉴 검색"
   },

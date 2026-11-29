@@ -52,7 +52,7 @@ export const UserHistoryItem = observer(({ item, showDetails, highlightSearch }:
         <div className="text box grow flex gaps align-center">
           {showDetails && (
             <Icon
-              className="icons tts" aria-label={getMessage("tts_button")}
+              className="icons tts" aria-label={getMessage("listen_original")} tooltip={getMessage("listen_original")}
               material={materialIcons.ttsPlay}
               onClick={prevDefault(() => translator.speak(text, langFrom))}
             />
@@ -66,6 +66,9 @@ export const UserHistoryItem = observer(({ item, showDetails, highlightSearch }:
           {transcription ? <span className="transcription">({transcription})</span> : null}
         </div>
         <div className={cssNames("translation box grow", { rtl: isRTL(langTo) })}>
+          {showDetails && <Icon className="icons tts" material={materialIcons.ttsPlay}
+            aria-label={getMessage("listen_translation")} tooltip={getMessage("listen_translation")}
+            onClick={prevDefault(() => translator.speak(translation, langTo))}/>}
           <a
             href={reverseTranslationUrl}
             onClick={prevDefault(() => navigate(reverseTranslationUrl))}

@@ -47,6 +47,12 @@
   "account_pro": {
     "message": "Account and Pro"
   },
+  "listen_original": {
+    "message": "Listen to original"
+  },
+  "listen_translation": {
+    "message": "Listen to translation"
+  },
   "quick_search": {
     "message": "Find settings and sections"
   },

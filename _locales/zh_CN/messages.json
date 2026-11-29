@@ -38,6 +38,12 @@
   "account_pro": {
     "message": "账户和 Pro"
   },
+  "listen_original": {
+    "message": "朗读原文"
+  },
+  "listen_translation": {
+    "message": "朗读译文"
+  },
   "quick_search": {
     "message": "搜索设置和功能"
   },

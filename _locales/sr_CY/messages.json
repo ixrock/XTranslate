@@ -38,6 +38,12 @@
   "account_pro": {
     "message": "Налог и Pro"
   },
+  "listen_original": {
+    "message": "Слушај оригинал"
+  },
+  "listen_translation": {
+    "message": "Слушај превод"
+  },
   "quick_search": {
     "message": "Претражите подешавања и одељке"
   },

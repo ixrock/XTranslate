@@ -38,6 +38,12 @@
   "account_pro": {
     "message": "Akun dan Pro"
   },
+  "listen_original": {
+    "message": "Dengarkan teks asli"
+  },
+  "listen_translation": {
+    "message": "Dengarkan terjemahan"
+  },
   "quick_search": {
     "message": "Cari pengaturan dan bagian"
   },

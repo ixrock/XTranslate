@@ -38,6 +38,12 @@
   "account_pro": {
     "message": "Tài khoản và Pro"
   },
+  "listen_original": {
+    "message": "Nghe văn bản gốc"
+  },
+  "listen_translation": {
+    "message": "Nghe bản dịch"
+  },
   "quick_search": {
     "message": "Tìm cài đặt và mục"
   },

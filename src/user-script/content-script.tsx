@@ -389,12 +389,6 @@ export class ContentScript extends React.Component {
     this.setTooltipHTML(""); // reset
   }
 
-  speak() {
-    if (!this.translation) return;
-    const { vendor, originalText, langDetected } = this.translation;
-    return getTranslator(vendor).speak(originalText, langDetected);
-  }
-
   @action
   hidePopup() {
     if (this.isPopupHidden) {
@@ -778,7 +772,7 @@ export class ContentScript extends React.Component {
   }
 
   render() {
-    const { translation, error, popupPosition, speak, summarized, summarize } = this;
+    const { translation, error, popupPosition, summarized, summarize } = this;
 
     return (
       <>
@@ -789,7 +783,6 @@ export class ContentScript extends React.Component {
           style={popupPosition}
           translation={translation}
           error={error}
-          speak={speak}
           lastParams={this.lastParams}
           onProviderChange={this.translateWith}
           summarize={summarize}

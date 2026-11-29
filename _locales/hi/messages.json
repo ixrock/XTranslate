@@ -38,6 +38,12 @@
   "account_pro": {
     "message": "खाता और Pro"
   },
+  "listen_original": {
+    "message": "मूल पाठ सुनें"
+  },
+  "listen_translation": {
+    "message": "अनुवाद सुनें"
+  },
   "quick_search": {
     "message": "सेटिंग और अनुभाग खोजें"
   },

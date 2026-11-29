@@ -38,6 +38,12 @@
   "account_pro": {
     "message": "Účet a Pro"
   },
+  "listen_original": {
+    "message": "Vypočuť si originál"
+  },
+  "listen_translation": {
+    "message": "Vypočuť si preklad"
+  },
   "quick_search": {
     "message": "Hľadať nastavenia a sekcie"
   },

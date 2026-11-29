@@ -98,7 +98,7 @@ const VoiceDemo = observer(({ provider }: { provider: ProviderCodeName }) => {
   const [sample, setSample] = React.useState(provider === ProviderCodeName.BING ? "Quick brown fox jumps over the lazy dog" : "Hello world");
   return <div className="voice-demo">
     <input aria-label={getMessage("tts_play_demo_sound_edit")} value={sample} onChange={evt => setSample(evt.target.value)}/>
-    <button type="button" onClick={() => void getTranslator(provider).speak(sample)}>{getMessage("tts_play_demo_sound")}</button>
+    <button type="button" onClick={() => void getTranslator(provider).playSpeech(sample, undefined, provider !== ProviderCodeName.XTRANSLATE_PRO)}>{getMessage("tts_play_demo_sound")}</button>
   </div>;
 });
 

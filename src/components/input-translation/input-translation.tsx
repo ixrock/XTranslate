@@ -49,7 +49,7 @@ export class InputTranslation extends React.Component {
   @observable isSummarizing = false;
   @observable showExample = false;
   @observable copied = false;
-  @observable isSpeaking = false;
+  @observable.ref speech?: { side: "source" | "target" };
   @observable isPaused = false;
 
   constructor(props: object) {
@@ -77,7 +77,7 @@ export class InputTranslation extends React.Component {
     this.lastRoute++;
     clearTimeout(this.autoTimer);
     clearTimeout(this.copyTimer);
-    if (this.isSpeaking) getTranslator(this.params.provider).stopSpeaking();
+    if (this.speech) getTranslator(this.params.provider).stopSpeaking();
   }
 
   private async restore(route: TranslationPageParams & { reader?: string }) {
@@ -117,14 +117,15 @@ export class InputTranslation extends React.Component {
   update(change: Partial<TranslationPageParams>) {
     const next = { ...this.params, ...change };
     if (isEqual(next, this.params)) return;
-    if (this.isSpeaking) getTranslator(this.params.provider).stopSpeaking();
+    if (this.speech) getTranslator(this.params.provider).stopSpeaking();
     this.revision++;
     this.params = next;
     this.pendingTranslation = undefined;
     this.translation = undefined;
     this.error = undefined;
     this.summarized = "";
-    this.isLoading = this.isSummarizing = this.showExample = this.copied = this.isSpeaking = this.isPaused = false;
+    this.speech = undefined;
+    this.isLoading = this.isSummarizing = this.showExample = this.copied = this.isPaused = false;
   }
 
   onProviderChange = (provider: ProviderCodeName) => {
@@ -172,29 +173,39 @@ export class InputTranslation extends React.Component {
     }
   }
 
-  speak = async () => {
-    const { provider, text, from } = this.params;
+  private async speak(side: "source" | "target") {
+    const { provider, from } = this.params;
     const translator = getTranslator(provider);
-    if (this.isSpeaking) {
+    if (this.speech?.side === side) {
       this.isPaused = !this.isPaused;
       translator.pauseSpeaking();
       return;
     }
-    const revision = this.revision;
-    if (from === "auto" && provider === ProviderCodeName.GOOGLE) {
-      await this.translate();
-      if (revision !== this.revision || !this.translation) return;
-    }
-    this.isSpeaking = true;
+    const text = side === "source" ? this.params.text : this.translation?.translation;
+    if (!text) return;
+    const lang = side === "source" ? this.translation?.langDetected ?? from : this.translation.langTo;
+    const playback = this.speech = { side };
     this.isPaused = false;
-    const reset = () => { if (revision === this.revision) this.isSpeaking = this.isPaused = false; };
+    const reset = () => { if (this.speech === playback) this.speech = undefined; };
     try {
-      const media = await translator.speak(text, this.translation?.langDetected ?? from);
-      if (media instanceof SpeechSynthesisUtterance) media.onend = reset;
-      if (media instanceof HTMLAudioElement) media.onended = reset;
-      if (!media) reset();
+      const media = await translator.speak(text, lang);
+      if (this.speech !== playback) return;
+      if (media) {
+        media.addEventListener("end", reset, { once: true });
+        media.addEventListener("ended", reset, { once: true });
+        media.addEventListener("error", reset, { once: true });
+        if (this.isPaused) translator.pauseSpeaking(false);
+      } else reset();
     } catch { reset(); }
-  };
+  }
+
+  private speechButton(side: "source" | "target") {
+    const label = getMessage(side === "source" ? "listen_original" : "listen_translation");
+    return <button className="workspace-action" title={label} aria-label={label} aria-pressed={this.speech?.side === side && !this.isPaused}
+      onClick={() => void this.speak(side)}>
+      <Icon small material={this.speech?.side === side && !this.isPaused ? "pause" : "volume_up"}/>{getMessage("tts_button")}
+    </button>;
+  }
 
   summarize = async () => {
     if (!this.params.text.trim() || this.isSummarizing) return;
@@ -233,6 +244,7 @@ export class InputTranslation extends React.Component {
       {transcription && <p className="transcription">[{transcription}]</p>}
       <div className="result-actions">
         <button className="workspace-action primary" onClick={this.copy}><Icon small material={this.copied ? "check" : materialIcons.copyTranslation}/>{getMessage(this.copied ? "copied_action" : "copy_action")}</button>
+        {this.speechButton("target")}
         <button className="workspace-action" aria-pressed={favorite} onClick={() => void saveToFavoritesAction({ item: this.translation, isFavorite: !favorite, source: "translate_tab" })}>
           <Icon small material={favorite ? "bookmark" : "bookmark_border"}/>{getMessage(favorite ? "saved_item" : "save_item")}
         </button>
@@ -336,7 +348,7 @@ export class InputTranslation extends React.Component {
             disabled={!canTranslate || this.isLoading} aria-keyshortcuts="Enter" onClick={() => void this.translate()}>
             {getMessage("translate_button")} <kbd>Enter</kbd>
           </button>}
-          {canTranslate && <button className="workspace-action" onClick={this.speak}><Icon small material={this.isSpeaking && !this.isPaused ? "pause" : "volume_up"}/>{getMessage("tts_button")}</button>}
+          {canTranslate && this.speechButton("source")}
           <div className="provider-row"><SelectProvider aria-label={getMessage("settings_translation_provider_select_title")} value={provider}
             onChange={this.onProviderChange} filter={p => p.isAvailable()}/></div>
         </div>

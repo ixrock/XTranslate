@@ -38,6 +38,12 @@
   "account_pro": {
     "message": "الحساب وPro"
   },
+  "listen_original": {
+    "message": "الاستماع إلى النص الأصلي"
+  },
+  "listen_translation": {
+    "message": "الاستماع إلى الترجمة"
+  },
   "quick_search": {
     "message": "البحث في الإعدادات والأقسام"
   },

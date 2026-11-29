@@ -38,6 +38,12 @@
   "account_pro": {
     "message": "Account e Pro"
   },
+  "listen_original": {
+    "message": "Ascolta l’originale"
+  },
+  "listen_translation": {
+    "message": "Ascolta la traduzione"
+  },
   "quick_search": {
     "message": "Cerca impostazioni e sezioni"
   },

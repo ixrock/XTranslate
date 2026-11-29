@@ -47,6 +47,12 @@
   "account_pro": {
     "message": "Аккаунт и Pro"
   },
+  "listen_original": {
+    "message": "Озвучить оригинал"
+  },
+  "listen_translation": {
+    "message": "Озвучить перевод"
+  },
   "quick_search": {
     "message": "Поиск настроек и разделов"
   },

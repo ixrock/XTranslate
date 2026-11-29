@@ -47,7 +47,7 @@ class Google extends Translator {
   }
 
   getAudioUrl(text: string, lang: string) {
-    if (text.length > this.ttsMaxLength) return;
+    if (!lang || text.length > this.ttsMaxLength) return;
     const textEncoded = encodeURIComponent(text);
     const apiClient = this.apiClient.get();
     return this.apiUrl + `/translate_tts?client=${apiClient}&ie=UTF-8&tl=${lang}&q=${textEncoded}`;

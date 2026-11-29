@@ -32,7 +32,6 @@ export interface PopupProps extends React.HTMLProps<any> {
   error: Partial<ITranslationError> | undefined;
   summarized?: string;
   onProviderChange?(name: ProviderCodeName): void;
-  speak?(): Promise<HTMLAudioElement | SpeechSynthesisUtterance | void>;
   summarize?(evt: React.MouseEvent): Promise<void>;
   aiDemoTranslation?: boolean;
   aiDemoTranslationRequest?(evt: React.MouseEvent): void;
@@ -191,21 +190,6 @@ export class Popup extends React.Component<PopupProps> {
     )
   }
 
-  // TODO: support paused/playing icon state
-  renderPlayTextIcon() {
-    if (!this.settings.showTextToSpeechIcon) {
-      return;
-    }
-    return (
-      <Icon
-        className={styles.icon}
-        material={materialIcons.ttsPlay}
-        tooltip={getMessage("popup_play_icon_title")}
-        onClick={prevDefault(this.props.speak)}
-      />
-    );
-  }
-
   renderSummarizeIcon() {
     if (!this.settings.showPopupSummarizeIcon) {
       return;
@@ -344,15 +328,19 @@ export class Popup extends React.Component<PopupProps> {
             {transcription ? <i className={styles.transcription}>{" "}[{transcription}]</i> : null}
           </div>
           <div className={styles.icons}>
-            {this.renderPlayTextIcon()}
+            {this.settings.showTextToSpeechIcon && <Icon className={styles.icon} material={materialIcons.ttsPlay}
+              aria-label={getMessage("listen_translation")} tooltip={getMessage("listen_translation")} disabled={this.props.previewMode}
+              onClick={() => void translator.speak(translation, langTo)}/>}
             {longText && this.renderSummarizeIcon()}
             {this.renderSaveToFavoritesIcon()}
             {this.renderCopyTranslationIcon(this.translation)}
             {this.renderProviderSelectIcon()}
             {longText && reader}
-            {(this.props.previewMode || !longText || trial) && <details className={styles.moreActions}>
+            {(this.props.previewMode || !longText || trial || this.settings.showTextToSpeechIcon) && <details className={styles.moreActions}>
               <summary aria-label={getMessage("more_actions")} title={getMessage("more_actions")}><Icon small material="more_horiz"/></summary>
               <div className={styles.additionalActions}>
+                {this.settings.showTextToSpeechIcon && <button type="button" disabled={this.props.previewMode}
+                  onClick={() => void translator.speak(this.translation.originalText, langFrom)}>{getMessage("listen_original")}</button>}
                 {!longText && this.settings.showPopupSummarizeIcon && <button type="button" onClick={this.props.summarize} disabled={this.props.isSummarizing}>{getMessage("summarize_button")} · Pro</button>}
                 {!longText && reader}
                 {trial}

@@ -38,6 +38,12 @@
   "account_pro": {
     "message": "帳戶與 Pro"
   },
+  "listen_original": {
+    "message": "朗讀原文"
+  },
+  "listen_translation": {
+    "message": "朗讀譯文"
+  },
   "quick_search": {
     "message": "搜尋設定與功能"
   },

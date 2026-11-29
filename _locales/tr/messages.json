@@ -38,6 +38,12 @@
   "account_pro": {
     "message": "Hesap ve Pro"
   },
+  "listen_original": {
+    "message": "Kaynak metni dinle"
+  },
+  "listen_translation": {
+    "message": "Çeviriyi dinle"
+  },
   "quick_search": {
     "message": "Ayar ve bölüm ara"
   },

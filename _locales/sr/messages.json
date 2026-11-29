@@ -38,6 +38,12 @@
   "account_pro": {
     "message": "Nalog i Pro"
   },
+  "listen_original": {
+    "message": "Slušaj original"
+  },
+  "listen_translation": {
+    "message": "Slušaj prevod"
+  },
   "quick_search": {
     "message": "Pretražite podešavanja i odeljke"
   },

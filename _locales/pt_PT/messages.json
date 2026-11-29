@@ -38,6 +38,12 @@
   "account_pro": {
     "message": "Conta e Pro"
   },
+  "listen_original": {
+    "message": "Ouvir o original"
+  },
+  "listen_translation": {
+    "message": "Ouvir a tradução"
+  },
   "quick_search": {
     "message": "Pesquisar definições e secções"
   },

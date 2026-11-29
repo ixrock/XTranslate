@@ -38,6 +38,12 @@
   "account_pro": {
     "message": "アカウントと Pro"
   },
+  "listen_original": {
+    "message": "原文を読み上げる"
+  },
+  "listen_translation": {
+    "message": "訳文を読み上げる"
+  },
   "quick_search": {
     "message": "設定や項目を検索"
   },
