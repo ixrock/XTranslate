@@ -2,6 +2,7 @@
 // TODO: support pluralization via Intl.PluralRules(locale);
 
 import React, { ReactNode } from "react";
+import memoize from "lodash/memoize";
 import AvailableLocales from "../_locales/_locales.json";
 import DefaultLocale from "../_locales/en/messages.json";
 import { proxyRequest } from "@/background/httpProxy.bgc";
@@ -40,7 +41,20 @@ export function getLocale(): Locale {
 }
 
 export function getIntlLocale(): string {
-  return getLocale().replace("_", "-");
+  const locale = getLocale();
+  if (locale === "sr") return "sr-Latn";
+  if (locale === "sr_CY") return "sr-Cyrl";
+  return locale.replace("_", "-");
+}
+
+const languageNames = memoize((locale: string) => new Intl.DisplayNames(locale, { type: "language", fallback: "none" }));
+
+export function getLanguageName(code: string, fallback = code): string {
+  try {
+    return languageNames(getIntlLocale()).of(code) ?? fallback;
+  } catch {
+    return fallback;
+  }
 }
 
 export function getSystemLocale(): Locale {

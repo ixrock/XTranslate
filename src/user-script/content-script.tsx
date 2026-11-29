@@ -4,7 +4,7 @@ import "../setup";
 import "./content-script.scss"
 import React from "react";
 import { createRoot, Root } from "react-dom/client";
-import { action, computed, makeObservable, observable, toJS } from "mobx";
+import { action, computed, makeObservable, observable, reaction, toJS } from "mobx";
 import { observer } from "mobx-react";
 import debounce from 'lodash/debounce';
 import isEmpty from 'lodash/isEmpty';
@@ -17,10 +17,11 @@ import { getManifest, getURL, isExtensionContextAlive, MessageType, onMessage, P
 import { proxyRequest } from "../background/httpProxy.bgc";
 import { sendMetric } from "../background/metrics.bgc";
 import { fullPageTranslateHotkey, popupHotkey, popupSkipInjectionUrls, settingsStore } from "../components/settings/settings.storage";
-import { getNextTranslator, getTranslator, getXTranslatePro, ITranslationError, ITranslationResult, ProviderCodeName, Translator } from "../providers";
+import { getNextTranslator, getTranslator, getXTranslatePro, ITranslationError, ITranslationResult, ProviderCodeName } from "../providers";
 import { XTranslateIcon } from "./xtranslate-icon";
 import { XTranslateTooltip } from "./xtranslate-tooltip";
-import { pageTranslationStorage, PageTranslator } from "./page-translator";
+import { pageTranslationStorage, PageTranslator, setPageTranslationProvider } from "./page-translator";
+import { PageTranslationBar, pageBarTag } from "./page-translation-bar";
 import { Tooltip } from "@/components/tooltip";
 import { Popup } from "../components/popup";
 import { Icon } from "@/components/icon";
@@ -42,8 +43,7 @@ export class ContentScript extends React.Component {
     await preloadAppData(
       this.preloadCss(),
       popupSkipInjectionUrls.load(),
-      pageTranslationStorage.load(),
-      userSubscriptionRefreshAction(),
+      this.preloadPageTranslation(window),
     );
 
     // skip content-script injection for specific urls to avoid bugs, e.g. for cloudflare captcha iframe checks
@@ -66,6 +66,17 @@ export class ContentScript extends React.Component {
 
     appRootNode.render(<link rel="stylesheet" href={this.cssStylesUrl}/>);
     rootNode.render(<ContentScript/>);
+  }
+
+  static async preloadPageTranslation(win: Window) {
+    await pageTranslationStorage.load();
+    const settings = pageTranslationStorage.get();
+    const resumePro = win === win.top && settings.provider === ProviderCodeName.XTRANSLATE_PRO
+      && settings.alwaysTranslatePages.includes(win.location.origin);
+    const subscribed = await userSubscriptionRefreshAction({ force: resumePro });
+    if (resumePro && !subscribed && pageTranslationStorage.get().provider === ProviderCodeName.XTRANSLATE_PRO) {
+      setPageTranslationProvider(ProviderCodeName.GOOGLE);
+    }
   }
 
   static async preloadCss() {
@@ -97,6 +108,7 @@ export class ContentScript extends React.Component {
   private mousePos = { x: 0, y: 0 };
   private mouseTarget: HTMLElement = document.body;
   private pageTranslator = new PageTranslator();
+  private pageActionRevision = 0;
   private tooltipRef = React.createRef<HTMLElement>();
 
   @observable.ref lastParams: TranslatePayload; // last used translation payload
@@ -104,17 +116,26 @@ export class ContentScript extends React.Component {
   @observable.ref error: Partial<ITranslationError>;
   @observable.ref selectionRects: DOMRectNormalized[] = [];
   @observable summarized = "";
+  @observable showSummaryExample = false;
+  @observable isSummarizing = false;
+  private revision = 0;
   @observable popupPosition: React.CSSProperties = {};
   @observable selectedText = "";
   @observable isSelectingText = false;
   @observable isRtlSelection = false;
   @observable isIconVisible = false;
   @observable isLoading = false;
+  @observable changingPair = false;
   @observable isFreeTrialUsed = false;
 
-  async componentDidMount() {
+  componentDidMount() {
     this.bindEvents();
-    void this.initPageAutoTranslation();
+    if (ContentScript.isTopFrame) {
+      this.unmount.push(
+        reaction(() => this.pageTranslator.isEnabled, this.syncPageTranslation, { fireImmediately: true }),
+        () => this.pageTranslator.stopAutoTranslation(),
+      );
+    }
   }
 
   private bindEvents() {
@@ -128,7 +149,9 @@ export class ContentScript extends React.Component {
     document.addEventListener("mousemove", this.onMouseMove, { signal, capture: true });
     document.addEventListener("mousedown", this.onMouseDown, { signal, capture: true });
     document.addEventListener("dblclick", this.onDoubleClick, { signal, capture: true });
-    document.addEventListener("keydown", this.onKeyDown, { signal, capture: true });
+    document.addEventListener("keydown", evt => {
+      if (ContentScript.isOutsideRenderRoot(evt.target as HTMLElement)) this.onKeyDown(evt);
+    }, { signal, capture: true });
     window.addEventListener("scroll", this.updatePopupPositionLazy, { signal });
     window.addEventListener("resize", this.updatePopupPositionLazy, { signal });
 
@@ -141,7 +164,7 @@ export class ContentScript extends React.Component {
       function unbindDOMEvents() {
         abortCtrl.abort();
       },
-      onMessage(MessageType.TRANSLATE_FULL_PAGE, this.handlePageAutoTranslation),
+      ContentScript.isTopFrame && onMessage(MessageType.TRANSLATE_FULL_PAGE, this.handlePageAutoTranslation),
       onMessage(MessageType.GET_SELECTED_TEXT, this.getSelectedTextAction),
     );
   }
@@ -153,7 +176,7 @@ export class ContentScript extends React.Component {
   }
 
   @computed get isPopupHidden() {
-    return !(this.translation || this.error) && !this.summarized;
+    return !(this.translation || this.error || this.summarized || this.changingPair);
   }
 
   @computed get iconPosition(): React.CSSProperties {
@@ -220,23 +243,24 @@ export class ContentScript extends React.Component {
   }
 
   @action
-  async translate({ internal, ...payloadParams }: Partial<TranslatePayload> = {}, customLoader?: Translator["translate"]) {
-    const payload = this.lastParams = this.getPayloadParams(payloadParams);
+  async translate({ internal, ...payloadParams }: Partial<TranslatePayload> = {}, { changingPair = false, freeTrial = false } = {}) {
+    const payload = this.getPayloadParams(payloadParams);
 
     this.checkContextInvalidationError();
     this.hideIcon();
 
     if (!this.translationConfirmationCheck(payload)) return;
+    this.lastParams = payload;
     this.resetState();
+    this.changingPair = changingPair;
+    this.isFreeTrialUsed = freeTrial;
+    const revision = this.revision;
     this.isLoading = true;
 
     try {
-      const translationResult = await (async () => {
-        const translation = await customLoader?.(payload);
-        return translation ?? await getTranslator(payload.provider).translate(payload);
-      })();
+      const translationResult = freeTrial ? await getXTranslatePro().translateTrial(payload) : await getTranslator(payload.provider).translate(payload);
 
-      if (!isEqual(payload, this.lastParams)) {
+      if (revision !== this.revision || !isEqual(payload, this.lastParams)) {
         return;
       }
 
@@ -251,6 +275,7 @@ export class ContentScript extends React.Component {
         });
       }
     } catch (err) {
+      if (revision !== this.revision) return;
       this.error = err;
 
       if (!internal) {
@@ -263,8 +288,11 @@ export class ContentScript extends React.Component {
         })
       }
     } finally {
-      this.isLoading = false;
-      this.refinePosition();
+      if (revision === this.revision) {
+        this.isLoading = false;
+        this.changingPair = false;
+        this.refinePosition();
+      }
     }
   }
 
@@ -291,79 +319,38 @@ export class ContentScript extends React.Component {
     return selectedText || "";
   }
 
-  @action
-  private setFullPageProvider(provider: ProviderCodeName) {
-    const translator = getTranslator(provider);
-    if (!translator) return;
-
-    const supportedLanguages = translator.getSupportedLanguages(this.pageTranslator.settings);
-    this.pageTranslator.settings.provider = provider;
-    this.pageTranslator.settings.langFrom = supportedLanguages.langFrom;
-    this.pageTranslator.settings.langTo = supportedLanguages.langTo;
-  }
-
-  private async initPageAutoTranslation() {
-    const autoTranslationEnabled = this.pageTranslator.isEnabled;
-
-    if (autoTranslationEnabled) {
-      await this.subscriptionRequirementCheck();
-      this.startPageAutoTranslation();
-    }
-  }
-
   private async handlePageAutoTranslation({ action, provider }: TranslateFullPagePayload = {}) {
-    const autoTranslationEnabled = this.pageTranslator.isEnabled;
-
-    if (provider) {
-      this.setFullPageProvider(provider);
-    }
-
-    const subscriptionRequired = await this.subscriptionRequirementCheck();
-    if (subscriptionRequired) {
-      userStore.showSubscribeDialog();
+    if (!ContentScript.isTopFrame || !action) return;
+    const revision = ++this.pageActionRevision;
+    if (action === "stop" || (action === "toggle" && this.pageTranslator.isEnabled)) {
+      this.pageTranslator.setAutoTranslatingPages({ disabled: [document.URL] });
       return;
     }
 
-    switch (action) {
-    case "start":
-      if (autoTranslationEnabled) this.stopPageAutoTranslation();
-      this.startPageAutoTranslation();
-      break;
-
-    case "stop":
-      this.stopPageAutoTranslation();
-      break;
-
-    case "toggle":
-      if (autoTranslationEnabled) this.stopPageAutoTranslation();
-      else this.startPageAutoTranslation();
-      break;
+    if ((provider ?? this.pageTranslator.settings.provider) === ProviderCodeName.XTRANSLATE_PRO) {
+      const subscribed = await userSubscriptionRefreshAction({ force: true });
+      if (revision !== this.pageActionRevision) return;
+      if (!subscribed) {
+        if (!provider) setPageTranslationProvider(ProviderCodeName.GOOGLE);
+        userStore.showSubscribeDialog();
+        return;
+      }
     }
+
+    if (provider) setPageTranslationProvider(provider);
+    this.pageTranslator.setAutoTranslatingPages({ enabled: [document.URL] });
   }
 
-  private async subscriptionRequirementCheck(): Promise<boolean> {
-    const { provider } = this.pageTranslator.settings;
-    if (provider !== ProviderCodeName.XTRANSLATE_PRO) return;
-
-    await userSubscriptionRefreshAction({ force: true });
-
-    if (!userStore.isProActive) {
-      this.setFullPageProvider(ProviderCodeName.GOOGLE); // fallback to free provider
-      return true;
+  private syncPageTranslation(enabled: boolean, previouslyEnabled?: boolean) {
+    if (!enabled) {
+      if (previouslyEnabled === undefined) return;
+      ++this.pageActionRevision;
+      this.pageTranslator.stopAutoTranslation();
+      this.setTooltipHTML("");
+      return;
     }
-  }
-
-  @action
-  private startPageAutoTranslation(pageUrl = document.URL) {
-    if (!ContentScript.isTopFrame) {
-      return; // applicable only top window frames
-    }
-
     const { provider, langTo, langFrom } = this.pageTranslator.settings;
-
-    // start auto-translation for current page
     this.pageTranslator.startAutoTranslation();
-    this.pageTranslator.setAutoTranslatingPages({ enabled: [pageUrl] });
 
     void sendMetric("translate_used", {
       source: "fullpage",
@@ -371,21 +358,6 @@ export class ContentScript extends React.Component {
       lang_from: langFrom,
       lang_to: langTo,
     });
-  }
-
-  @action
-  private stopPageAutoTranslation(pageUrl = document.URL) {
-    if (!ContentScript.isTopFrame) return;
-
-    this.pageTranslator.setAutoTranslatingPages({ disabled: [pageUrl] });
-    this.pageTranslator.stopAutoTranslation();
-    this.setTooltipHTML(""); // reset
-  }
-
-  speak() {
-    if (!this.translation) return;
-    const { vendor, originalText, langDetected } = this.translation;
-    return getTranslator(vendor).speak(originalText, langDetected);
   }
 
   @action
@@ -407,9 +379,13 @@ export class ContentScript extends React.Component {
 
   @action
   resetState() {
+    this.revision++;
+    this.showSummaryExample = false;
+    this.isSummarizing = false;
     this.translation = null;
     this.error = null;
     this.isLoading = false;
+    this.changingPair = false;
     this.summarized = "";
     this.isFreeTrialUsed = false;
   }
@@ -421,7 +397,7 @@ export class ContentScript extends React.Component {
   }
 
   static isOutsideRenderRoot(elem: HTMLElement): boolean {
-    return !ContentScript.rootElem.contains(elem);
+    return elem?.localName !== pageBarTag && !ContentScript.rootElem.contains(elem);
   }
 
   normalizeRect(rect: DOMRect, { withScroll = false } = {}): DOMRectNormalized {
@@ -476,7 +452,7 @@ export class ContentScript extends React.Component {
   @action
   refinePosition() {
     const hasAutoPosition = settingsStore.data.popupPosition === "";
-    if (!hasAutoPosition || !this.selectionRects.length) {
+    if (!hasAutoPosition || !this.selectionRects?.length) {
       return; // skip: no position refining is needed
     }
 
@@ -543,7 +519,7 @@ export class ContentScript extends React.Component {
   }
 
   isClickedOnSelection() {
-    if (!this.selectedText || !this.selectionRects.length) return;
+    if (!this.selectedText || !this.selectionRects?.length) return;
     const { x, y } = this.mousePos;
 
     return this.selectionRects.some(({ left, top, right, bottom }) => {
@@ -605,12 +581,10 @@ export class ContentScript extends React.Component {
   onMouseDown(evt: MouseEvent) {
     const clickedElem = evt.target as HTMLElement;
     const rightBtnClick = evt.button === 2;
-    if (rightBtnClick) return;
+    if (rightBtnClick || !ContentScript.isOutsideRenderRoot(clickedElem)) return;
 
-    if (ContentScript.isOutsideRenderRoot(clickedElem)) {
-      this.hideIcon();
-      !this.isLoading && this.hidePopup();
-    }
+    this.hideIcon();
+    this.hidePopup();
 
     if (settingsStore.data.showPopupOnClickBySelection && this.isClickedOnSelection()) {
       evt.preventDefault();
@@ -731,7 +705,7 @@ export class ContentScript extends React.Component {
 
     return (
       <div style={iconPosition} inert={this.isSelectingText}>
-        {isLoading && <Icon svg="spinner"/>}
+        {isLoading && !this.changingPair && <Icon svg="spinner"/>}
         {!isLoading && isIconVisible && <XTranslateIcon onMouseDown={onIconClick} title={translateIconTitle}/>}
       </div>
     )
@@ -741,52 +715,53 @@ export class ContentScript extends React.Component {
   async summarize(evt: React.MouseEvent) {
     evt.stopPropagation();
 
-    if (!this.lastParams) {
-      this.lastParams = this.getPayloadParams();
+    if (!userStore.isProActive) {
+      this.showSummaryExample = !this.showSummaryExample;
+      return;
     }
-
-    this.lastParams.provider = ProviderCodeName.XTRANSLATE_PRO;
-    this.resetState();
-    this.isLoading = true;
-
+    if (this.isSummarizing || !this.lastParams) return;
+    const { text, to: targetLang } = this.lastParams;
+    const revision = this.revision;
+    this.isSummarizing = true;
+    this.error = null;
     try {
-      const { text, to: targetLang } = this.lastParams;
-      this.summarized = await getXTranslatePro().summarize({ text, targetLang });
+      const result = await getXTranslatePro().summarize({ text, targetLang });
+      if (revision === this.revision) this.summarized = result;
     } catch (err) {
-      this.error = err;
+      if (revision === this.revision) this.error = err;
     } finally {
-      this.isLoading = false
+      if (revision === this.revision) this.isSummarizing = false;
     }
-  }
-
-  @action
-  async translateWithFreeTrial() {
-    this.lastParams.provider = ProviderCodeName.XTRANSLATE_PRO;
-    const payload = this.getPayloadParams(this.lastParams);
-    await this.translate(payload, () => getXTranslatePro().translateTrial(payload));
-    this.isFreeTrialUsed = true;
   }
 
   render() {
-    const { translation, error, popupPosition, speak, summarized, summarize, isPopupHidden } = this;
+    const { translation, error, popupPosition, summarized, summarize } = this;
 
     return (
       <>
         <link rel="stylesheet" href={ContentScript.cssStylesUrl}/>
+        {ContentScript.isTopFrame && this.pageTranslator.isEnabled && this.pageTranslator.settings.showTranslationBar !== false &&
+          <PageTranslationBar cssUrl={ContentScript.cssStylesUrl}
+            onProviderChange={provider => void this.handlePageAutoTranslation({ action: "start", provider })}
+            onStop={() => void this.handlePageAutoTranslation({ action: "stop" })}/>}
         {this.renderIcon()}
         <XTranslateTooltip ref={this.tooltipRef}/>
         <Popup
           style={popupPosition}
           translation={translation}
           error={error}
-          speak={speak}
           lastParams={this.lastParams}
           onProviderChange={this.translateWith}
+          onKeyDown={e => this.onKeyDown(e.nativeEvent)}
+          changingPair={this.changingPair}
+          onPairChange={(from, to) => void this.translate({ ...this.lastParams, from, to }, { changingPair: true, freeTrial: this.isFreeTrialUsed })}
           summarize={summarize}
           summarized={summarized}
-          showPromoBanner={!isPopupHidden}
+          showSummaryExample={this.showSummaryExample}
+          isSummarizing={this.isSummarizing}
+          onContentResize={this.refinePosition}
           aiDemoTranslation={this.isFreeTrialUsed}
-          aiDemoTranslationRequest={() => this.translateWithFreeTrial()}
+          aiDemoTranslationRequest={() => void this.translate({ ...this.lastParams, provider: ProviderCodeName.XTRANSLATE_PRO }, { freeTrial: true })}
           ref={(ref: Popup) => {
             this.popup = ref
           }}

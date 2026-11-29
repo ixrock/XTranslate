@@ -1,41 +1,13 @@
-.Header {
-  header {
-    direction: ltr;
-    background: linear-gradient(90deg, #92268dee, transparent);
-    padding: .75em;
-    border-radius: var(--theme-border-radius);
-
-    .app-title {
-      text-transform: uppercase;
-      font-weight: bold;
-      color: white;
-    }
-
-    .ProUserInfo {
-      color: var(--theme-bgc-invert);
-      margin: auto;
-      font-size: small;
-    }
-
-    .app-version {
-      text-transform: lowercase;
-      font-weight: normal;
-      font-size: 11px;
-    }
-  }
-
-  .Tabs > .Tab {
-    flex-direction: row;
-    padding: calc(var(--theme-spacing) * 1.5) var(--theme-spacing-double);
-  }
-
-  .PageContent {
-    display: flex;
-    flex-direction: column;
-    padding: var(--theme-spacing-double) 0;
-
-    .notFound {
-      text-align: center;
-    }
-  }
+.app-header {
+  .brand-bar, .brand, .primary-nav, .primary-nav button { display: flex; align-items: center; }
+  .brand-bar { gap: 8px; min-height: 48px; }
+  .brand { gap: 9px; font-size: 18px; font-weight: 700; letter-spacing: -.045em; margin-inline-end: auto; }
+  .brand-home { display: inline-flex; align-items: center; gap: inherit; color: inherit; text-decoration: none; border-radius: 4px; }
+  .brand-home:hover { color: var(--theme-color-primary); }
+  .header-icon { display: grid; place-items: center; width: 36px; height: 36px; color: var(--theme-color-text2); }
+  .header-icon:hover, .header-icon[aria-current] { background: var(--surface-soft); }
+  .pro-link { display: inline-flex; align-items: center; gap: 3px; border-radius: 5px; padding: 3px 7px; font-size: 13px; letter-spacing: normal; font-weight: 650; color: var(--theme-color-primary); background: var(--surface-result); }
+  .primary-nav { gap: 18px; border-bottom: 1px solid var(--theme-border-color); }
+  .primary-nav button { gap: 6px; padding: 10px 1px; color: var(--theme-color-text2); border-radius: 0; border-bottom: 2px solid transparent; }
+  .primary-nav button[aria-current] { border-color: var(--theme-color-primary); color: var(--theme-color-primary); font-weight: 650; }
 }

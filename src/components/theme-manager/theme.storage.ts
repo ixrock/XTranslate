@@ -8,13 +8,22 @@ import { createStorage } from "@/storage";
 
 export type ThemeStorageModel = typeof themeStorage.defaultValue;
 
+export type CardPalette = "auto" | "light" | "dark" | "custom";
+
+export const cardColors = {
+  light: { surface: "#ffffff", text: "#292431", edge: "#ded8e8", shadow: "rgba(35, 25, 56, .16)" },
+  dark: { surface: "#26212e", text: "#f3eef9", edge: "#50475c", shadow: "rgba(0, 0, 0, .35)" },
+};
+
 export const themeStorage = createStorage("theme", {
   area: "sync",
+  migrations: [data => ({ borderRadius: 5, borderWidth: 2, fontSize: 15, ...data, palette: data.palette ?? "custom" })],
   defaultValue: {
+    palette: "auto" as CardPalette,
     bgcMain: "#000" as Color,
     bgcSecondary: { r: 98, g: 101, b: 101, a: .95 } as Color,
     bgcLinear: true,
-    fontSize: 15,
+    fontSize: 16,
     fontFamily: "Open Sans",
     textColor: { r: 255, g: 255, b: 255, a: .85 } as Color,
     textShadowRadius: 0,
@@ -22,9 +31,9 @@ export const themeStorage = createStorage("theme", {
     textShadowOffsetY: 0,
     textShadowColor: "#ffffff" as Color,
     borderColor: { r: 135, g: 144, b: 156, a: .5 } as Color,
-    borderWidth: 2,
+    borderWidth: 1,
     borderStyle: "solid",
-    borderRadius: 5,
+    borderRadius: 12,
     maxWidth: 500,
     maxHeight: 250,
     minWidth: 0,

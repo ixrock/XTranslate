@@ -1,116 +1,67 @@
 import "./header.scss";
 import React from "react";
-import { makeObservable } from "mobx";
 import { observer } from "mobx-react";
-import { isSystemPage } from "@/config";
+import { websiteURL } from "@/config";
+import { getUrlParams, navigate } from "@/navigation";
+import { getLanguageName, getMessage } from "@/i18n";
 import { getTranslator } from "@/providers";
-import { getManifest } from "@/extension";
+import { userStore } from "@/pro";
 import { activeTabStorage } from "@/background/tabs.bgc";
 import { translateActivePageAction } from "@/background/translate-page.bgc";
-import { Tabs } from "../tabs";
-import { Icon } from "../icon";
-import { getUrlParams, navigate, PageId } from "@/navigation";
-import { pageManager } from "./page-manager";
-import { getMessage } from "@/i18n";
-import { SelectLocaleIcon } from "../select-locale";
-import { exportSettingsDialogState } from "./export-settings-dialog";
-import { ProUserInfo } from "@/components/app/pro-user-info";
 import { pageTranslationStorage } from "@/user-script/page-translator";
-import { DisplayModeToggleIcon } from "./display-mode";
+import { QuickSearch } from "./quick-search";
+import { Icon } from "../icon";
+import { useProLiteBannerNotification } from "./hooks/use-pro-lite-banner-notification";
 
-@observer
-export class Header extends React.Component {
-  constructor(props: object) {
-    super(props);
-    makeObservable(this);
-  }
-
-  detachWindow = () => {
-    chrome.windows.create({
-      url: location.href,
-      focused: true,
-      width: 650,
-      height: 700,
-      left: 25,
-      top: 25,
-      type: "popup"
-    });
-  }
-
-  private translateActivePage = async () => {
-    try {
-      await translateActivePageAction({ action: "toggle" });
-    } finally {
-      window.close();
-    }
-  }
-
-  private onTabsChange = async (page: PageId) => {
-    await navigate({ page });
-    window.scrollTo(0, 0);
-  }
-
-  render() {
-    const { name, version } = getManifest();
-    const { page: pageId } = getUrlParams();
-    const activeTab = activeTabStorage.get();
-    const showTranslateIcon = !isSystemPage(activeTab.url);
-    const { provider, langTo, alwaysTranslatePages } = pageTranslationStorage.get();
-    const isAutoTranslatingPage = alwaysTranslatePages.includes(new URL(activeTab.url || location.href).origin);
-
-    const translatePageActionTooltip = isAutoTranslatingPage
-      ? getMessage("context_menu_translate_full_page_context_menu_stop", {
-        site: `"${activeTab.title}" - ${activeTab.url}`,
-      })
-      : getMessage("context_menu_translate_full_page", {
-        lang: getTranslator(provider).langTo[langTo] ?? langTo,
-        pageTitle: activeTab.title,
-      });
-
-    return (
-      <div className="Header">
-        <header className="flex gaps align-center">
-          <div className="app-title">
-            {name} <sup className="app-version">{version}</sup>
-          </div>
-          <div className="box grow flex center">
-            <ProUserInfo/>
-          </div>
-          <div className="action-icons flex gaps box right">
-            {showTranslateIcon && (
-              <Icon
-                small
-                material="g_translate"
-                active={isAutoTranslatingPage}
-                tooltip={translatePageActionTooltip}
-                onClick={this.translateActivePage}
-              />
-            )}
-            <DisplayModeToggleIcon/>
-            <Icon
-              small
-              material="open_in_new"
-              tooltip={{ nowrap: true, children: getMessage("open_in_window") }}
-              onClick={this.detachWindow}
-            />
-            <Icon
-              small
-              material="import_export"
-              tooltip={{ nowrap: true, children: getMessage("import_export_settings") }}
-              onClick={() => exportSettingsDialogState.set(true)}
-            />
-          </div>
-          <SelectLocaleIcon/>
-        </header>
-        <Tabs className="Tabs" value={pageId} onChange={this.onTabsChange}>
-          {pageManager.getAllRegisteredPageIds().map(pageId => {
-            let { Tab } = pageManager.getComponents(pageId);
-            if (Tab) {
-              return <Tab className="Tab" key={pageId} value={pageId}/>
-            }
-          })}
-        </Tabs>
+export const Header = observer(() => {
+  const { page } = getUrlParams();
+  const paid = userStore.isProActive && userStore.isPaidUser;
+  const proTitle = getMessage(paid ? "account_pro" : "pro_upgrade_button_label");
+  useProLiteBannerNotification();
+  return <header className="app-header">
+    <div className="brand-bar">
+      <div className="brand">
+        <a className="brand-home" href={websiteURL} target="_blank" rel="noreferrer"
+          aria-label={getMessage("xtranslate_website")} title={getMessage("xtranslate_website")}>
+          <img src="assets/icons/48.png" alt="" width="24" height="24"/>XTranslate
+        </a>
+        <button className="pro-link" title={proTitle} aria-label={proTitle}
+          onClick={() => void navigate({ page: "settings", section: "account" })}>
+          {!paid && <Icon small material="auto_awesome"/>}Pro
+        </button>
       </div>
-    );
-  }
-}
+      <QuickSearch/>
+      <button className="header-icon" aria-label={getMessage("tab_settings")} title={getMessage("tab_settings")}
+        aria-current={page === "settings" || page === "popup" ? "page" : undefined}
+        onClick={() => void navigate({ page: "settings" })}><Icon material="tune"/></button>
+    </div>
+    <nav className="primary-nav">
+      {(["translate", "history"] as const).map(id => <button key={id} aria-current={page === id ? "page" : undefined}
+        onClick={() => void navigate({ page: id })}>
+        <Icon small material={id === "translate" ? "translate" : "history"}/>
+        {getMessage(id === "translate" ? "tab_text_input" : "tab_history")}
+      </button>)}
+    </nav>
+  </header>;
+});
+
+export const SiteTranslation = observer(() => {
+  const tab = activeTabStorage.get();
+  const site = URL.parse(tab.url);
+  if (!site || !["https:", "http:", "file:"].includes(site.protocol)) return null;
+  const { alwaysTranslatePages, langTo, provider } = pageTranslationStorage.get();
+  const active = alwaysTranslatePages.includes(site.origin);
+  const translator = getTranslator(provider);
+  const lang = <bdi>{getLanguageName(langTo, translator?.langTo[langTo])}</bdi>;
+  return <button className="site-action" aria-pressed={active} onClick={async () => {
+    await translateActivePageAction({ action: "toggle" });
+    window.close();
+  }}>
+    <Icon small material="language"/>
+    <span>{active ? <>
+      {getMessage("stop_page_translation")}
+      <small><bdi>{translator?.title ?? provider}</bdi> · {lang}</small>
+    </> : getMessage(site.protocol === "file:" ? "always_local_files" : "always_this_site", { lang })}</span>
+    <bdi className="site-domain">{site.hostname}</bdi>
+  </button>;
+});

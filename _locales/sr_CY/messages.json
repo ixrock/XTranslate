@@ -1,4 +1,217 @@
 {
+  "subscription": {
+    "message": "Претплата"
+  },
+  "language_pairs": {
+    "message": "Језички парови"
+  },
+  "save_language_pair": {
+    "message": "Сачувај језички пар"
+  },
+  "remove_language_pair": {
+    "message": "Уклони језички пар"
+  },
+  "show_translation_bar": {
+    "message": "Прикажи траку за превођење"
+  },
+  "translation_bar": {
+    "message": "Трака за превођење"
+  },
+  "stop_page_translation": {
+    "message": "Искључи превод"
+  },
+  "auto_detect_language": {
+    "message": "Аутоматско препознавање"
+  },
+  "always_local_files": {
+    "message": "Увек преводи локалне датотеке на { $lang }"
+  },
+  "more_actions": {
+    "message": "Још радњи"
+  },
+  "card_shadow": {
+    "message": "Сенка картице"
+  },
+  "type_shadow": {
+    "message": "Сенка текста"
+  },
+  "text_and_selections": {
+    "message": "Унос текста и искачући прозор за изабрани текст"
+  },
+  "page_source_language": {
+    "message": "Изворни језик страница"
+  },
+  "page_target_language": {
+    "message": "Језик превода страница"
+  },
+  "page_translation_provider": {
+    "message": "Сервис за превод страница"
+  },
+  "text_source_language": {
+    "message": "Изворни језик унетог и изабраног текста"
+  },
+  "text_target_language": {
+    "message": "Језик превода унетог и изабраног текста"
+  },
+  "text_translation_provider": {
+    "message": "Сервис за превод унетог и изабраног текста"
+  },
+  "text_reverse_language": {
+    "message": "Језик обрнутог превода унетог и изабраног текста"
+  },
+  "shared_favorite_source_languages": {
+    "message": "Омиљени изворни језици за текст и странице"
+  },
+  "shared_favorite_target_languages": {
+    "message": "Омиљени циљни језици за текст и странице"
+  },
+  "typing_delay_ms": {
+    "message": "Време чекања након уноса (мс)"
+  },
+  "web_pages": {
+    "message": "Веб-странице"
+  },
+  "translate_pdf_selection": {
+    "message": "Отварај PDF датотеке у апликацији XTranslate ради превођења изабраног текста"
+  },
+  "pages_pdf": {
+    "message": "Веб-странице и PDF"
+  },
+  "selection_card": {
+    "message": "Картица за изабрани текст"
+  },
+  "keyboard_shortcuts": {
+    "message": "Пречице на тастатури"
+  },
+  "history_data": {
+    "message": "Историја и подаци"
+  },
+  "app_interface": {
+    "message": "Интерфејс"
+  },
+  "xtranslate_website": {
+    "message": "Веб-сајт XTranslate"
+  },
+  "sign_in_to_xtranslate": {
+    "message": "Пријави се на XTranslate"
+  },
+  "open_xtranslate_account": {
+    "message": "Отвори мој XTranslate налог"
+  },
+  "account_pro": {
+    "message": "Налог и Pro"
+  },
+  "listen_original": {
+    "message": "Слушај оригинал"
+  },
+  "listen_translation": {
+    "message": "Слушај превод"
+  },
+  "quick_search": {
+    "message": "Претражите подешавања и одељке"
+  },
+  "no_results": {
+    "message": "Нема резултата"
+  },
+  "saved_items": {
+    "message": "Сачувано"
+  },
+  "save_item": {
+    "message": "Сачувај"
+  },
+  "saved_item": {
+    "message": "Сачувано"
+  },
+  "input_auto": {
+    "message": "Преводи док куцам"
+  },
+  "selection_limit": {
+    "message": "Тражи потврду за дугачке изборе (број знакова)"
+  },
+  "interface_theme": {
+    "message": "Тема интерфејса"
+  },
+  "interface_language": {
+    "message": "Језик интерфејса"
+  },
+  "theme_system": {
+    "message": "Системска"
+  },
+  "theme_light": {
+    "message": "Светла"
+  },
+  "theme_dark": {
+    "message": "Тамна"
+  },
+  "box_shadow_blur": {
+    "message": "Замућење сенке картице"
+  },
+  "google_domain": {
+    "message": "Домен Google преводиоца"
+  },
+  "icon_position": {
+    "message": "Положај иконе за избор"
+  },
+  "pro_voice": {
+    "message": "Pro глас"
+  },
+  "keep_history": {
+    "message": "Чувај преводе у историји"
+  },
+  "always_this_site": {
+    "message": "Увек преводи овај сајт на { $lang }"
+  },
+  "empty_history": {
+    "message": "Овде ће се појавити ваши преводи."
+  },
+  "empty_saved": {
+    "message": "Сачувајте превод да бисте га овде пронашли."
+  },
+  "original_text": {
+    "message": "Оригинал"
+  },
+  "result_text": {
+    "message": "Превод"
+  },
+  "dictionary_title": {
+    "message": "Речник"
+  },
+  "summary_title": {
+    "message": "Сажетак"
+  },
+  "summary_example": {
+    "message": "Пример сажетка"
+  },
+  "summary_example_text": {
+    "message": "Свакодневно кратко читање временом проширује речник."
+  },
+  "copy_action": {
+    "message": "Копирај"
+  },
+  "copied_action": {
+    "message": "Копирано"
+  },
+  "advanced_settings": {
+    "message": "Напредна подешавања"
+  },
+  "secondary_background": {
+    "message": "Завршна боја прелива"
+  },
+  "back_button": {
+    "message": "Назад"
+  },
+  "case_auto": {
+    "message": "Усклади велика и мала слова у реченицама"
+  },
+  "app_version": {
+    "message": "Верзија"
+  },
+  "theme_custom": {
+    "message": "Прилагођена"
+  },
+  "remove_entry": {
+    "message": "Уклони ставку"
+  },
   "short_description": {
     "message": "Лако преведите текст на веб страницама"
   },
@@ -531,7 +744,7 @@
     "message": "Текст у говор сличан људском заснован на AI-ју са 6 могућих гласова (покреће { $provider })"
   },
   "pro_version_ai_summarize_feature": {
-    "message": "Претворите било који текст у јасан сажетак (подстиче брже учење и разумевање)"
+    "message": "Прочитајте најважније делове дугог текста на свом језику."
   },
   "pro_upgrade_button_label": {
     "message": "Надоградите на PRO"

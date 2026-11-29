@@ -1,6 +1,6 @@
 {
   "name": "xtranslate",
-  "version": "5.0.0",
+  "version": "6.0.0",
   "scripts": {
     "dev": "npm run webpack -- --env mode=development --watch",
     "build": "npm run clean && npm run webpack -- --env mode=production --progress",

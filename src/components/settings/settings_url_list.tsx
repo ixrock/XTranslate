@@ -8,19 +8,23 @@ import { Icon } from "@/components/icon";
 import { Notifications } from "@/components/notifications";
 
 export interface SettingsUrlListProps {
+  inputId?: string;
+  originsOnly?: boolean;
   urlList: IObservableArray<string>;
   title: string;
   infoTooltip?: React.ReactNode;
 }
 
-export const SettingsUrlList = observer(({ urlList, title, infoTooltip }: SettingsUrlListProps) => {
+export const SettingsUrlList = observer(({ urlList, title, infoTooltip, inputId, originsOnly }: SettingsUrlListProps) => {
   return (
     <div className="SettingsEditUrlList flex gaps align-center" style={{ width: "100%" }}>
       {infoTooltip && (
         <Icon material="info_outline" tooltip={infoTooltip}/>
       )}
-      <span>{title} <b>({urlList.length})</b></span>
+      <span>{inputId ? null : title} ({urlList.length})</span>
       <ReactSelect
+        inputId={inputId}
+        aria-label={title}
         value={null}
         className="box grow"
         menuNowrap={false}
@@ -33,7 +37,7 @@ export const SettingsUrlList = observer(({ urlList, title, infoTooltip }: Settin
       <Button
         primary
         label={getMessage("settings_select_add_url")}
-        onClick={() => addListUrl({ list: urlList, title })}
+        onClick={() => addListUrl({ list: urlList, title, originsOnly })}
       />
     </div>
   )
@@ -55,11 +59,12 @@ export const SettingsUrlListFormatLabel = (props: { pageUrl: string, list: IObse
   )
 };
 
-export const addListUrl = action((params: { list: IObservableArray<string>, title: string }) => {
+export const addListUrl = action((params: { list: IObservableArray<string>, title: string, originsOnly?: boolean }) => {
   const pageUrl = window.prompt(params.title);
   if (pageUrl) {
     try {
-      const pageAddr = String(new URL(pageUrl));
+      const url = new URL(pageUrl);
+      const pageAddr = params.originsOnly ? url.origin : url.href;
       const alreadyExists = params.list.find(url => pageAddr === url);
       if (!alreadyExists) params.list.push(pageAddr);
     } catch (err) {

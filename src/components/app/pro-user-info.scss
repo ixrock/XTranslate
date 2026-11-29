@@ -3,10 +3,22 @@
   margin: auto;
   font-size: small;
 
+  .pro-account-link {
+    display: inline-flex; align-self: flex-start; align-items: center; gap: 4px; margin-block: 4px;
+    color: var(--theme-color-primary); text-underline-offset: 2px;
+  }
+
   .pro-status {
     &.active {
     }
     &.expired {
     }
   }
+}
+
+.pro-offer { display: grid; gap: 12px; color: var(--theme-color-text); font-size: 14px; }
+.pro-offer .summary-example {
+  display: grid; justify-items: start; gap: 7px; padding: 12px; border-radius: 10px; background: var(--surface-result);
+  blockquote { color: var(--theme-color-text2); }
+  a { color: var(--theme-bgc); }
 }

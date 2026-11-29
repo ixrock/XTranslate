@@ -28,7 +28,6 @@ function webpackBaseConfig({ mode }: WebpackConfigEnv): webpack.Configuration {
     mode,
     target: "web",
     devtool: isDevelopment ? "source-map" : false, // https://webpack.js.org/configuration/devtool/
-    cache: isDevelopment ? { type: "filesystem" } : false,
     entry: {}, // to be defined on each config
 
     output: {

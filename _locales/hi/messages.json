@@ -1,4 +1,217 @@
 {
+  "subscription": {
+    "message": "सदस्यता"
+  },
+  "language_pairs": {
+    "message": "भाषा के जोड़े"
+  },
+  "save_language_pair": {
+    "message": "भाषा का जोड़ा सहेजें"
+  },
+  "remove_language_pair": {
+    "message": "भाषा का जोड़ा हटाएँ"
+  },
+  "show_translation_bar": {
+    "message": "अनुवाद टूलबार दिखाएँ"
+  },
+  "translation_bar": {
+    "message": "अनुवाद टूलबार"
+  },
+  "stop_page_translation": {
+    "message": "अनुवाद बंद करें"
+  },
+  "auto_detect_language": {
+    "message": "अपने आप पहचानें"
+  },
+  "always_local_files": {
+    "message": "स्थानीय फ़ाइलों का हमेशा { $lang } में अनुवाद करें"
+  },
+  "more_actions": {
+    "message": "अन्य कार्रवाइयाँ"
+  },
+  "card_shadow": {
+    "message": "कार्ड की छाया"
+  },
+  "type_shadow": {
+    "message": "टेक्स्ट की छाया"
+  },
+  "text_and_selections": {
+    "message": "टाइप किया गया टेक्स्ट और चयनित टेक्स्ट का पॉपअप"
+  },
+  "page_source_language": {
+    "message": "पेज की मूल भाषा"
+  },
+  "page_target_language": {
+    "message": "पेज के अनुवाद की भाषा"
+  },
+  "page_translation_provider": {
+    "message": "पेज का अनुवाद करने वाली सेवा"
+  },
+  "text_source_language": {
+    "message": "टाइप किए गए या चुने गए टेक्स्ट की मूल भाषा"
+  },
+  "text_target_language": {
+    "message": "टाइप किए गए या चुने गए टेक्स्ट के अनुवाद की भाषा"
+  },
+  "text_translation_provider": {
+    "message": "टाइप किए गए या चुने गए टेक्स्ट की अनुवाद सेवा"
+  },
+  "text_reverse_language": {
+    "message": "टाइप किए गए या चुने गए टेक्स्ट के उलटे अनुवाद की भाषा"
+  },
+  "shared_favorite_source_languages": {
+    "message": "टेक्स्ट और पेज के लिए पसंदीदा मूल भाषाएँ"
+  },
+  "shared_favorite_target_languages": {
+    "message": "टेक्स्ट और पेज के लिए पसंदीदा लक्ष्य भाषाएँ"
+  },
+  "typing_delay_ms": {
+    "message": "टाइप करने के बाद प्रतीक्षा समय (मिलीसेकंड)"
+  },
+  "web_pages": {
+    "message": "वेब पेज"
+  },
+  "translate_pdf_selection": {
+    "message": "चुने गए टेक्स्ट का अनुवाद करने के लिए PDF को XTranslate में खोलें"
+  },
+  "pages_pdf": {
+    "message": "वेब पेज और PDF"
+  },
+  "selection_card": {
+    "message": "चुने हुए टेक्स्ट का कार्ड"
+  },
+  "keyboard_shortcuts": {
+    "message": "कीबोर्ड शॉर्टकट"
+  },
+  "history_data": {
+    "message": "इतिहास और डेटा"
+  },
+  "app_interface": {
+    "message": "इंटरफ़ेस"
+  },
+  "xtranslate_website": {
+    "message": "XTranslate की वेबसाइट"
+  },
+  "sign_in_to_xtranslate": {
+    "message": "XTranslate में साइन इन करें"
+  },
+  "open_xtranslate_account": {
+    "message": "मेरा XTranslate खाता खोलें"
+  },
+  "account_pro": {
+    "message": "खाता और Pro"
+  },
+  "listen_original": {
+    "message": "मूल पाठ सुनें"
+  },
+  "listen_translation": {
+    "message": "अनुवाद सुनें"
+  },
+  "quick_search": {
+    "message": "सेटिंग और अनुभाग खोजें"
+  },
+  "no_results": {
+    "message": "कोई नतीजा नहीं"
+  },
+  "saved_items": {
+    "message": "सहेजे गए"
+  },
+  "save_item": {
+    "message": "सहेजें"
+  },
+  "saved_item": {
+    "message": "सहेजा गया"
+  },
+  "input_auto": {
+    "message": "टाइप करते समय अनुवाद करें"
+  },
+  "selection_limit": {
+    "message": "लंबे चयन का अनुवाद करने से पहले पूछें (वर्णों की संख्या)"
+  },
+  "interface_theme": {
+    "message": "इंटरफ़ेस थीम"
+  },
+  "interface_language": {
+    "message": "इंटरफ़ेस की भाषा"
+  },
+  "theme_system": {
+    "message": "सिस्टम"
+  },
+  "theme_light": {
+    "message": "हल्का"
+  },
+  "theme_dark": {
+    "message": "गहरा"
+  },
+  "box_shadow_blur": {
+    "message": "कार्ड की छाया का धुंधलापन"
+  },
+  "google_domain": {
+    "message": "Google अनुवाद का डोमेन"
+  },
+  "icon_position": {
+    "message": "चयन आइकन की स्थिति"
+  },
+  "pro_voice": {
+    "message": "Pro आवाज़"
+  },
+  "keep_history": {
+    "message": "अनुवाद इतिहास में सहेजें"
+  },
+  "always_this_site": {
+    "message": "इस साइट का हमेशा { $lang } में अनुवाद करें"
+  },
+  "empty_history": {
+    "message": "आपके अनुवाद यहाँ दिखाई देंगे।"
+  },
+  "empty_saved": {
+    "message": "अनुवाद यहाँ देखने के लिए उसे सहेजें।"
+  },
+  "original_text": {
+    "message": "मूल पाठ"
+  },
+  "result_text": {
+    "message": "अनुवाद"
+  },
+  "dictionary_title": {
+    "message": "शब्दकोश"
+  },
+  "summary_title": {
+    "message": "सारांश"
+  },
+  "summary_example": {
+    "message": "सारांश का उदाहरण"
+  },
+  "summary_example_text": {
+    "message": "हर दिन थोड़ा पढ़ने की आदत से धीरे-धीरे शब्दावली बढ़ती है।"
+  },
+  "copy_action": {
+    "message": "कॉपी करें"
+  },
+  "copied_action": {
+    "message": "कॉपी किया गया"
+  },
+  "advanced_settings": {
+    "message": "उन्नत सेटिंग"
+  },
+  "secondary_background": {
+    "message": "ग्रेडिएंट का अंतिम रंग"
+  },
+  "back_button": {
+    "message": "वापस"
+  },
+  "case_auto": {
+    "message": "वाक्य के अनुसार बड़े और छोटे अक्षर रखें"
+  },
+  "app_version": {
+    "message": "संस्करण"
+  },
+  "theme_custom": {
+    "message": "कस्टम"
+  },
+  "remove_entry": {
+    "message": "प्रविष्टि हटाएँ"
+  },
   "short_description": {
     "message": "वेब पेजों पर टेक्स्ट का आसानी से अनुवाद करें"
   },
@@ -534,7 +747,7 @@
     "message": "6 आवाज़ों के विकल्प के साथ AI-आधारित मानव-जैसी टेक्स्ट-टू-स्पीच ({ $provider } द्वारा संचालित)"
   },
   "pro_version_ai_summarize_feature": {
-    "message": "किसी भी पाठ को एक स्पष्ट सारांश में बदलें (तेजी से सीखने और समझने को बढ़ावा देता है)"
+    "message": "लंबे पाठ के मुख्य बिंदु अपनी भाषा में पढ़ें।"
   },
   "pro_upgrade_button_label": {
     "message": "PRO में अपग्रेड करें"

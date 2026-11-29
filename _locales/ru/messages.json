@@ -1,4 +1,217 @@
 {
+  "subscription": {
+    "message": "Подписка"
+  },
+  "language_pairs": {
+    "message": "Языковые пары"
+  },
+  "save_language_pair": {
+    "message": "Сохранить пару"
+  },
+  "remove_language_pair": {
+    "message": "Удалить пару"
+  },
+  "show_translation_bar": {
+    "message": "Показывать панель перевода"
+  },
+  "translation_bar": {
+    "message": "Панель перевода"
+  },
+  "stop_page_translation": {
+    "message": "Выключить перевод"
+  },
+  "auto_detect_language": {
+    "message": "Автоопределение"
+  },
+  "always_local_files": {
+    "message": "Всегда переводить локальные файлы на { $lang }"
+  },
+  "more_actions": {
+    "message": "Ещё действия"
+  },
+  "card_shadow": {
+    "message": "Тень карточки"
+  },
+  "type_shadow": {
+    "message": "Тень текста"
+  },
+  "theme_custom": {
+    "message": "Своя"
+  },
+  "remove_entry": {
+    "message": "Удалить запись"
+  },
+  "app_version": {
+    "message": "Версия"
+  },
+  "text_and_selections": {
+    "message": "Ввод текста и попап при выделении"
+  },
+  "page_source_language": {
+    "message": "С какого языка переводить страницы"
+  },
+  "page_target_language": {
+    "message": "На какой язык переводить страницы"
+  },
+  "page_translation_provider": {
+    "message": "Сервис перевода страниц"
+  },
+  "text_source_language": {
+    "message": "Исходный язык в окне и попапе"
+  },
+  "text_target_language": {
+    "message": "Язык перевода в окне и попапе"
+  },
+  "text_translation_provider": {
+    "message": "Сервис перевода в окне и попапе"
+  },
+  "text_reverse_language": {
+    "message": "Язык обратного перевода в окне и попапе"
+  },
+  "shared_favorite_source_languages": {
+    "message": "Избранные исходные языки для текста и страниц"
+  },
+  "shared_favorite_target_languages": {
+    "message": "Избранные языки перевода для текста и страниц"
+  },
+  "typing_delay_ms": {
+    "message": "Задержка после ввода текста (мс)"
+  },
+  "web_pages": {
+    "message": "Веб-страницы"
+  },
+  "translate_pdf_selection": {
+    "message": "Открывать PDF в XTranslate для перевода выделенного текста"
+  },
+  "pages_pdf": {
+    "message": "Страницы и PDF"
+  },
+  "selection_card": {
+    "message": "Карточка выделения"
+  },
+  "keyboard_shortcuts": {
+    "message": "Горячие клавиши"
+  },
+  "history_data": {
+    "message": "История и данные"
+  },
+  "app_interface": {
+    "message": "Интерфейс"
+  },
+  "xtranslate_website": {
+    "message": "Сайт XTranslate"
+  },
+  "sign_in_to_xtranslate": {
+    "message": "Войти в XTranslate"
+  },
+  "open_xtranslate_account": {
+    "message": "Открыть мой аккаунт XTranslate"
+  },
+  "account_pro": {
+    "message": "Аккаунт и Pro"
+  },
+  "listen_original": {
+    "message": "Озвучить оригинал"
+  },
+  "listen_translation": {
+    "message": "Озвучить перевод"
+  },
+  "quick_search": {
+    "message": "Поиск настроек и разделов"
+  },
+  "no_results": {
+    "message": "Ничего не найдено"
+  },
+  "saved_items": {
+    "message": "Сохранённое"
+  },
+  "save_item": {
+    "message": "Сохранить"
+  },
+  "saved_item": {
+    "message": "Сохранено"
+  },
+  "input_auto": {
+    "message": "Переводить при вводе"
+  },
+  "selection_limit": {
+    "message": "Запрашивать подтверждение для длинных выделений (символов)"
+  },
+  "interface_theme": {
+    "message": "Тема интерфейса"
+  },
+  "interface_language": {
+    "message": "Язык интерфейса"
+  },
+  "theme_system": {
+    "message": "Системная"
+  },
+  "theme_light": {
+    "message": "Светлая"
+  },
+  "theme_dark": {
+    "message": "Тёмная"
+  },
+  "box_shadow_blur": {
+    "message": "Размытие тени карточки"
+  },
+  "google_domain": {
+    "message": "Домен переводчика Google"
+  },
+  "icon_position": {
+    "message": "Положение значка выделения"
+  },
+  "pro_voice": {
+    "message": "Голос Pro"
+  },
+  "keep_history": {
+    "message": "Записывать переводы в историю"
+  },
+  "always_this_site": {
+    "message": "Всегда переводить этот сайт на { $lang }"
+  },
+  "empty_history": {
+    "message": "Здесь появятся ваши переводы."
+  },
+  "empty_saved": {
+    "message": "Сохраните перевод, чтобы вернуться к нему здесь."
+  },
+  "original_text": {
+    "message": "Оригинал"
+  },
+  "result_text": {
+    "message": "Перевод"
+  },
+  "dictionary_title": {
+    "message": "Словарь"
+  },
+  "summary_title": {
+    "message": "Краткий пересказ"
+  },
+  "summary_example": {
+    "message": "Пример пересказа"
+  },
+  "summary_example_text": {
+    "message": "Ежедневное чтение понемногу расширяет словарный запас."
+  },
+  "copy_action": {
+    "message": "Скопировать"
+  },
+  "copied_action": {
+    "message": "Скопировано"
+  },
+  "advanced_settings": {
+    "message": "Дополнительные настройки"
+  },
+  "secondary_background": {
+    "message": "Конечный цвет градиента"
+  },
+  "back_button": {
+    "message": "Назад"
+  },
+  "case_auto": {
+    "message": "Учитывать регистр предложений"
+  },
   "short_description": {
     "message": "Легкий перевод текста на веб-страницах"
   },
@@ -36,7 +249,7 @@
     "message": "Воспроизведение речи"
   },
   "settings_title_appearance": {
-    "message": "Видимость"
+    "message": "Оформление"
   },
   "settings_title_full_page_translation": {
     "message": "Перевод всей страницы"
@@ -537,7 +750,7 @@
     "message": "Качественная озвучка текста-в-речь на основе AI с выбором из 6 голосов (предоставляется { $provider })"
   },
   "pro_version_ai_summarize_feature": {
-    "message": "AI-функция для ускоренного понимания и чтения текстов (резюме на 1-2 предложения)"
+    "message": "Читайте главное из длинного текста на своём языке."
   },
   "pro_upgrade_button_label": {
     "message": "Обновить до PRO"

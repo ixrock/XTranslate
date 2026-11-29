@@ -6,9 +6,10 @@ let mockVoice: XTranslateProTTSVoice;
 
 jest.mock("./index", () => ({
   ...jest.requireActual("./providers"),
-  Translator: class {
+  Translator: class MockTranslator {
+    static playbackId = 0;
     static register() {}
-    stopSpeaking() {}
+    stopSpeaking() { MockTranslator.playbackId++; }
     logger = { info: jest.fn(), error: jest.fn() };
     request = mockFetchBlob;
   },
@@ -122,6 +123,19 @@ it("plays the result of an unfinished Download without starting a stream", async
   expect(await download).toBe(audio);
   expect(await play).toBe(true);
   expect(postStream).not.toHaveBeenCalled();
+});
+
+it("keeps a pending download but skips playback after the user switches text", async () => {
+  const pending = Promise.withResolvers<Blob>();
+  mockFetchBlob.mockReturnValueOnce(pending.promise);
+  const download = provider.getAudioFile("hello", "en");
+  const play = provider.streamAudio("hello", "en");
+  await new Promise(resolve => setImmediate(resolve));
+  provider.stopSpeaking();
+  pending.resolve(audio);
+  expect(await download).toBe(audio);
+  expect(await play).toBe(false);
+  expect(URL.createObjectURL).not.toHaveBeenCalled();
 });
 
 it("retries after a non-audio Download response", async () => {

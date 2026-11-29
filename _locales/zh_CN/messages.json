@@ -1,4 +1,217 @@
 {
+  "subscription": {
+    "message": "订阅"
+  },
+  "language_pairs": {
+    "message": "语言对"
+  },
+  "save_language_pair": {
+    "message": "保存语言对"
+  },
+  "remove_language_pair": {
+    "message": "移除语言对"
+  },
+  "show_translation_bar": {
+    "message": "显示翻译栏"
+  },
+  "translation_bar": {
+    "message": "翻译栏"
+  },
+  "stop_page_translation": {
+    "message": "关闭翻译"
+  },
+  "auto_detect_language": {
+    "message": "自动检测"
+  },
+  "always_local_files": {
+    "message": "始终将本地文件翻译为{ $lang }"
+  },
+  "more_actions": {
+    "message": "更多操作"
+  },
+  "card_shadow": {
+    "message": "卡片阴影"
+  },
+  "type_shadow": {
+    "message": "文字阴影"
+  },
+  "text_and_selections": {
+    "message": "输入文本与划词翻译弹窗"
+  },
+  "page_source_language": {
+    "message": "页面原文语言"
+  },
+  "page_target_language": {
+    "message": "页面译文语言"
+  },
+  "page_translation_provider": {
+    "message": "页面翻译服务"
+  },
+  "text_source_language": {
+    "message": "输入或选中文本的原文语言"
+  },
+  "text_target_language": {
+    "message": "输入或选中文本的译文语言"
+  },
+  "text_translation_provider": {
+    "message": "输入或选中文本的翻译服务"
+  },
+  "text_reverse_language": {
+    "message": "输入或选中文本的反向翻译语言"
+  },
+  "shared_favorite_source_languages": {
+    "message": "文本与网页共用的常用原文语言"
+  },
+  "shared_favorite_target_languages": {
+    "message": "文本与网页共用的常用译文语言"
+  },
+  "typing_delay_ms": {
+    "message": "输入后的等待时间（毫秒）"
+  },
+  "web_pages": {
+    "message": "网页"
+  },
+  "translate_pdf_selection": {
+    "message": "使用 XTranslate 打开 PDF 以翻译选中的文本"
+  },
+  "pages_pdf": {
+    "message": "网页和 PDF"
+  },
+  "selection_card": {
+    "message": "划词卡片"
+  },
+  "keyboard_shortcuts": {
+    "message": "键盘快捷键"
+  },
+  "history_data": {
+    "message": "历史记录和数据"
+  },
+  "app_interface": {
+    "message": "界面"
+  },
+  "xtranslate_website": {
+    "message": "XTranslate 官网"
+  },
+  "sign_in_to_xtranslate": {
+    "message": "登录 XTranslate"
+  },
+  "open_xtranslate_account": {
+    "message": "查看我的 XTranslate 账户"
+  },
+  "account_pro": {
+    "message": "账户和 Pro"
+  },
+  "listen_original": {
+    "message": "朗读原文"
+  },
+  "listen_translation": {
+    "message": "朗读译文"
+  },
+  "quick_search": {
+    "message": "搜索设置和功能"
+  },
+  "no_results": {
+    "message": "无搜索结果"
+  },
+  "saved_items": {
+    "message": "已收藏"
+  },
+  "save_item": {
+    "message": "收藏"
+  },
+  "saved_item": {
+    "message": "已收藏"
+  },
+  "input_auto": {
+    "message": "输入时自动翻译"
+  },
+  "selection_limit": {
+    "message": "翻译较长选区前询问（字符数）"
+  },
+  "interface_theme": {
+    "message": "界面主题"
+  },
+  "interface_language": {
+    "message": "界面语言"
+  },
+  "theme_system": {
+    "message": "跟随系统"
+  },
+  "theme_light": {
+    "message": "浅色"
+  },
+  "theme_dark": {
+    "message": "深色"
+  },
+  "box_shadow_blur": {
+    "message": "卡片阴影模糊度"
+  },
+  "google_domain": {
+    "message": "Google 翻译域名"
+  },
+  "icon_position": {
+    "message": "划词图标位置"
+  },
+  "pro_voice": {
+    "message": "Pro 语音"
+  },
+  "keep_history": {
+    "message": "将翻译保存到历史记录"
+  },
+  "always_this_site": {
+    "message": "始终将此网站翻译为{ $lang }"
+  },
+  "empty_history": {
+    "message": "你的翻译将显示在这里。"
+  },
+  "empty_saved": {
+    "message": "收藏译文后，即可在此找到。"
+  },
+  "original_text": {
+    "message": "原文"
+  },
+  "result_text": {
+    "message": "译文"
+  },
+  "dictionary_title": {
+    "message": "词典"
+  },
+  "summary_title": {
+    "message": "摘要"
+  },
+  "summary_example": {
+    "message": "摘要示例"
+  },
+  "summary_example_text": {
+    "message": "每天花一点时间阅读，有助于逐步扩大词汇量。"
+  },
+  "copy_action": {
+    "message": "复制"
+  },
+  "copied_action": {
+    "message": "已复制"
+  },
+  "advanced_settings": {
+    "message": "高级设置"
+  },
+  "secondary_background": {
+    "message": "渐变结束颜色"
+  },
+  "back_button": {
+    "message": "返回"
+  },
+  "case_auto": {
+    "message": "匹配句子大小写"
+  },
+  "app_version": {
+    "message": "版本"
+  },
+  "theme_custom": {
+    "message": "自定义"
+  },
+  "remove_entry": {
+    "message": "删除记录"
+  },
   "short_description": {
     "message": "轻松翻译网页上的文本"
   },
@@ -534,7 +747,7 @@
     "message": "基于 AI 的类人文本转语音，有 6 种声音可供选择 (由 { $provider } 提供支持)"
   },
   "pro_version_ai_summarize_feature": {
-    "message": "将任何文本转化为清晰的摘要 (促进更快的学习和理解)"
+    "message": "用你的语言阅读长文的要点。"
   },
   "pro_upgrade_button_label": {
     "message": "升级到 PRO"

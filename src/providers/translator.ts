@@ -52,6 +52,7 @@ export interface TranslatorParams {
 }
 
 export abstract class Translator {
+  protected static playbackId = 0;
   static readonly instances = observable.map<ProviderCodeName, Translator>([], { deep: false });
   static readonly providers = observable.map<ProviderCodeName, { new(): Translator }>([], { deep: false });
 
@@ -258,30 +259,41 @@ export abstract class Translator {
     ].join(' → ');
   }
 
-  speakSynth(text: string): Promise<SpeechSynthesisUtterance> {
+  speakSynth(text: string, lang?: string): SpeechSynthesisUtterance {
     try {
-      return speakSystemTTS(text);
+      return speakSystemTTS(text, { lang });
     } catch (err) {
       this.logger.error(`[TTS]: speech synthesis failed to speak: ${err}`);
     }
   }
 
-  async speak(text: string, lang?: string, ...args: any[]): Promise<HTMLAudioElement | SpeechSynthesisUtterance | void> {
+  speak(text: string, lang?: string, ...args: any[]) {
+    return this.playSpeech(text, lang, settingsStore.data.useSpeechSynthesis, ...args);
+  }
+
+  async playSpeech(text: string, lang: string | undefined, useSystemVoice: boolean, ...args: any[]): Promise<HTMLAudioElement | SpeechSynthesisUtterance | void> {
     this.stopSpeaking(); // stop previous if any
+    const playbackId = Translator.playbackId;
+    if (lang === "auto") {
+      const detection = await chrome.i18n.detectLanguage(text).catch((): undefined => undefined);
+      lang = detection?.languages.find(item => item.language !== "und")?.language;
+      if (playbackId !== Translator.playbackId) return;
+    }
+    if (useSystemVoice) return this.speakSynth(text, lang);
 
     try {
-      if (await this.streamAudio(text, lang, ...args)) return this.audio;
+      const streaming = await this.streamAudio(text, lang, ...args);
+      if (playbackId !== Translator.playbackId) return;
+      if (streaming) return this.audio;
     } catch (err) {
       this.logger.error(`[TTS]: streaming failed: ${err}`);
     }
 
-    if (settingsStore.data.useSpeechSynthesis) {
-      return this.speakSynth(text);
-    }
-
+    if (playbackId !== Translator.playbackId) return;
     try {
       const audioBinary = await this.getAudioBlob(text, lang, ...args);
-      if (!audioBinary) return this.speakSynth(text);
+      if (playbackId !== Translator.playbackId) return;
+      if (!audioBinary) return this.speakSynth(text, lang);
 
       this.audio = document.createElement("audio");
       this.audio.src = this.audioDataUrl = URL.createObjectURL(audioBinary);
@@ -294,13 +306,14 @@ export abstract class Translator {
       });
       return this.audio;
     } catch (error) {
+      if (playbackId !== Translator.playbackId) return;
       void sendMetric("tts_error", {
         error: String(error?.message) ?? "Unknown TTS error",
         source: this.metricSource,
         provider: this.name,
         lang,
       });
-      return this.speakSynth(text); // fallback to TTS-synthesis engine
+      return this.speakSynth(text, lang);
     }
   }
 
@@ -364,10 +377,12 @@ export abstract class Translator {
   }
 
   stopSpeaking() {
+    Translator.playbackId++;
     this.logger.info(`[TTS]: stop speaking`);
     getTranslators().forEach(translator => translator.audio?.pause());
     ttsEngine().cancel();
     URL.revokeObjectURL(this.audioDataUrl);
+    this.audio = undefined;
   }
 
   async getAudioFile(text: string, lang?: string, ...otherParams: any[]): Promise<Blob> {

@@ -1,4 +1,217 @@
 {
+  "subscription": {
+    "message": "訂閱"
+  },
+  "language_pairs": {
+    "message": "語言組合"
+  },
+  "save_language_pair": {
+    "message": "儲存語言組合"
+  },
+  "remove_language_pair": {
+    "message": "移除語言組合"
+  },
+  "show_translation_bar": {
+    "message": "顯示翻譯工具列"
+  },
+  "translation_bar": {
+    "message": "翻譯工具列"
+  },
+  "stop_page_translation": {
+    "message": "關閉翻譯"
+  },
+  "auto_detect_language": {
+    "message": "自動偵測"
+  },
+  "always_local_files": {
+    "message": "一律將本機檔案翻譯成{ $lang }"
+  },
+  "more_actions": {
+    "message": "更多操作"
+  },
+  "card_shadow": {
+    "message": "卡片陰影"
+  },
+  "type_shadow": {
+    "message": "文字陰影"
+  },
+  "text_and_selections": {
+    "message": "輸入文字與選取文字的翻譯彈窗"
+  },
+  "page_source_language": {
+    "message": "網頁原文語言"
+  },
+  "page_target_language": {
+    "message": "網頁譯文語言"
+  },
+  "page_translation_provider": {
+    "message": "網頁翻譯服務"
+  },
+  "text_source_language": {
+    "message": "輸入或選取文字的原文語言"
+  },
+  "text_target_language": {
+    "message": "輸入或選取文字的譯文語言"
+  },
+  "text_translation_provider": {
+    "message": "輸入或選取文字的翻譯服務"
+  },
+  "text_reverse_language": {
+    "message": "輸入或選取文字的反向翻譯語言"
+  },
+  "shared_favorite_source_languages": {
+    "message": "文字與網頁共用的常用原文語言"
+  },
+  "shared_favorite_target_languages": {
+    "message": "文字與網頁共用的常用譯文語言"
+  },
+  "typing_delay_ms": {
+    "message": "輸入後的等候時間（毫秒）"
+  },
+  "web_pages": {
+    "message": "網頁"
+  },
+  "translate_pdf_selection": {
+    "message": "使用 XTranslate 開啟 PDF 以翻譯選取的文字"
+  },
+  "pages_pdf": {
+    "message": "網頁與 PDF"
+  },
+  "selection_card": {
+    "message": "選取文字卡片"
+  },
+  "keyboard_shortcuts": {
+    "message": "鍵盤快速鍵"
+  },
+  "history_data": {
+    "message": "歷史記錄與資料"
+  },
+  "app_interface": {
+    "message": "介面"
+  },
+  "xtranslate_website": {
+    "message": "XTranslate 官方網站"
+  },
+  "sign_in_to_xtranslate": {
+    "message": "登入 XTranslate"
+  },
+  "open_xtranslate_account": {
+    "message": "查看我的 XTranslate 帳戶"
+  },
+  "account_pro": {
+    "message": "帳戶與 Pro"
+  },
+  "listen_original": {
+    "message": "朗讀原文"
+  },
+  "listen_translation": {
+    "message": "朗讀譯文"
+  },
+  "quick_search": {
+    "message": "搜尋設定與功能"
+  },
+  "no_results": {
+    "message": "找不到結果"
+  },
+  "saved_items": {
+    "message": "已收藏"
+  },
+  "save_item": {
+    "message": "收藏"
+  },
+  "saved_item": {
+    "message": "已收藏"
+  },
+  "input_auto": {
+    "message": "輸入時自動翻譯"
+  },
+  "selection_limit": {
+    "message": "翻譯較長的選取文字前詢問（字元數）"
+  },
+  "interface_theme": {
+    "message": "介面主題"
+  },
+  "interface_language": {
+    "message": "介面語言"
+  },
+  "theme_system": {
+    "message": "跟隨系統"
+  },
+  "theme_light": {
+    "message": "淺色"
+  },
+  "theme_dark": {
+    "message": "深色"
+  },
+  "box_shadow_blur": {
+    "message": "卡片陰影模糊程度"
+  },
+  "google_domain": {
+    "message": "Google 翻譯網域"
+  },
+  "icon_position": {
+    "message": "選取圖示位置"
+  },
+  "pro_voice": {
+    "message": "Pro 語音"
+  },
+  "keep_history": {
+    "message": "將翻譯儲存至歷史記錄"
+  },
+  "always_this_site": {
+    "message": "一律將這個網站翻譯成{ $lang }"
+  },
+  "empty_history": {
+    "message": "你的翻譯會顯示在這裡。"
+  },
+  "empty_saved": {
+    "message": "收藏譯文後，即可在此找到。"
+  },
+  "original_text": {
+    "message": "原文"
+  },
+  "result_text": {
+    "message": "譯文"
+  },
+  "dictionary_title": {
+    "message": "字典"
+  },
+  "summary_title": {
+    "message": "摘要"
+  },
+  "summary_example": {
+    "message": "摘要範例"
+  },
+  "summary_example_text": {
+    "message": "每天花一點時間閱讀，有助於逐步增加詞彙量。"
+  },
+  "copy_action": {
+    "message": "複製"
+  },
+  "copied_action": {
+    "message": "已複製"
+  },
+  "advanced_settings": {
+    "message": "進階設定"
+  },
+  "secondary_background": {
+    "message": "漸層結束顏色"
+  },
+  "back_button": {
+    "message": "返回"
+  },
+  "case_auto": {
+    "message": "配合句子的大小寫"
+  },
+  "app_version": {
+    "message": "版本"
+  },
+  "theme_custom": {
+    "message": "自訂"
+  },
+  "remove_entry": {
+    "message": "刪除記錄"
+  },
   "short_description": {
     "message": "簡單翻譯網頁上的文字"
   },
@@ -534,7 +747,7 @@
     "message": "基於 AI 的類人文字轉語音，有 6 種聲音可供選擇 (由 { $provider } 提供支援)"
   },
   "pro_version_ai_summarize_feature": {
-    "message": "將任何文字轉化為清晰的摘要 (促進更快的學習和理解)"
+    "message": "用你的語言閱讀長文重點。"
   },
   "pro_upgrade_button_label": {
     "message": "升級到 PRO"

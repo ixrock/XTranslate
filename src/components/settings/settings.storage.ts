@@ -2,6 +2,7 @@ import { action, IObservableArray, makeObservable } from "mobx";
 import { Hotkey } from "@/utils/parseHotkey";
 import { createStorage } from "@/storage";
 import { getTranslator, ProviderCodeName } from "@/providers";
+import type { LanguagePair } from "../select-language/language-pairs.storage";
 
 export type PopupPosition = "" /*auto*/ | "left top" | "left bottom" | "right top" | "right bottom";
 export type DisplayMode = "day" | "night" | "auto";
@@ -26,12 +27,6 @@ export function getDisplayMode(displayMode: unknown): DisplayMode {
 
 export function isDarkDisplayMode(displayMode: DisplayMode, isSystemDark: boolean): boolean {
   return displayMode === "night" || (displayMode === "auto" && isSystemDark);
-}
-
-export function getNextDisplayMode(displayMode: DisplayMode): DisplayMode {
-  if (displayMode === "day") return "night";
-  if (displayMode === "night") return "auto";
-  return "day";
 }
 
 export const settingsStorage = createStorage("settings", {
@@ -63,6 +58,7 @@ export const settingsStorage = createStorage("settings", {
     historySaveWordsOnly: true,
     historyPageSize: 50,
     favorites: {} as FavoritesList,
+    languagePairs: [] as LanguagePair[], // saved by earlier versions and included in settings backups
     popupPosition: "" as PopupPosition,
     iconPosition: {} as XIconPosition,
     customPdfViewer: false,
@@ -134,24 +130,15 @@ export class SettingsStore {
   }
 
   @action
-  toggleFavorite(params: { provider: string, sourceType: FavoriteLangDirection, lang: string }) {
-    const { provider, sourceType, lang } = params;
-
+  setFavorites(provider: ProviderCodeName, direction: FavoriteLangDirection, languages: string[]) {
     this.data.favorites ??= {};
-    this.data.favorites[provider] ??= {
-      source: [],
-      target: [],
-    };
+    this.data.favorites[provider] ??= { source: [], target: [] };
+    this.data.favorites[provider][direction] = languages;
+  }
 
-    const favorites = new Set(this.data.favorites[provider][sourceType]);
-    if (favorites.has(lang)) {
-      favorites.delete(lang)
-    } else {
-      favorites.add(lang);
-    }
-
-    // save update to storage
-    this.data.favorites[provider][sourceType] = Array.from(favorites);
+  toggleFavorite({ provider, sourceType, lang }: { provider: ProviderCodeName, sourceType: FavoriteLangDirection, lang: string }) {
+    const current = this.getFavorites(provider, sourceType);
+    this.setFavorites(provider, sourceType, current.includes(lang) ? current.filter(code => code !== lang) : [...current, lang]);
   }
 
   @action.bound

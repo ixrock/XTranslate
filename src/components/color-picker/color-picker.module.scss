@@ -65,6 +65,7 @@
     &:after {
       content: "";
       position: absolute;
+      inset: 0;
       width: inherit;
       height: inherit;
       border-radius: inherit;

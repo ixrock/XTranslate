@@ -1,4 +1,217 @@
 {
+  "subscription": {
+    "message": "Subscription"
+  },
+  "language_pairs": {
+    "message": "Language pairs"
+  },
+  "save_language_pair": {
+    "message": "Save language pair"
+  },
+  "remove_language_pair": {
+    "message": "Remove language pair"
+  },
+  "show_translation_bar": {
+    "message": "Show translation bar"
+  },
+  "translation_bar": {
+    "message": "Translation bar"
+  },
+  "stop_page_translation": {
+    "message": "Turn off translation"
+  },
+  "auto_detect_language": {
+    "message": "Auto-detect"
+  },
+  "always_local_files": {
+    "message": "Always translate local files into { $lang }"
+  },
+  "more_actions": {
+    "message": "More actions"
+  },
+  "card_shadow": {
+    "message": "Card shadow"
+  },
+  "type_shadow": {
+    "message": "Text shadow"
+  },
+  "theme_custom": {
+    "message": "Custom"
+  },
+  "remove_entry": {
+    "message": "Remove entry"
+  },
+  "app_version": {
+    "message": "Version"
+  },
+  "text_and_selections": {
+    "message": "Typed text and selection popup"
+  },
+  "page_source_language": {
+    "message": "Translate pages from"
+  },
+  "page_target_language": {
+    "message": "Translate pages into"
+  },
+  "page_translation_provider": {
+    "message": "Page translation provider"
+  },
+  "text_source_language": {
+    "message": "Source language for the window and popup"
+  },
+  "text_target_language": {
+    "message": "Target language for the window and popup"
+  },
+  "text_translation_provider": {
+    "message": "Translation provider for the window and popup"
+  },
+  "text_reverse_language": {
+    "message": "Reverse translation language for the window and popup"
+  },
+  "shared_favorite_source_languages": {
+    "message": "Favorite source languages for text and pages"
+  },
+  "shared_favorite_target_languages": {
+    "message": "Favorite target languages for text and pages"
+  },
+  "typing_delay_ms": {
+    "message": "Delay after typing (ms)"
+  },
+  "web_pages": {
+    "message": "Web pages"
+  },
+  "translate_pdf_selection": {
+    "message": "Open PDFs in XTranslate to translate selected text"
+  },
+  "pages_pdf": {
+    "message": "Web pages and PDF"
+  },
+  "selection_card": {
+    "message": "Selection card"
+  },
+  "keyboard_shortcuts": {
+    "message": "Keyboard shortcuts"
+  },
+  "history_data": {
+    "message": "History and data"
+  },
+  "app_interface": {
+    "message": "Interface"
+  },
+  "xtranslate_website": {
+    "message": "XTranslate website"
+  },
+  "sign_in_to_xtranslate": {
+    "message": "Sign in to XTranslate"
+  },
+  "open_xtranslate_account": {
+    "message": "Open my XTranslate account"
+  },
+  "account_pro": {
+    "message": "Account and Pro"
+  },
+  "listen_original": {
+    "message": "Listen to original"
+  },
+  "listen_translation": {
+    "message": "Listen to translation"
+  },
+  "quick_search": {
+    "message": "Find settings and sections"
+  },
+  "no_results": {
+    "message": "Nothing found"
+  },
+  "saved_items": {
+    "message": "Saved"
+  },
+  "save_item": {
+    "message": "Save"
+  },
+  "saved_item": {
+    "message": "Saved"
+  },
+  "input_auto": {
+    "message": "Translate as I type"
+  },
+  "selection_limit": {
+    "message": "Ask before translating long selections (characters)"
+  },
+  "interface_theme": {
+    "message": "Interface theme"
+  },
+  "interface_language": {
+    "message": "Interface language"
+  },
+  "theme_system": {
+    "message": "System"
+  },
+  "theme_light": {
+    "message": "Light"
+  },
+  "theme_dark": {
+    "message": "Dark"
+  },
+  "box_shadow_blur": {
+    "message": "Card shadow blur"
+  },
+  "google_domain": {
+    "message": "Google translation domain"
+  },
+  "icon_position": {
+    "message": "Selection icon position"
+  },
+  "pro_voice": {
+    "message": "Pro voice"
+  },
+  "keep_history": {
+    "message": "Save translations to history"
+  },
+  "always_this_site": {
+    "message": "Always translate this site into { $lang }"
+  },
+  "empty_history": {
+    "message": "Your translations will appear here."
+  },
+  "empty_saved": {
+    "message": "Save a translation to find it here."
+  },
+  "original_text": {
+    "message": "Original"
+  },
+  "result_text": {
+    "message": "Translation"
+  },
+  "dictionary_title": {
+    "message": "Dictionary"
+  },
+  "summary_title": {
+    "message": "Summary"
+  },
+  "summary_example": {
+    "message": "Example summary"
+  },
+  "summary_example_text": {
+    "message": "A short daily reading habit helps you build your vocabulary over time."
+  },
+  "copy_action": {
+    "message": "Copy"
+  },
+  "copied_action": {
+    "message": "Copied"
+  },
+  "advanced_settings": {
+    "message": "Advanced settings"
+  },
+  "secondary_background": {
+    "message": "Gradient end color"
+  },
+  "back_button": {
+    "message": "Back"
+  },
+  "case_auto": {
+    "message": "Match sentence case"
+  },
   "short_description": {
     "message": "Easy translate text on web-pages"
   },
@@ -540,7 +753,7 @@
     "message": "AI-based human-like text-to-speech with 6 voices on choice (powered by { $provider })"
   },
   "pro_version_ai_summarize_feature": {
-    "message": "Turn any text into a crisp summary (promotes faster learning and understanding)"
+    "message": "Get the main points of a long text in your language."
   },
   "pro_upgrade_button_label": {
     "message": "Upgrade to PRO"

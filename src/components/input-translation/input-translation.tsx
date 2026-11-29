@@ -1,302 +1,263 @@
 import "./input-translation.scss";
-import isEqual from "lodash/isEqual";
 import React, { Fragment } from "react";
-import { action, comparer, IReactionDisposer, makeObservable, observable, reaction, toJS } from "mobx";
+import isEqual from "lodash/isEqual";
+import { comparer, action, makeObservable, observable, reaction, type IReactionDisposer } from "mobx";
 import { observer } from "mobx-react";
-import { getTranslator, getXTranslatePro, isRTL, ITranslationError, ITranslationResult, ProviderCodeName, Translator } from "@/providers";
-import { cssNames, isHotkeyPressed } from "@/utils";
-import { SelectLanguage } from "../select-language";
-import { Input } from "../input";
-import { Spinner } from "../spinner";
-import { settingsStore } from "../settings/settings.storage";
-import { pageManager } from "../app/page-manager";
-import { Tab } from "../tabs";
-import { Icon } from "../icon";
-import { Tooltip } from "../tooltip";
-import { getUrlParams, navigation, TranslationPageParams } from "@/navigation";
+import { getTranslator, getXTranslatePro, isRTL, type ITranslationError, type ITranslationResult, ProviderCodeName, Translator } from "@/providers";
+import { getUrlParams, takeTranslationWindowState, type TranslationPageParams } from "@/navigation";
 import { createStorage } from "@/storage";
 import { getMessage } from "@/i18n";
 import { materialIcons } from "@/config";
-import { isFavorite } from "../user-history/favorites.storage";
 import { saveToFavoritesAction } from "@/background/history.bgc";
 import { getSelectedTextAction } from "@/background/selected-text.bgc";
-import { CopyToClipboardIcon } from "../copy-to-clipboard-icon";
-import { SelectProvider } from "../select-provider";
-import { Button } from "@/components/button";
-import { userStore } from "@/pro";
+import { openTranslationWindow } from "@/background/tabs.bgc";
 import { sendMetric } from "@/background/metrics.bgc";
+import { userStore } from "@/pro";
+import { getTranslationResultText } from "../copy-to-clipboard-icon";
+import { isFavorite } from "../user-history/favorites.storage";
+import { SelectLanguage } from "../select-language";
+import { SelectProvider } from "../select-provider";
+import { Icon } from "../icon";
+import { Spinner } from "../spinner";
+import { settingsStore } from "../settings/settings.storage";
+import { SummaryExample } from "../popup/summary-example";
+
+const lastInputText = createStorage<string>("last_input_text");
+const compactSummaryLength = 280;
+
+function focusSourceText(input: HTMLTextAreaElement | null) {
+  input?.focus();
+}
 
 @observer
 export class InputTranslation extends React.Component {
-  private input?: Input;
-  private unBindAutoTranslate?: IReactionDisposer;
-  private lastParams?: TranslationPageParams;
-  private lastInputText = createStorage<string>("last_input_text");
+  private stopRoute: IReactionDisposer;
+  private stopAuto: IReactionDisposer;
+  private stopDefaults: IReactionDisposer;
+  private autoTimer?: ReturnType<typeof setTimeout>;
+  private copyTimer?: ReturnType<typeof setTimeout>;
+  private revision = 0;
+  private pendingTranslation?: Promise<void>;
+  private initialized = false;
+  private lastRoute = 0;
 
-  get urlParams(): TranslationPageParams {
-    const { provider, text, to, from } = getUrlParams<TranslationPageParams>();
-    return { page: "translate", provider, from, to, text };
-  }
-
-  @observable isLoading = false;
-  @observable params?: TranslationPageParams;
+  @observable.ref params: TranslationPageParams;
   @observable.ref translation?: ITranslationResult;
   @observable.ref error?: ITranslationError;
   @observable summarized = "";
-  @observable isSpeaking = false;
+  @observable isLoading = false;
+  @observable isSummarizing = false;
+  @observable showExample = false;
+  @observable copied = false;
+  @observable.ref speech?: { side: "source" | "target" };
   @observable isPaused = false;
 
   constructor(props: object) {
     super(props);
     makeObservable(this);
+    const { vendor, langFrom, langTo } = settingsStore.data;
+    this.params = { page: "translate", provider: vendor, from: langFrom, to: langTo, text: "" };
   }
 
   componentDidMount() {
-    this.bindAutoTranslate();
-    void this.checkUserSelectionFromActiveTabAndTranslateIfAny();
+    this.stopRoute = reaction(() => getUrlParams<TranslationPageParams & { reader?: string }>(), route => {
+      if (route.page === "translate") void this.restore(route);
+    }, { fireImmediately: true, equals: comparer.structural });
+    this.stopDefaults = reaction(() => [settingsStore.data.vendor, settingsStore.data.langFrom, settingsStore.data.langTo] as const,
+      ([provider, from, to]) => { if (!this.params.text) this.update({ provider, from, to }); }, { equals: comparer.structural });
+    this.stopAuto = reaction(() => [this.params, settingsStore.data.textInputAutoTranslateEnabled, settingsStore.data.textInputTranslateDelayMs, getUrlParams().page],
+      () => this.scheduleTranslation());
   }
 
   componentWillUnmount() {
-    this.unBindAutoTranslate?.();
+    this.stopRoute();
+    this.stopAuto();
+    this.stopDefaults();
+    this.revision++;
+    this.lastRoute++;
+    clearTimeout(this.autoTimer);
+    clearTimeout(this.copyTimer);
+    if (this.speech) getTranslator(this.params.provider).stopSpeaking();
   }
 
-  private async checkUserSelectionFromActiveTabAndTranslateIfAny() {
-    const { rememberLastText, vendor, langFrom, langTo, textInputAutoTranslateEnabled } = settingsStore.data;
-    this.params = {
-      page: "translate",
-      provider: this.urlParams.provider ?? vendor,
-      from: this.urlParams.from ?? langFrom,
-      to: this.urlParams.to ?? langTo,
-      text: this.urlParams.text ?? "",
-    };
-
-    await this.lastInputText.load();
-    const selectedText = await getSelectedTextAction();
-    const lastUserInputText = rememberLastText ? this.lastInputText.get() : "";
-    const text = selectedText || lastUserInputText;
-
-    if (text) {
-      this.params.text = text;
+  private async restore(route: TranslationPageParams & { reader?: string }) {
+    if (this.initialized && route.text === undefined && !route.reader) return;
+    const ticket = ++this.lastRoute;
+    const revision = this.revision;
+    const alreadyInitialized = this.initialized;
+    this.initialized = true;
+    const reader = route.reader && await takeTranslationWindowState();
+    if (ticket !== this.lastRoute || revision !== this.revision) return;
+    if (reader) {
+      this.update(reader.params);
+      this.translation = reader.translation;
+      this.summarized = reader.summary ?? "";
+      return;
     }
-
-    if (textInputAutoTranslateEnabled) {
-      void this.translate();
+    if (route.reader && alreadyInitialized) return;
+    if (route.text !== undefined) {
+      const { provider, from, to, text } = route;
+      this.update({ provider: provider ?? this.params.provider, from: from ?? this.params.from, to: to ?? this.params.to, text });
+      return;
     }
+    const [, selected] = await Promise.all([lastInputText.load(), getSelectedTextAction()]);
+    if (ticket !== this.lastRoute || revision !== this.revision) return;
+    const text = selected || (settingsStore.data.rememberLastText && lastInputText.get()) || "";
+    if (text) this.update({ text });
   }
 
-  private bindAutoTranslate() {
-    this.unBindAutoTranslate = reaction(() => toJS(this.params), (params: TranslationPageParams) => {
-      if (!settingsStore.data.textInputAutoTranslateEnabled) return;
-      void this.translate(params);
-    }, {
-      equals: comparer.structural,
-      delay: settingsStore.data.textInputTranslateDelayMs,
-    });
-  }
-
-  @action.bound
-  resetSpeakingState() {
-    this.isSpeaking = false;
-    this.isPaused = false;
-  }
-
-  @action.bound
-  speak = async () => {
-    let { provider, text, from } = this.params;
-
-    if (from === "auto" && provider === ProviderCodeName.GOOGLE) {
-      await this.translate(); // google-tts api requires `lang` param to be defined
-      const { vendor, langDetected, originalText } = this.translation;
-      provider = vendor;
-      from = langDetected;
-      text = originalText;
-    }
-
-    const translator = getTranslator(provider);
-
-    if (this.isSpeaking) {
-      this.isPaused = !this.isPaused;
-      return translator.pauseSpeaking();
-    }
-
-    try {
-      this.isSpeaking = true;
-      this.isPaused = false;
-
-      const media = await translator.speak(text, from);
-
-      if (media instanceof HTMLAudioElement) {
-        media.onended = this.resetSpeakingState;
-      } else if (media instanceof SpeechSynthesisUtterance) {
-        media.onend = this.resetSpeakingState;
-      }
-
-      if (!media) {
-        this.isSpeaking = false;
-      }
-    } catch (err) {
-      this.resetSpeakingState();
+  private scheduleTranslation() {
+    clearTimeout(this.autoTimer);
+    if (getUrlParams().page === "translate" && settingsStore.data.textInputAutoTranslateEnabled && this.params.text.trim() && !this.translation) {
+      this.autoTimer = setTimeout(() => void this.translate(), settingsStore.data.textInputTranslateDelayMs);
     }
   }
 
   @action.bound
-  translateText(text: string) {
-    this.params.text = text;
+  update(change: Partial<TranslationPageParams>) {
+    const next = { ...this.params, ...change };
+    if (isEqual(next, this.params)) return;
+    if (this.speech) getTranslator(this.params.provider).stopSpeaking();
+    this.revision++;
+    this.params = next;
+    this.pendingTranslation = undefined;
+    this.translation = undefined;
+    this.error = undefined;
+    this.summarized = "";
+    this.speech = undefined;
+    this.isLoading = this.isSummarizing = this.showExample = this.copied = this.isPaused = false;
+  }
+
+  onProviderChange = (provider: ProviderCodeName) => {
+    if (provider === ProviderCodeName.XTRANSLATE_PRO && !userStore.isProActive) {
+      userStore.showSubscribeDialog();
+      return;
+    }
+    const { from: langFrom, to: langTo } = this.params;
+    const langs = getTranslator(provider).getSupportedLanguages({ langFrom, langTo });
+    this.update({ provider, from: langs.langFrom, to: langs.langTo });
+    settingsStore.setProvider(provider);
+    Object.assign(settingsStore.data, langs);
+  };
+
+  private translateText(text: string) {
+    this.update({ text });
     return this.translate();
   }
 
-  @action.bound
-  async translate(params = { ...this.params }) {
-    this.summarized = "";
+  translate() {
+    if (!this.params.text.trim() || this.translation) return;
+    if (!this.pendingTranslation) this.pendingTranslation = this.requestTranslation();
+    return this.pendingTranslation;
+  }
 
-    if (!params.text || isEqual(this.lastParams, params)) {
+  private async requestTranslation() {
+    const { provider, from, to, text } = this.params;
+    const revision = this.revision;
+    this.isLoading = true;
+    this.error = undefined;
+    try {
+      const result = await getTranslator(provider).translate({ from, to, text: text.trim(), mode: "lookup" });
+      if (revision !== this.revision) return;
+      this.translation = result;
+      void sendMetric("translate_used", { source: "translate_tab", provider, lang_from: from, lang_to: to });
+    } catch (error) {
+      if (revision !== this.revision) return;
+      this.error = error;
+      void sendMetric("translate_error", { source: "translate_tab", provider, lang_from: from, lang_to: to, error: String(error?.message ?? error) });
+    } finally {
+      if (revision === this.revision) {
+        this.isLoading = false;
+        this.pendingTranslation = undefined;
+      }
+    }
+  }
+
+  private async speak(side: "source" | "target") {
+    const { provider, from } = this.params;
+    const translator = getTranslator(provider);
+    if (this.speech?.side === side) {
+      this.isPaused = !this.isPaused;
+      translator.pauseSpeaking();
       return;
     }
-
-    this.input?.focus(); // autofocus input-field
-    this.input?.setValue(params.text); // update input value manually since @defaultValue is utilized
-    this.translation = null;
-    this.error = null;
-    this.isLoading = true;
-
+    const text = side === "source" ? this.params.text : this.translation?.translation;
+    if (!text) return;
+    const lang = side === "source" ? this.translation?.langDetected ?? from : this.translation.langTo;
+    const playback = this.speech = { side };
+    this.isPaused = false;
+    const reset = () => { if (this.speech === playback) this.speech = undefined; };
     try {
-      this.lastParams = params;
-      const translation = await getTranslator(params.provider).translate({
-        from: params.from,
-        to: params.to,
-        text: params.text.trim(),
-        mode: "lookup",
-      });
-      if (isEqual(params, this.params)) {
-        this.translation = translation;
-        void sendMetric("translate_used", {
-          source: "translate_tab",
-          provider: params.provider,
-          lang_from: params.from,
-          lang_to: params.to,
-        });
-      }
-    } catch (error) {
-      if (isEqual(params, this.params)) {
-        this.error = error;
-        void sendMetric("translate_error", {
-          error: String(this.error?.message ?? error),
-          source: "translate_tab",
-          provider: params.provider,
-          lang_from: params.from,
-          lang_to: params.to,
-        });
-      }
+      const media = await translator.speak(text, lang);
+      if (this.speech !== playback) return;
+      if (media) {
+        media.addEventListener("end", reset, { once: true });
+        media.addEventListener("ended", reset, { once: true });
+        media.addEventListener("error", reset, { once: true });
+        if (this.isPaused) translator.pauseSpeaking(false);
+      } else reset();
+    } catch { reset(); }
+  }
+
+  private speechButton(side: "source" | "target") {
+    const label = getMessage(side === "source" ? "listen_original" : "listen_translation");
+    return <button className="workspace-action" title={label} aria-label={label} aria-pressed={this.speech?.side === side && !this.isPaused}
+      onClick={() => void this.speak(side)}>
+      <Icon small material={this.speech?.side === side && !this.isPaused ? "pause" : "volume_up"}/>{getMessage("tts_button")}
+    </button>;
+  }
+
+  summarize = async () => {
+    if (!this.params.text.trim() || this.isSummarizing) return;
+    if (!userStore.isProActive) { this.showExample = !this.showExample; return; }
+    this.isSummarizing = true;
+    this.error = undefined;
+    const revision = this.revision;
+    try {
+      const result = await getXTranslatePro().summarize({ text: this.params.text, targetLang: this.params.to });
+      if (revision === this.revision) this.summarized = result;
+    } catch (err) {
+      if (revision === this.revision) this.error = err;
     } finally {
-      this.isLoading = false;
-      this.updateUrl(params);
+      if (revision === this.revision) this.isSummarizing = false;
     }
   };
 
-  private updateUrl(newParams = this.params) {
-    if (!isEqual(this.urlParams, newParams)) {
-      navigation.searchParams.replace(newParams);
-    }
-  }
-
-  @action
-  onLangChange = (from: string, to: string) => {
-    this.params.from = from;
-    this.params.to = to;
-    this.updateUrl();
-    this.resetSpeakingState();
-  }
-
-  @action
-  onProviderChange = (provider: ProviderCodeName) => {
-    const translator = getTranslator(provider);
-    const { textInputAutoTranslateEnabled } = settingsStore.data;
-
-    const supportedLanguages = translator.getSupportedLanguages({
-      langFrom: this.params.from,
-      langTo: this.params.to,
-    });
-
-    const prevProvider = this.params.provider;
-    this.params.provider = provider;
-    this.params.from = supportedLanguages.langFrom;
-    this.params.to = supportedLanguages.langTo;
-    this.updateUrl();
-    this.resetSpeakingState();
-
-    if (provider === ProviderCodeName.XTRANSLATE_PRO && !userStore.isProActive) {
-      this.params.provider = prevProvider; // rollback
-      userStore.showSubscribeDialog();
-    } else if (textInputAutoTranslateEnabled) {
-      void this.translate();
-    }
-  }
-
-  private saveToFavorites = (isFavorite: boolean) => {
-    void saveToFavoritesAction({
-      item: this.translation,
-      isFavorite: isFavorite,
-      source: "translate_tab",
-    });
-  }
+  private copy = async () => {
+    const revision = this.revision;
+    try {
+      await navigator.clipboard.writeText(getTranslationResultText(this.translation));
+      if (revision !== this.revision) return;
+      this.copied = true;
+      clearTimeout(this.copyTimer);
+      this.copyTimer = setTimeout(() => this.copied = false, 2000);
+    } catch (error) { this.error = error; }
+  };
 
   renderTranslationResult() {
-    const { langTo, langDetected, translation, originalText, transcription, dictionary, spellCorrection, sourceLanguages, vendor } = this.translation;
+    const { langTo, langDetected, translation, originalText, transcription, dictionary = [], spellCorrection, sourceLanguages, vendor } = this.translation;
     const translator = getTranslator(vendor);
     const favorite = isFavorite(this.translation);
-    const translationDirection = Translator.getLangPairTitleShort(langDetected, langTo);
-
-    return (
-      <div className={cssNames("translation-results", { rtl: isRTL(langTo) })}>
-        {translation ?
-          <div className="translation flex gaps align-center">
-            <div className="action-icons flex column gaps">
-              <Icon
-                material={this.isPaused ? materialIcons.ttsPause : materialIcons.ttsPlay}
-                tooltip={getMessage("popup_play_icon_title")}
-                onClick={this.speak}
-              />
-              <CopyToClipboardIcon
-                content={this.translation}
-                tooltip={getMessage("popup_copy_translation_title")}
-              />
-              {vendor === ProviderCodeName.XTRANSLATE_PRO && (
-                <Icon
-                  material="audio_file"
-                  tooltip={getMessage("popup_download_tts_icon_title")}
-                  onClick={() => translator.downloadAudio(originalText, langDetected)}
-                />
-              )}
-            </div>
-            <div className="value box grow">
-              <span>{translation}</span>
-              {transcription ? <i className="transcription">[{transcription}]</i> : null}
-            </div>
-            <div className="flex column align-center">
-              <Icon
-                material={favorite ? materialIcons.favorite : materialIcons.unfavorite}
-                tooltip={favorite ? getMessage("history_unmark_as_favorite") : getMessage("history_mark_as_favorite")}
-                onClick={() => this.saveToFavorites(!favorite)}
-              />
-              <div className="lang" id="translated_with">
-                {translationDirection}
-                <Tooltip anchorId="translated_with" following nowrap>
-                  {getMessage("translated_with", {
-                    translator: translator.title,
-                    lang: translator.getLangPairTitle(langDetected, langTo),
-                  })}
-                </Tooltip>
-              </div>
-            </div>
-          </div>
-          : null}
+    return <section className="result-card" aria-label={getMessage("result_text")}>
+      <div className="card-heading"><span>{getMessage("result_text")}</span><small>{Translator.getLangPairTitleShort(langDetected, langTo)}</small></div>
+      <p className="value" dir={isRTL(langTo) ? "rtl" : "ltr"}>{translation}</p>
+      {transcription && <p className="transcription">[{transcription}]</p>}
+      <div className="result-actions">
+        <button className="workspace-action primary" onClick={this.copy}><Icon small material={this.copied ? "check" : materialIcons.copyTranslation}/>{getMessage(this.copied ? "copied_action" : "copy_action")}</button>
+        {this.speechButton("target")}
+        <button className="workspace-action" aria-pressed={favorite} onClick={() => void saveToFavoritesAction({ item: this.translation, isFavorite: !favorite, source: "translate_tab" })}>
+          <Icon small material={favorite ? "bookmark" : "bookmark_border"}/>{getMessage(favorite ? "saved_item" : "save_item")}
+        </button>
+        {vendor === ProviderCodeName.XTRANSLATE_PRO && <button className="workspace-action" title={getMessage("popup_download_tts_icon_title")}
+          aria-label={getMessage("popup_download_tts_icon_title")} onClick={() => translator.downloadAudio(originalText, langDetected)}><Icon small material="audio_file"/></button>}
+      </div>
         {spellCorrection ? (
           <div className="spell-correction">
             {getMessage("spell_correction", {
               suggestion: (
-                <b key="correction" className="link" onClick={() => this.translateText(spellCorrection)}>
+                <button type="button" key="correction" className="link" onClick={() => this.translateText(spellCorrection)}>
                   {spellCorrection}
-                </b>
+                </button>
               )
             })}
           </div>
@@ -307,14 +268,14 @@ export class InputTranslation extends React.Component {
             {sourceLanguages.map(lang => {
               if (lang === langDetected) return; // skip language for current results
               return (
-                <b key={lang} className="link" onClick={action(() => this.params.from = lang)}>
+                <button type="button" key={lang} className="link" onClick={() => this.update({ from: lang })}>
                   {translator.langFrom[lang]}
-                </b>
+                </button>
               )
             })}
           </div>
         )}
-        <table className="dictionary">
+        {dictionary.length > 0 && <details className="dictionary"><summary>{getMessage("dictionary_title")}</summary><table>
           <tbody>
           {dictionary.map(({ wordType, meanings }) => {
             return (
@@ -329,20 +290,19 @@ export class InputTranslation extends React.Component {
                   return (
                     <tr key={meaning.word}>
                       <td className="word">
-                        <span className="link" onClick={action(() => {
-                          this.params.from = langTo;
-                          this.params.to = langDetected;
-                          this.translateText(meaning.word);
+                        <button type="button" className="link" onClick={action(() => {
+                          this.update({ from: langTo, to: langDetected, text: meaning.word });
+                          void this.translate();
                         })}>
                           {meaning.word}
-                        </span>{" "}
+                        </button>{" "}
                         {examples && <Icon small material="info_outline" tooltip={examples}/>}
                       </td>
                       <td className="word-meanings">
                         {meaning.translation.map((word, i, list) => {
                           const last = i === list.length - 1;
                           return [
-                            <span key={i} className="link" onClick={() => this.translateText(word)}>{word}</span>,
+                            <button key={i} type="button" className="link" onClick={() => this.translateText(word)}>{word}</button>,
                             !last ? ", " : null
                           ];
                         })}
@@ -354,191 +314,55 @@ export class InputTranslation extends React.Component {
             )
           })}
           </tbody>
-        </table>
-      </div>
-    )
-  }
+        </table></details>}
 
-  renderTranslationError() {
-    const { statusCode, message } = this.error;
-    return (
-      <div className="translation-error flex column gaps">
-        <p>{statusCode}: {getMessage("translation_data_failed")}</p>
-        <p>{message}</p>
-      </div>
-    );
-  }
-
-  renderSummarizeResult() {
-    return (
-      <div className={cssNames("translation-results", { rtl: isRTL(this.params.to) })}>
-        {this.summarized}
-      </div>
-    )
-  }
-
-  renderTranslation() {
-    const { params, isLoading, translation, error, summarized } = this;
-    if (!params.text) return;
-    if (isLoading) return <Spinner center/>;
-    if (translation) return this.renderTranslationResult();
-    if (summarized) return this.renderSummarizeResult();
-    if (error) return this.renderTranslationError();
-  }
-
-  @action.bound
-  setTranslationDelay() {
-    const currentDelay = settingsStore.data.textInputTranslateDelayMs;
-    const delayInput = window.parseInt(
-      window.prompt(getMessage("translation_delay_info"), String(currentDelay))
-    );
-
-    if (isNaN(delayInput)) {
-      return;
-    }
-    settingsStore.data.textInputTranslateDelayMs = delayInput;
-  }
-
-  @action.bound
-  onInputChange(val: string) {
-    this.params.text = val;
-    if (this.error) {
-      this.error = null; // reset previous error first (if any)
-    }
-    if (settingsStore.data.rememberLastText) {
-      this.lastInputText.set(val);
-    }
-  }
-
-  @action
-  async summarize() {
-    if (!userStore.isProActive) {
-      userStore.showSubscribeDialog();
-      return;
-    }
-
-    const { provider, to: langTo, text } = this.params;
-    if (!text) return;
-
-    if (provider !== ProviderCodeName.XTRANSLATE_PRO) {
-      this.params.provider = ProviderCodeName.XTRANSLATE_PRO;
-    }
-
-    this.isLoading = true;
-    this.error = null;
-    this.translation = null;
-
-    try {
-      this.unBindAutoTranslate?.();
-      this.summarized = await getXTranslatePro().summarize({ text, targetLang: langTo });
-    } catch (err) {
-      this.error = err;
-    } finally {
-      this.bindAutoTranslate();
-      this.isLoading = false;
-    }
-  }
-
-  @action.bound
-  toggleAutoTranslation() {
-    settingsStore.data.textInputAutoTranslateEnabled = !settingsStore.data.textInputAutoTranslateEnabled;
-  }
-
-  @action.bound
-  bindInputRef(elem: Input) {
-    this.input = elem;
+    </section>;
   }
 
   render() {
-    if (!this.params) return;
-    const { textInputTranslateDelayMs: delayMs, rememberLastText, textInputAutoTranslateEnabled } = settingsStore.data;
-
-    const { provider, from: langFrom, to: langTo, text } = this.params;
-    const ttsClassButton = cssNames("flex gaps align-center", {
-      ttsPaused: this.isPaused,
-    });
-
-    return (
-      <div className="InputTranslation flex column gaps">
-        <div className="language flex gaps">
-          <SelectLanguage
-            className="box grow"
-            provider={provider}
-            from={langFrom}
-            to={langTo}
-            onChange={({ langTo, langFrom }) => this.onLangChange(langFrom, langTo)}
-          />
-          <SelectProvider
-            value={provider}
-            onChange={this.onProviderChange}
-            filter={provider => provider.isAvailable()}
-          />
+    const { provider, from, to, text } = this.params;
+    const canTranslate = Boolean(text.trim());
+    return <main className="InputTranslation">
+      <SelectLanguage provider={provider} from={from} to={to} translation={this.translation} onChange={({ langFrom, langTo }) => {
+        this.update({ from: langFrom, to: langTo });
+        if (provider === settingsStore.data.vendor) Object.assign(settingsStore.data, { langFrom, langTo });
+      }}/>
+      <section className="source-card">
+        <div className="card-heading"><label htmlFor="source-text">{getMessage("original_text")}</label>
+          <button className="quiet-icon" title={getMessage("open_in_window")} aria-label={getMessage("open_in_window")}
+            onClick={() => void openTranslationWindow({ params: this.params, translation: this.translation, summary: this.summarized })}><Icon small material="open_in_new"/></button></div>
+        <textarea id="source-text" dir="auto" ref={getUrlParams().page === "translate" ? focusSourceText : null}
+          rows={3} value={text} placeholder={getMessage("text_field_placeholder")}
+          onChange={e => {
+            this.update({ text: e.target.value });
+            const text = e.target.value;
+            if (settingsStore.data.rememberLastText) void lastInputText.load().then(() => {
+              if (this.params.text === text && settingsStore.data.rememberLastText) lastInputText.set(text);
+            });
+          }}
+          onKeyDown={e => {
+            if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void this.translate(); }
+          }}/>
+        <div className="source-actions">
+          {!this.translation && (!settingsStore.data.textInputAutoTranslateEnabled || this.error) && <button className="workspace-action primary"
+            disabled={!canTranslate || this.isLoading} aria-keyshortcuts="Enter" onClick={() => void this.translate()}>
+            {getMessage("translate_button")} <kbd>Enter</kbd>
+          </button>}
+          {canTranslate && this.speechButton("source")}
+          <div className="provider-row"><SelectProvider aria-label={getMessage("settings_translation_provider_select_title")} value={provider}
+            onChange={this.onProviderChange} filter={p => p.isAvailable()}/></div>
         </div>
-        <div className="flex gaps align-center">
-          <Input
-            className="input"
-            autoFocus={true}
-            multiLine={true}
-            rows={2}
-            placeholder={getMessage("text_field_placeholder")}
-            defaultValue={text}
-            onChange={this.onInputChange}
-            onKeyDown={evt => isHotkeyPressed({ key: "Enter" }, evt) && this.translate()}
-            ref={this.bindInputRef}
-            infoContent={(
-              <small className="hint">
-                {getMessage(textInputAutoTranslateEnabled ? "text_input_auto_translation_enabled" : "text_input_auto_translation_disabled", {
-                  toggle: v => <a onClick={this.toggleAutoTranslation}><b>{v}</b></a>
-                })}
-                {" | "}
-                {getMessage("text_input_auto_translation_timeout", {
-                  timeout: <a onClick={this.setTranslationDelay}><b>{delayMs || 0}</b></a>,
-                })}
-              </small>
-            )}
-          />
-          <Icon
-            className="rememberTextIcon"
-            material={rememberLastText ? "bookmark" : "bookmark_border"}
-            active={rememberLastText}
-            tooltip={{ nowrap: true, children: getMessage("remember_last_typed_text") }}
-            onClick={action(() => settingsStore.data.rememberLastText = !rememberLastText)}
-          />
-        </div>
-
-        {this.renderTranslation()}
-
-        <div className="buttons flex gaps justify-center">
-          <Button
-            primary
-            className="flex gaps align-center"
-            onClick={() => this.translate()}
-          >
-            <Icon material={materialIcons.translate}/>
-            <span>{getMessage("translate_button")}</span>
-          </Button>
-          <Button
-            outline
-            className={ttsClassButton}
-            onClick={() => this.speak()}
-          >
-            <Icon svg="tts"/>
-            <span>{getMessage("tts_button")}</span>
-          </Button>
-          <Button
-            className="flex gaps align-center"
-            onClick={() => this.summarize()}
-          >
-            <Icon material={materialIcons.summarize}/>
-            <span>{getMessage("summarize_button")}</span>
-          </Button>
-        </div>
+      </section>
+      <div className="result-region" aria-live="polite" aria-busy={this.isLoading || this.isSummarizing}>
+        {(this.isLoading || this.isSummarizing) && <Spinner center/>}
+        {this.translation && this.renderTranslationResult()}
+        {this.summarized && <section className="result-card"><h2>{getMessage("summary_title")}</h2><p dir={isRTL(to) ? "rtl" : "ltr"}>{this.summarized}</p></section>}
+        {this.error && <p role="alert" className="translation-error">{this.error.message ?? String(this.error)}</p>}
       </div>
-    );
+      {canTranslate && <div className={text.length >= compactSummaryLength ? "summary-action featured" : "summary-action"}>
+        <button className="workspace-action" onClick={this.summarize} disabled={this.isSummarizing}><Icon small material="auto_awesome"/>{getMessage("summarize_button")} <small>Pro</small></button>
+        {this.showExample && <SummaryExample/>}
+      </div>}
+    </main>;
   }
 }
-
-pageManager.registerComponents("translate", {
-  Tab: props => <Tab {...props} label={getMessage("tab_text_input")} icon="translate"/>,
-  Page: InputTranslation,
-});

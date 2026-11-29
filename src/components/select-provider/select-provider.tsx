@@ -44,7 +44,7 @@ export const SelectProvider = observer(({ compactView, filter, value: providerNa
 
   return (
     <div className="flex column">
-      <small>{getMessage("settings_translation_provider_select_title")}</small>
+      {!inputProps.inputId && <small>{getMessage("settings_translation_provider_select_title")}</small>}
       <ReactSelect
         {...inputProps}
         className={cssNames(styles.SelectProvider, inputProps.className)}

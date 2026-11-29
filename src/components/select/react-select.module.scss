@@ -24,13 +24,19 @@
   }
 
   .inputContainer,
-  .singleValue {
+  .singleValue,
+  :global(.XTranslateReactSelect__multi-value__label) {
     color: var(--theme-color-text);
+  }
+
+  :global(.XTranslateReactSelect__multi-value) {
+    background: var(--surface-result);
   }
 
   // clickable input view
   .control {
-    border: 1px solid currentColor;
+    border: 1px solid var(--theme-border-color);
+    border-radius: 7px;
     min-height: 32px;
     box-shadow: none;
     background: var(--theme-bgc);
@@ -61,8 +67,8 @@
 
     &:active, &:hover,
     &:is(:global(.XTranslateReactSelect__option--is-focused)) {
-      color: white;
-      background: var(--theme-color-primary);
+      color: var(--theme-color-text);
+      background: var(--surface-result);
     }
 
     &:is(:global(.XTranslateReactSelect__option--is-selected)) {
