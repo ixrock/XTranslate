@@ -37,7 +37,8 @@ const SettingRow = observer(({ item, selected }: { item: Setting; selected: bool
 
 export const Settings = observer(() => {
   const route = getUrlParams<SettingsRoute>();
-  const section = route.page === "popup" ? "card" : route.section;
+  const legacyPdfLink = route.section === "pages" && route.setting === "customPdfViewer";
+  const section = route.page === "popup" || legacyPdfLink ? "card" : route.section;
   if (!groupIds.includes(section)) return <main className="settings-home">
     <h1>{getMessage("tab_settings")}</h1>
     {groupIds.map(id => <button key={id} onClick={() => void navigate({ page: "settings", section: id })}>
@@ -69,7 +70,7 @@ const SettingsSection = observer(({ section, target }: { section: SettingGroup; 
         <header>
           <h2 id="page-translation-heading">{getMessage("settings_title_full_page_translation")}</h2>
           <button onClick={() => void navigate({ page: "settings", section: "pages" })}>
-            {getMessage("pages_pdf")}<Icon small material="chevron_right"/>
+            {getMessage(settingGroups.pages.label)}<Icon small material="chevron_right"/>
           </button>
         </header>
         <div className="page-translation-fields">{pageTranslationDefaults.map(renderEntry)}</div>

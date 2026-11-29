@@ -56,6 +56,12 @@
   "typing_delay_ms": {
     "message": "入力後の待機時間（ミリ秒）"
   },
+  "web_pages": {
+    "message": "ウェブページ"
+  },
+  "translate_pdf_selection": {
+    "message": "PDF を XTranslate で開いて選択したテキストを翻訳する"
+  },
   "pages_pdf": {
     "message": "ウェブページと PDF"
   },

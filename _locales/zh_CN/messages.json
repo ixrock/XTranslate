@@ -56,6 +56,12 @@
   "typing_delay_ms": {
     "message": "输入后的等待时间（毫秒）"
   },
+  "web_pages": {
+    "message": "网页"
+  },
+  "translate_pdf_selection": {
+    "message": "使用 XTranslate 打开 PDF 以翻译选中的文本"
+  },
   "pages_pdf": {
     "message": "网页和 PDF"
   },

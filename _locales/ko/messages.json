@@ -56,6 +56,12 @@
   "typing_delay_ms": {
     "message": "입력 후 대기 시간(ms)"
   },
+  "web_pages": {
+    "message": "웹페이지"
+  },
+  "translate_pdf_selection": {
+    "message": "선택한 텍스트를 번역할 수 있도록 XTranslate에서 PDF 열기"
+  },
   "pages_pdf": {
     "message": "웹페이지 및 PDF"
   },

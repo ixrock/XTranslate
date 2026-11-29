@@ -3,7 +3,7 @@ import type { LocalizationKey } from "@/i18n";
 
 export const settingGroups = {
   translate: { label: "tab_text_input", icon: "translate" },
-  pages: { label: "pages_pdf", icon: "web" },
+  pages: { label: "web_pages", icon: "web" },
   card: { label: "selection_card", icon: "select_all" },
   voice: { label: "settings_title_tts", icon: "volume_up" },
   shortcuts: { label: "keyboard_shortcuts", icon: "keyboard" },

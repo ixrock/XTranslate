@@ -56,6 +56,12 @@
   "typing_delay_ms": {
     "message": "Oneskorenie po zadaní textu (ms)"
   },
+  "web_pages": {
+    "message": "Webové stránky"
+  },
+  "translate_pdf_selection": {
+    "message": "Otvárať súbory PDF v XTranslate na preklad vybraného textu"
+  },
   "pages_pdf": {
     "message": "Webové stránky a PDF"
   },

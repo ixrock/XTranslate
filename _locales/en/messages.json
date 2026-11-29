@@ -65,6 +65,12 @@
   "typing_delay_ms": {
     "message": "Delay after typing (ms)"
   },
+  "web_pages": {
+    "message": "Web pages"
+  },
+  "translate_pdf_selection": {
+    "message": "Open PDFs in XTranslate to translate selected text"
+  },
   "pages_pdf": {
     "message": "Web pages and PDF"
   },

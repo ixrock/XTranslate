@@ -13,7 +13,8 @@ interface SearchItem { title: string; path?: string; terms?: string; target: Des
 
 const searchAliases: Partial<Record<LocalizationKey, LocalizationKey[]>> = {
   selection_card: ["setting_title_popup", "settings_title_appearance"],
-  pages_pdf: ["settings_title_full_page_translation"],
+  web_pages: ["settings_title_full_page_translation"],
+  translate_pdf_selection: ["pdf_use_custom_viewer", "pdf_use_custom_viewer_info", "pages_pdf"],
   settings_title_tts: ["settings_title_voice"],
   card_shadow: ["sub_header_box_shadow"],
   type_shadow: ["text_shadow"],

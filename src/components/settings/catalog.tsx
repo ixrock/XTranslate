@@ -38,7 +38,7 @@ function language(field: "source" | "target" | "reverse", page = false): Setting
   const originalLabel = { source: "source_lang_placeholder", target: "target_lang_placeholder", reverse: "reverse_translate_select_placeholder" } as const;
   const label: LocalizationKey = field === "reverse" ? "text_reverse_language" : `${page ? "page" : "text"}_${field}_language`;
   return { id: (page ? "page-" : "") + field, label,
-    keywords: [originalLabel[field], "favorites_lang_title", page ? "pages_pdf" : "text_and_selections"], control: id => {
+    keywords: [originalLabel[field], "favorites_lang_title", page ? "web_pages" : "text_and_selections"], control: id => {
     const data = page ? pageTranslationStorage.get() : settingsStore.data;
     const provider = page ? pageTranslationStorage.get().provider : settingsStore.data.vendor;
     return <SelectLanguage inputId={id} field={field} provider={provider} from={data.langFrom} to={data.langTo}
@@ -48,7 +48,7 @@ function language(field: "source" | "target" | "reverse", page = false): Setting
 
 function favoriteLanguages(direction: "source" | "target"): Setting {
   return { id: "favorites-" + direction, label: `shared_favorite_${direction}_languages`, advanced: true,
-    keywords: ["favorites_lang_title", direction === "source" ? "source_lang_placeholder" : "target_lang_placeholder", "pages_pdf", "text_and_selections"], control: id => {
+    keywords: ["favorites_lang_title", direction === "source" ? "source_lang_placeholder" : "target_lang_placeholder", "web_pages", "text_and_selections"], control: id => {
     const provider = settingsStore.data.vendor;
     const translator = getTranslator(provider);
     const languages = direction === "source" ? translator.langFrom : translator.langTo;
@@ -63,7 +63,7 @@ function favoriteLanguages(direction: "source" | "target"): Setting {
 
 function provider(page = false): Setting {
   return { id: page ? "page-provider" : "provider", label: page ? "page_translation_provider" : "text_translation_provider",
-    keywords: ["settings_translation_provider_select_title", page ? "pages_pdf" : "text_and_selections"], control: id =>
+    keywords: ["settings_translation_provider_select_title", page ? "web_pages" : "text_and_selections"], control: id =>
     <SelectProvider inputId={id} value={page ? pageTranslationStorage.get().provider : settingsStore.data.vendor}
       filter={t => t.isAvailable() && (!page || t.canTranslateFullPage())} onChange={next => {
       if (next === ProviderCodeName.XTRANSLATE_PRO && !userStore.isProActive) { userStore.showSubscribeDialog(); return; }
@@ -127,7 +127,6 @@ export const catalog: Record<SettingGroup, Setting[]> = {
     ...pageTranslationDefaults, language("source", true),
     { id: "alwaysTranslatePages", label: "settings_title_full_page_always_translate", control: id =>
       <SettingsUrlList inputId={id} originsOnly urlList={pageTranslationStorage.get().alwaysTranslatePages} title={getMessage("settings_title_full_page_always_translate")}/> },
-    flag("customPdfViewer", "pdf_use_custom_viewer"),
     { id: "contextMenuMode", label: "show_in_context_menu", control: id => <select id={id} value={pageTranslationStorage.get().contextMenuMode}
       onChange={e => pageTranslationStorage.get().contextMenuMode = e.target.value as FullPageContextMenuMode}>
       {Object.values(FullPageContextMenuMode).map(v => <option key={v} value={v}>{getMessage(`show_in_context_menu_mode_${v}`)}</option>)}</select> },
@@ -138,6 +137,7 @@ export const catalog: Record<SettingGroup, Setting[]> = {
   card: [
     flag("showIconNearSelection", "display_icon_near_selection"), flag("showPopupAfterSelection", "display_popup_after_text_selected"),
     flag("showPopupOnClickBySelection", "display_on_click_by_selected_text"), flag("showPopupOnDoubleClick", "display_popup_on_double_click"),
+    flag("customPdfViewer", "translate_pdf_selection"),
     ...appearanceSettings,
     { id: "popupPosition", label: "popup_position_title", control: id => <select id={id} value={settingsStore.data.popupPosition} onChange={e =>
       settingsStore.data.popupPosition = e.target.value as PopupPosition}>{positionOptions()}</select> },

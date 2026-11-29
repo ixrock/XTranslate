@@ -56,6 +56,12 @@
   "typing_delay_ms": {
     "message": "Време чекања након уноса (мс)"
   },
+  "web_pages": {
+    "message": "Веб-странице"
+  },
+  "translate_pdf_selection": {
+    "message": "Отварај PDF датотеке у апликацији XTranslate ради превођења изабраног текста"
+  },
   "pages_pdf": {
     "message": "Веб-странице и PDF"
   },

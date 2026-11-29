@@ -56,6 +56,12 @@
   "typing_delay_ms": {
     "message": "Thời gian chờ sau khi nhập (ms)"
   },
+  "web_pages": {
+    "message": "Trang web"
+  },
+  "translate_pdf_selection": {
+    "message": "Mở PDF bằng XTranslate để dịch văn bản đã chọn"
+  },
   "pages_pdf": {
     "message": "Trang web và PDF"
   },

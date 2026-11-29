@@ -56,6 +56,12 @@
   "typing_delay_ms": {
     "message": "Attesa dopo la digitazione (ms)"
   },
+  "web_pages": {
+    "message": "Pagine web"
+  },
+  "translate_pdf_selection": {
+    "message": "Apri i PDF in XTranslate per tradurre il testo selezionato"
+  },
   "pages_pdf": {
     "message": "Pagine web e PDF"
   },

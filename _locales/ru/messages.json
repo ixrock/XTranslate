@@ -65,6 +65,12 @@
   "typing_delay_ms": {
     "message": "Задержка после ввода текста (мс)"
   },
+  "web_pages": {
+    "message": "Веб-страницы"
+  },
+  "translate_pdf_selection": {
+    "message": "Открывать PDF в XTranslate для перевода выделенного текста"
+  },
   "pages_pdf": {
     "message": "Страницы и PDF"
   },

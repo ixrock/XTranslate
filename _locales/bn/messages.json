@@ -56,6 +56,12 @@
   "typing_delay_ms": {
     "message": "টাইপ করার পর অপেক্ষার সময় (মিলিসেকেন্ড)"
   },
+  "web_pages": {
+    "message": "ওয়েব পৃষ্ঠা"
+  },
+  "translate_pdf_selection": {
+    "message": "নির্বাচিত লেখা অনুবাদ করতে XTranslate-এ PDF খুলুন"
+  },
   "pages_pdf": {
     "message": "ওয়েব পৃষ্ঠা ও PDF"
   },

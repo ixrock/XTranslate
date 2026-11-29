@@ -56,6 +56,12 @@
   "typing_delay_ms": {
     "message": "Yazdıktan sonra bekleme süresi (ms)"
   },
+  "web_pages": {
+    "message": "Web sayfaları"
+  },
+  "translate_pdf_selection": {
+    "message": "Seçili metni çevirmek için PDF dosyalarını XTranslate ile aç"
+  },
   "pages_pdf": {
     "message": "Web sayfaları ve PDF"
   },

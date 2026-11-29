@@ -56,6 +56,12 @@
   "typing_delay_ms": {
     "message": "輸入後的等候時間（毫秒）"
   },
+  "web_pages": {
+    "message": "網頁"
+  },
+  "translate_pdf_selection": {
+    "message": "使用 XTranslate 開啟 PDF 以翻譯選取的文字"
+  },
   "pages_pdf": {
     "message": "網頁與 PDF"
   },

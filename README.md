@@ -22,7 +22,7 @@ Features:
 You can get even some translation from images by mouse overing the image element and
 press hotkey (`title` or `alt` attributes will be used when applicable).
 
-1) Translate texts in **PDF** files _(disabled by default)_.\
+1) Translate selected text in **PDF** files. Enable this in **Settings → Selection card** _(disabled by default)_.\
    This option will replace default browser's PDF-viewer and sometimes might not work correctly due [CORS](https://developer.mozilla.org/en-US/docs/Glossary/CORS).\
    Anyway, even when it's enabled you can re-open PDF document with default viewer by clicking special Chrome-logo icon at PDF's top toolbar.
 

@@ -56,6 +56,12 @@
   "typing_delay_ms": {
     "message": "مدة الانتظار بعد الكتابة (مللي ثانية)"
   },
+  "web_pages": {
+    "message": "صفحات الويب"
+  },
+  "translate_pdf_selection": {
+    "message": "فتح ملفات PDF في XTranslate لترجمة النص المحدد"
+  },
   "pages_pdf": {
     "message": "صفحات الويب وملفات PDF"
   },
