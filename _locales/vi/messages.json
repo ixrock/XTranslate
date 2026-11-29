@@ -24,7 +24,37 @@
     "message": "Bóng chữ"
   },
   "text_and_selections": {
-    "message": "Văn bản và đoạn được chọn"
+    "message": "Văn bản nhập và cửa sổ dịch văn bản đã chọn"
+  },
+  "page_source_language": {
+    "message": "Ngôn ngữ gốc của trang"
+  },
+  "page_target_language": {
+    "message": "Ngôn ngữ đích khi dịch trang"
+  },
+  "page_translation_provider": {
+    "message": "Dịch vụ dịch trang"
+  },
+  "text_source_language": {
+    "message": "Ngôn ngữ gốc của văn bản nhập hoặc đã chọn"
+  },
+  "text_target_language": {
+    "message": "Ngôn ngữ đích của văn bản nhập hoặc đã chọn"
+  },
+  "text_translation_provider": {
+    "message": "Dịch vụ dịch văn bản nhập hoặc đã chọn"
+  },
+  "text_reverse_language": {
+    "message": "Ngôn ngữ dịch ngược cho văn bản nhập hoặc đã chọn"
+  },
+  "shared_favorite_source_languages": {
+    "message": "Ngôn ngữ nguồn yêu thích cho văn bản và trang"
+  },
+  "shared_favorite_target_languages": {
+    "message": "Ngôn ngữ đích yêu thích cho văn bản và trang"
+  },
+  "typing_delay_ms": {
+    "message": "Thời gian chờ sau khi nhập (ms)"
   },
   "pages_pdf": {
     "message": "Trang web và PDF"

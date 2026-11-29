@@ -24,7 +24,37 @@
     "message": "Senka teksta"
   },
   "text_and_selections": {
-    "message": "Tekst i izabrani odlomci"
+    "message": "Unos teksta i iskačući prozor za izabrani tekst"
+  },
+  "page_source_language": {
+    "message": "Izvorni jezik stranica"
+  },
+  "page_target_language": {
+    "message": "Jezik prevoda stranica"
+  },
+  "page_translation_provider": {
+    "message": "Servis za prevod stranica"
+  },
+  "text_source_language": {
+    "message": "Izvorni jezik unetog i izabranog teksta"
+  },
+  "text_target_language": {
+    "message": "Jezik prevoda unetog i izabranog teksta"
+  },
+  "text_translation_provider": {
+    "message": "Servis za prevod unetog i izabranog teksta"
+  },
+  "text_reverse_language": {
+    "message": "Jezik obrnutog prevoda unetog i izabranog teksta"
+  },
+  "shared_favorite_source_languages": {
+    "message": "Omiljeni izvorni jezici za tekst i stranice"
+  },
+  "shared_favorite_target_languages": {
+    "message": "Omiljeni ciljni jezici za tekst i stranice"
+  },
+  "typing_delay_ms": {
+    "message": "Vreme čekanja nakon unosa (ms)"
   },
   "pages_pdf": {
     "message": "Veb-stranice i PDF"

@@ -33,7 +33,37 @@
     "message": "Версия"
   },
   "text_and_selections": {
-    "message": "Текст и выделенные фрагменты"
+    "message": "Ввод текста и попап при выделении"
+  },
+  "page_source_language": {
+    "message": "С какого языка переводить страницы"
+  },
+  "page_target_language": {
+    "message": "На какой язык переводить страницы"
+  },
+  "page_translation_provider": {
+    "message": "Сервис перевода страниц"
+  },
+  "text_source_language": {
+    "message": "Исходный язык в окне и попапе"
+  },
+  "text_target_language": {
+    "message": "Язык перевода в окне и попапе"
+  },
+  "text_translation_provider": {
+    "message": "Сервис перевода в окне и попапе"
+  },
+  "text_reverse_language": {
+    "message": "Язык обратного перевода в окне и попапе"
+  },
+  "shared_favorite_source_languages": {
+    "message": "Избранные исходные языки для текста и страниц"
+  },
+  "shared_favorite_target_languages": {
+    "message": "Избранные языки перевода для текста и страниц"
+  },
+  "typing_delay_ms": {
+    "message": "Задержка после ввода текста (мс)"
   },
   "pages_pdf": {
     "message": "Страницы и PDF"

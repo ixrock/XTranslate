@@ -19,6 +19,7 @@ const searchAliases: Partial<Record<LocalizationKey, LocalizationKey[]>> = {
   type_shadow: ["text_shadow"],
   selection_limit: ["popup_safe_translation_chars_limit"],
   input_auto: ["text_input_auto_translation_enabled"],
+  typing_delay_ms: ["translation_delay"],
   pro_voice: ["pro_select_tts_voice"],
 };
 

@@ -24,7 +24,37 @@
     "message": "텍스트 그림자"
   },
   "text_and_selections": {
-    "message": "텍스트 및 선택 영역"
+    "message": "입력한 텍스트와 선택 영역 번역 팝업"
+  },
+  "page_source_language": {
+    "message": "페이지 원문 언어"
+  },
+  "page_target_language": {
+    "message": "페이지를 번역할 언어"
+  },
+  "page_translation_provider": {
+    "message": "페이지 번역 서비스"
+  },
+  "text_source_language": {
+    "message": "입력하거나 선택한 텍스트의 원문 언어"
+  },
+  "text_target_language": {
+    "message": "입력하거나 선택한 텍스트를 번역할 언어"
+  },
+  "text_translation_provider": {
+    "message": "입력하거나 선택한 텍스트의 번역 서비스"
+  },
+  "text_reverse_language": {
+    "message": "입력하거나 선택한 텍스트의 역번역 언어"
+  },
+  "shared_favorite_source_languages": {
+    "message": "텍스트와 페이지에서 즐겨 쓰는 원문 언어"
+  },
+  "shared_favorite_target_languages": {
+    "message": "텍스트와 페이지에서 즐겨 쓰는 번역 언어"
+  },
+  "typing_delay_ms": {
+    "message": "입력 후 대기 시간(ms)"
   },
   "pages_pdf": {
     "message": "웹페이지 및 PDF"

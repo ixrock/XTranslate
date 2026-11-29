@@ -24,7 +24,37 @@
     "message": "Tieň textu"
   },
   "text_and_selections": {
-    "message": "Text a vybrané úryvky"
+    "message": "Zadaný text a okno pre výber textu"
+  },
+  "page_source_language": {
+    "message": "Zdrojový jazyk stránok"
+  },
+  "page_target_language": {
+    "message": "Cieľový jazyk stránok"
+  },
+  "page_translation_provider": {
+    "message": "Prekladač stránok"
+  },
+  "text_source_language": {
+    "message": "Zdrojový jazyk zadaného a vybraného textu"
+  },
+  "text_target_language": {
+    "message": "Cieľový jazyk zadaného a vybraného textu"
+  },
+  "text_translation_provider": {
+    "message": "Prekladač zadaného a vybraného textu"
+  },
+  "text_reverse_language": {
+    "message": "Jazyk spätného prekladu zadaného a vybraného textu"
+  },
+  "shared_favorite_source_languages": {
+    "message": "Obľúbené zdrojové jazyky pre text a stránky"
+  },
+  "shared_favorite_target_languages": {
+    "message": "Obľúbené cieľové jazyky pre text a stránky"
+  },
+  "typing_delay_ms": {
+    "message": "Oneskorenie po zadaní textu (ms)"
   },
   "pages_pdf": {
     "message": "Webové stránky a PDF"

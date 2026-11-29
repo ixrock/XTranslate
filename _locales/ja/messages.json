@@ -24,7 +24,37 @@
     "message": "文字の影"
   },
   "text_and_selections": {
-    "message": "テキストと選択範囲"
+    "message": "入力テキストと選択テキストの翻訳ポップアップ"
+  },
+  "page_source_language": {
+    "message": "ページの翻訳元言語"
+  },
+  "page_target_language": {
+    "message": "ページの翻訳先言語"
+  },
+  "page_translation_provider": {
+    "message": "ページの翻訳サービス"
+  },
+  "text_source_language": {
+    "message": "入力・選択テキストの翻訳元言語"
+  },
+  "text_target_language": {
+    "message": "入力・選択テキストの翻訳先言語"
+  },
+  "text_translation_provider": {
+    "message": "入力・選択テキストの翻訳サービス"
+  },
+  "text_reverse_language": {
+    "message": "入力・選択テキストの逆翻訳先言語"
+  },
+  "shared_favorite_source_languages": {
+    "message": "テキストとページで使うお気に入りの翻訳元言語"
+  },
+  "shared_favorite_target_languages": {
+    "message": "テキストとページで使うお気に入りの翻訳先言語"
+  },
+  "typing_delay_ms": {
+    "message": "入力後の待機時間（ミリ秒）"
   },
   "pages_pdf": {
     "message": "ウェブページと PDF"

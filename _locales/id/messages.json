@@ -24,7 +24,37 @@
     "message": "Bayangan teks"
   },
   "text_and_selections": {
-    "message": "Teks dan bagian yang dipilih"
+    "message": "Teks yang diketik dan pop-up untuk teks yang dipilih"
+  },
+  "page_source_language": {
+    "message": "Bahasa asal halaman"
+  },
+  "page_target_language": {
+    "message": "Bahasa tujuan terjemahan halaman"
+  },
+  "page_translation_provider": {
+    "message": "Layanan terjemahan halaman"
+  },
+  "text_source_language": {
+    "message": "Bahasa asal teks yang diketik atau dipilih"
+  },
+  "text_target_language": {
+    "message": "Bahasa tujuan teks yang diketik atau dipilih"
+  },
+  "text_translation_provider": {
+    "message": "Layanan terjemahan teks yang diketik atau dipilih"
+  },
+  "text_reverse_language": {
+    "message": "Bahasa terjemahan balik untuk teks yang diketik atau dipilih"
+  },
+  "shared_favorite_source_languages": {
+    "message": "Bahasa asal favorit untuk teks dan halaman"
+  },
+  "shared_favorite_target_languages": {
+    "message": "Bahasa tujuan favorit untuk teks dan halaman"
+  },
+  "typing_delay_ms": {
+    "message": "Jeda setelah mengetik (ms)"
   },
   "pages_pdf": {
     "message": "Halaman web dan PDF"

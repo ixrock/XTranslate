@@ -33,7 +33,37 @@
     "message": "Version"
   },
   "text_and_selections": {
-    "message": "Text and selections"
+    "message": "Typed text and selection popup"
+  },
+  "page_source_language": {
+    "message": "Translate pages from"
+  },
+  "page_target_language": {
+    "message": "Translate pages into"
+  },
+  "page_translation_provider": {
+    "message": "Page translation provider"
+  },
+  "text_source_language": {
+    "message": "Source language for the window and popup"
+  },
+  "text_target_language": {
+    "message": "Target language for the window and popup"
+  },
+  "text_translation_provider": {
+    "message": "Translation provider for the window and popup"
+  },
+  "text_reverse_language": {
+    "message": "Reverse translation language for the window and popup"
+  },
+  "shared_favorite_source_languages": {
+    "message": "Favorite source languages for text and pages"
+  },
+  "shared_favorite_target_languages": {
+    "message": "Favorite target languages for text and pages"
+  },
+  "typing_delay_ms": {
+    "message": "Delay after typing (ms)"
   },
   "pages_pdf": {
     "message": "Web pages and PDF"

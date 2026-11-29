@@ -35,8 +35,10 @@ function numberField(key: "textInputTranslateDelayMs" | "safeTranslationLimit" |
 }
 
 function language(field: "source" | "target" | "reverse", page = false): Setting {
-  const label = { source: "source_lang_placeholder", target: "target_lang_placeholder", reverse: "reverse_translate_select_placeholder" } as const;
-  return { id: (page ? "page-" : "") + field, label: label[field], keywords: ["favorites_lang_title"], control: id => {
+  const originalLabel = { source: "source_lang_placeholder", target: "target_lang_placeholder", reverse: "reverse_translate_select_placeholder" } as const;
+  const label: LocalizationKey = field === "reverse" ? "text_reverse_language" : `${page ? "page" : "text"}_${field}_language`;
+  return { id: (page ? "page-" : "") + field, label,
+    keywords: [originalLabel[field], "favorites_lang_title", page ? "pages_pdf" : "text_and_selections"], control: id => {
     const data = page ? pageTranslationStorage.get() : settingsStore.data;
     const provider = page ? pageTranslationStorage.get().provider : settingsStore.data.vendor;
     return <SelectLanguage inputId={id} field={field} provider={provider} from={data.langFrom} to={data.langTo}
@@ -45,8 +47,8 @@ function language(field: "source" | "target" | "reverse", page = false): Setting
 }
 
 function favoriteLanguages(direction: "source" | "target"): Setting {
-  const context = direction === "source" ? "source_lang_placeholder" : "target_lang_placeholder";
-  return { id: "favorites-" + direction, label: "favorites_lang_title", context, advanced: true, control: id => {
+  return { id: "favorites-" + direction, label: `shared_favorite_${direction}_languages`, advanced: true,
+    keywords: ["favorites_lang_title", direction === "source" ? "source_lang_placeholder" : "target_lang_placeholder", "pages_pdf", "text_and_selections"], control: id => {
     const provider = settingsStore.data.vendor;
     const translator = getTranslator(provider);
     const languages = direction === "source" ? translator.langFrom : translator.langTo;
@@ -60,7 +62,8 @@ function favoriteLanguages(direction: "source" | "target"): Setting {
 }
 
 function provider(page = false): Setting {
-  return { id: page ? "page-provider" : "provider", label: "settings_translation_provider_select_title", control: id =>
+  return { id: page ? "page-provider" : "provider", label: page ? "page_translation_provider" : "text_translation_provider",
+    keywords: ["settings_translation_provider_select_title", page ? "pages_pdf" : "text_and_selections"], control: id =>
     <SelectProvider inputId={id} value={page ? pageTranslationStorage.get().provider : settingsStore.data.vendor}
       filter={t => t.isAvailable() && (!page || t.canTranslateFullPage())} onChange={next => {
       if (next === ProviderCodeName.XTRANSLATE_PRO && !userStore.isProActive) { userStore.showSubscribeDialog(); return; }
@@ -107,12 +110,12 @@ export const pageTranslationDefaults = [language("target", true), provider(true)
 export const catalog: Record<SettingGroup, Setting[]> = {
   translate: [
     language("source"), language("target"), provider(), language("reverse"), favoriteLanguages("source"), favoriteLanguages("target"),
-    { id: "languagePairs", label: "language_pairs", advanced: true, control: id => {
+    { id: "languagePairs", label: "language_pairs", keywords: ["text_and_selections"], advanced: true, control: id => {
       const data = settingsStore.data;
       return <LanguagePairs inputId={id} provider={data.vendor} from={data.langFrom} to={data.langTo}
         onSelect={(langFrom, langTo) => Object.assign(data, { langFrom, langTo })}/>;
     }},
-    flag("textInputAutoTranslateEnabled", "input_auto"), numberField("textInputTranslateDelayMs", "translation_delay"),
+    flag("textInputAutoTranslateEnabled", "input_auto"), numberField("textInputTranslateDelayMs", "typing_delay_ms"),
     flag("rememberLastText", "remember_last_typed_text"), numberField("safeTranslationLimit", "selection_limit"),
     { id: "googleDomain", label: "google_domain", advanced: true, control: id => {
       const options = googleApiDomains.map(({ domain: value, title: label }) => ({ value, label }));

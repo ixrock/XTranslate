@@ -24,7 +24,37 @@
     "message": "ظل النص"
   },
   "text_and_selections": {
-    "message": "النص والمقاطع المحددة"
+    "message": "النص المُدخَل ونافذة ترجمة النص المحدد"
+  },
+  "page_source_language": {
+    "message": "اللغة الأصلية للصفحات"
+  },
+  "page_target_language": {
+    "message": "لغة ترجمة الصفحات"
+  },
+  "page_translation_provider": {
+    "message": "خدمة ترجمة الصفحات"
+  },
+  "text_source_language": {
+    "message": "اللغة الأصلية للنص المُدخَل أو المحدد"
+  },
+  "text_target_language": {
+    "message": "لغة ترجمة النص المُدخَل أو المحدد"
+  },
+  "text_translation_provider": {
+    "message": "خدمة ترجمة النص المُدخَل أو المحدد"
+  },
+  "text_reverse_language": {
+    "message": "لغة الترجمة العكسية للنص المُدخَل أو المحدد"
+  },
+  "shared_favorite_source_languages": {
+    "message": "لغات المصدر المفضلة للنصوص والصفحات"
+  },
+  "shared_favorite_target_languages": {
+    "message": "لغات الترجمة المفضلة للنصوص والصفحات"
+  },
+  "typing_delay_ms": {
+    "message": "مدة الانتظار بعد الكتابة (مللي ثانية)"
   },
   "pages_pdf": {
     "message": "صفحات الويب وملفات PDF"

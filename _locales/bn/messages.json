@@ -24,7 +24,37 @@
     "message": "লেখার ছায়া"
   },
   "text_and_selections": {
-    "message": "লেখা ও নির্বাচিত অংশ"
+    "message": "টাইপ করা লেখা ও নির্বাচিত লেখার অনুবাদ পপআপ"
+  },
+  "page_source_language": {
+    "message": "পৃষ্ঠার মূল ভাষা"
+  },
+  "page_target_language": {
+    "message": "যে ভাষায় পৃষ্ঠা অনুবাদ হবে"
+  },
+  "page_translation_provider": {
+    "message": "পৃষ্ঠা অনুবাদের পরিষেবা"
+  },
+  "text_source_language": {
+    "message": "টাইপ করা বা নির্বাচিত লেখার মূল ভাষা"
+  },
+  "text_target_language": {
+    "message": "যে ভাষায় টাইপ করা বা নির্বাচিত লেখা অনুবাদ হবে"
+  },
+  "text_translation_provider": {
+    "message": "টাইপ করা বা নির্বাচিত লেখা অনুবাদের পরিষেবা"
+  },
+  "text_reverse_language": {
+    "message": "টাইপ করা বা নির্বাচিত লেখার বিপরীত অনুবাদের ভাষা"
+  },
+  "shared_favorite_source_languages": {
+    "message": "লেখা ও পৃষ্ঠার জন্য পছন্দের উৎস ভাষা"
+  },
+  "shared_favorite_target_languages": {
+    "message": "লেখা ও পৃষ্ঠার জন্য পছন্দের লক্ষ্য ভাষা"
+  },
+  "typing_delay_ms": {
+    "message": "টাইপ করার পর অপেক্ষার সময় (মিলিসেকেন্ড)"
   },
   "pages_pdf": {
     "message": "ওয়েব পৃষ্ঠা ও PDF"

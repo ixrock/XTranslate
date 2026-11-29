@@ -24,7 +24,37 @@
     "message": "Textschatten"
   },
   "text_and_selections": {
-    "message": "Text und markierte Abschnitte"
+    "message": "Texteingabe und Pop-up für markierten Text"
+  },
+  "page_source_language": {
+    "message": "Ausgangssprache der Seiten"
+  },
+  "page_target_language": {
+    "message": "Zielsprache für Seiten"
+  },
+  "page_translation_provider": {
+    "message": "Übersetzungsdienst für Seiten"
+  },
+  "text_source_language": {
+    "message": "Ausgangssprache im Fenster und im Pop-up"
+  },
+  "text_target_language": {
+    "message": "Zielsprache im Fenster und im Pop-up"
+  },
+  "text_translation_provider": {
+    "message": "Übersetzungsdienst im Fenster und im Pop-up"
+  },
+  "text_reverse_language": {
+    "message": "Sprache für Rückübersetzungen im Fenster und im Pop-up"
+  },
+  "shared_favorite_source_languages": {
+    "message": "Bevorzugte Ausgangssprachen für Text und Seiten"
+  },
+  "shared_favorite_target_languages": {
+    "message": "Bevorzugte Zielsprachen für Text und Seiten"
+  },
+  "typing_delay_ms": {
+    "message": "Wartezeit nach der Eingabe (ms)"
   },
   "pages_pdf": {
     "message": "Webseiten und PDF"

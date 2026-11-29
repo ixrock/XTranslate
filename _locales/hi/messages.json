@@ -24,7 +24,37 @@
     "message": "टेक्स्ट की छाया"
   },
   "text_and_selections": {
-    "message": "टेक्स्ट और चुने गए अंश"
+    "message": "टाइप किया गया टेक्स्ट और चयनित टेक्स्ट का पॉपअप"
+  },
+  "page_source_language": {
+    "message": "पेज की मूल भाषा"
+  },
+  "page_target_language": {
+    "message": "पेज के अनुवाद की भाषा"
+  },
+  "page_translation_provider": {
+    "message": "पेज का अनुवाद करने वाली सेवा"
+  },
+  "text_source_language": {
+    "message": "टाइप किए गए या चुने गए टेक्स्ट की मूल भाषा"
+  },
+  "text_target_language": {
+    "message": "टाइप किए गए या चुने गए टेक्स्ट के अनुवाद की भाषा"
+  },
+  "text_translation_provider": {
+    "message": "टाइप किए गए या चुने गए टेक्स्ट की अनुवाद सेवा"
+  },
+  "text_reverse_language": {
+    "message": "टाइप किए गए या चुने गए टेक्स्ट के उलटे अनुवाद की भाषा"
+  },
+  "shared_favorite_source_languages": {
+    "message": "टेक्स्ट और पेज के लिए पसंदीदा मूल भाषाएँ"
+  },
+  "shared_favorite_target_languages": {
+    "message": "टेक्स्ट और पेज के लिए पसंदीदा लक्ष्य भाषाएँ"
+  },
+  "typing_delay_ms": {
+    "message": "टाइप करने के बाद प्रतीक्षा समय (मिलीसेकंड)"
   },
   "pages_pdf": {
     "message": "वेब पेज और PDF"

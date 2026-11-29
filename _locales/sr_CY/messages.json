@@ -24,7 +24,37 @@
     "message": "Сенка текста"
   },
   "text_and_selections": {
-    "message": "Текст и изабрани одломци"
+    "message": "Унос текста и искачући прозор за изабрани текст"
+  },
+  "page_source_language": {
+    "message": "Изворни језик страница"
+  },
+  "page_target_language": {
+    "message": "Језик превода страница"
+  },
+  "page_translation_provider": {
+    "message": "Сервис за превод страница"
+  },
+  "text_source_language": {
+    "message": "Изворни језик унетог и изабраног текста"
+  },
+  "text_target_language": {
+    "message": "Језик превода унетог и изабраног текста"
+  },
+  "text_translation_provider": {
+    "message": "Сервис за превод унетог и изабраног текста"
+  },
+  "text_reverse_language": {
+    "message": "Језик обрнутог превода унетог и изабраног текста"
+  },
+  "shared_favorite_source_languages": {
+    "message": "Омиљени изворни језици за текст и странице"
+  },
+  "shared_favorite_target_languages": {
+    "message": "Омиљени циљни језици за текст и странице"
+  },
+  "typing_delay_ms": {
+    "message": "Време чекања након уноса (мс)"
   },
   "pages_pdf": {
     "message": "Веб-странице и PDF"

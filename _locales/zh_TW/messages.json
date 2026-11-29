@@ -24,7 +24,37 @@
     "message": "文字陰影"
   },
   "text_and_selections": {
-    "message": "文字與選取內容"
+    "message": "輸入文字與選取文字的翻譯彈窗"
+  },
+  "page_source_language": {
+    "message": "網頁原文語言"
+  },
+  "page_target_language": {
+    "message": "網頁譯文語言"
+  },
+  "page_translation_provider": {
+    "message": "網頁翻譯服務"
+  },
+  "text_source_language": {
+    "message": "輸入或選取文字的原文語言"
+  },
+  "text_target_language": {
+    "message": "輸入或選取文字的譯文語言"
+  },
+  "text_translation_provider": {
+    "message": "輸入或選取文字的翻譯服務"
+  },
+  "text_reverse_language": {
+    "message": "輸入或選取文字的反向翻譯語言"
+  },
+  "shared_favorite_source_languages": {
+    "message": "文字與網頁共用的常用原文語言"
+  },
+  "shared_favorite_target_languages": {
+    "message": "文字與網頁共用的常用譯文語言"
+  },
+  "typing_delay_ms": {
+    "message": "輸入後的等候時間（毫秒）"
   },
   "pages_pdf": {
     "message": "網頁與 PDF"

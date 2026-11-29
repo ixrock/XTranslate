@@ -24,7 +24,37 @@
     "message": "Sombra do texto"
   },
   "text_and_selections": {
-    "message": "Texto e excertos selecionados"
+    "message": "Texto introduzido e janela de tradução do texto selecionado"
+  },
+  "page_source_language": {
+    "message": "Língua de origem das páginas"
+  },
+  "page_target_language": {
+    "message": "Língua de destino das páginas"
+  },
+  "page_translation_provider": {
+    "message": "Serviço de tradução de páginas"
+  },
+  "text_source_language": {
+    "message": "Língua de origem do texto introduzido ou selecionado"
+  },
+  "text_target_language": {
+    "message": "Língua de destino do texto introduzido ou selecionado"
+  },
+  "text_translation_provider": {
+    "message": "Serviço de tradução do texto introduzido ou selecionado"
+  },
+  "text_reverse_language": {
+    "message": "Língua de tradução inversa do texto introduzido ou selecionado"
+  },
+  "shared_favorite_source_languages": {
+    "message": "Línguas de origem favoritas para texto e páginas"
+  },
+  "shared_favorite_target_languages": {
+    "message": "Línguas de destino favoritas para texto e páginas"
+  },
+  "typing_delay_ms": {
+    "message": "Tempo de espera após a introdução de texto (ms)"
   },
   "pages_pdf": {
     "message": "Páginas Web e PDF"

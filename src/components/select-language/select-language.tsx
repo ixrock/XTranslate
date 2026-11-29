@@ -178,7 +178,7 @@ export class SelectLanguage extends React.Component<SelectLanguageProps> {
           <ReactSelect
             className="Select"
             inputId={inputId}
-            aria-label={getMessage("source_lang_placeholder")}
+            aria-label={inputId ? undefined : getMessage("source_lang_placeholder")}
             placeholder={getMessage("source_lang_placeholder")}
             value={sourceLang}
             options={this.sourceLanguageOptions}
@@ -202,7 +202,7 @@ export class SelectLanguage extends React.Component<SelectLanguageProps> {
           <ReactSelect
             className="Select"
             inputId={field === "target" ? inputId : undefined}
-            aria-label={getMessage("target_lang_placeholder")}
+            aria-label={field === "target" && inputId ? undefined : getMessage("target_lang_placeholder")}
             placeholder={getMessage("target_lang_placeholder")}
             value={targetLang}
             options={this.targetLanguageOptions}
@@ -228,7 +228,7 @@ export class SelectLanguage extends React.Component<SelectLanguageProps> {
                 className="Select"
                 value={this.reverseLanguageOptions.find(opt => opt.value === reverseLang)}
                 inputId={inputId}
-                aria-label={getMessage("reverse_translate_select_placeholder")}
+                aria-label={inputId ? undefined : getMessage("reverse_translate_select_placeholder")}
                 options={this.reverseLanguageOptions}
                 placeholder={getMessage("reverse_translate_select_placeholder")}
                 onChange={({ value }) => settingsStore.data.langToReverse = value}
