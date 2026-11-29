@@ -11,6 +11,15 @@
   "remove_language_pair": {
     "message": "भाषा का जोड़ा हटाएँ"
   },
+  "translation_bar": {
+    "message": "अनुवाद टूलबार"
+  },
+  "stop_page_translation": {
+    "message": "अनुवाद बंद करें"
+  },
+  "auto_detect_language": {
+    "message": "अपने आप पहचानें"
+  },
   "always_local_files": {
     "message": "स्थानीय फ़ाइलों का हमेशा { $lang } में अनुवाद करें"
   },

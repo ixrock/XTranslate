@@ -11,6 +11,15 @@
   "remove_language_pair": {
     "message": "Sprachpaar entfernen"
   },
+  "translation_bar": {
+    "message": "Übersetzungsleiste"
+  },
+  "stop_page_translation": {
+    "message": "Übersetzung ausschalten"
+  },
+  "auto_detect_language": {
+    "message": "Automatisch erkennen"
+  },
   "always_local_files": {
     "message": "Lokale Dateien immer auf { $lang } übersetzen"
   },

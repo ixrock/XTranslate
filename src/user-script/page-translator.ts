@@ -1,4 +1,4 @@
-import { comparer, IObservableArray, observable, reaction } from "mobx";
+import { action, comparer, IObservableArray, observable, reaction } from "mobx";
 import { md5 } from "js-md5";
 import debounce from "lodash/debounce";
 import { autoBind, createLogger, disposer, LoggerColor, strLengthCodePoints } from "../utils";
@@ -71,6 +71,13 @@ export const pageTranslationStorage = createStorage("page_translations", {
     showMore: false,
     alwaysTranslatePages: [] as IObservableArray<string>,
   },
+});
+
+export const setPageTranslationProvider = action((provider: ProviderCodeName) => {
+  const translator = getTranslator(provider);
+  if (!translator) return;
+  const settings = pageTranslationStorage.get();
+  Object.assign(settings, translator.getSupportedLanguages(settings), { provider });
 });
 
 export class PageTranslator {
@@ -213,8 +220,10 @@ export class PageTranslator {
       () => {
         this.cancelActiveRefresh();
         this.resetDetectedLangHint();
+        this.restoreDOM();
         void this.refreshTranslations();
-      }
+      },
+      { equals: comparer.structural },
     );
   }
 
@@ -276,15 +285,13 @@ export class PageTranslator {
     const showTooltip = showOriginalOnHover || showTranslationOnHover;
     const isReset = text === this.originalTextRaw.get(node);
 
-    if (showTranslationInDOM) {
-      if (isReset) {
-        node.nodeValue = text;
-      } else {
-        const { leadingSpaces, trailingSpaces } = this.getSpaces(node);
-        node.nodeValue = `${leadingSpaces}${text}${trailingSpaces}`;
-      }
+    if (isReset) {
+      node.nodeValue = text;
+    } else if (showTranslationInDOM) {
+      const { leadingSpaces, trailingSpaces } = this.getSpaces(node);
+      node.nodeValue = `${leadingSpaces}${text}${trailingSpaces}`;
     }
-    if (showTooltip) {
+    if (showTooltip || isReset) {
       this.setTooltip(node, isReset);
     }
   }

@@ -11,6 +11,15 @@
   "remove_language_pair": {
     "message": "Xóa cặp ngôn ngữ"
   },
+  "translation_bar": {
+    "message": "Thanh dịch"
+  },
+  "stop_page_translation": {
+    "message": "Tắt bản dịch"
+  },
+  "auto_detect_language": {
+    "message": "Tự động phát hiện"
+  },
   "always_local_files": {
     "message": "Luôn dịch tệp cục bộ sang { $lang }"
   },

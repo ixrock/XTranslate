@@ -11,6 +11,15 @@
   "remove_language_pair": {
     "message": "Ukloni jezički par"
   },
+  "translation_bar": {
+    "message": "Traka za prevođenje"
+  },
+  "stop_page_translation": {
+    "message": "Isključi prevod"
+  },
+  "auto_detect_language": {
+    "message": "Automatsko prepoznavanje"
+  },
   "always_local_files": {
     "message": "Uvek prevodi lokalne datoteke na { $lang }"
   },

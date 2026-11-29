@@ -11,6 +11,15 @@
   "remove_language_pair": {
     "message": "Odstrániť jazykový pár"
   },
+  "translation_bar": {
+    "message": "Panel prekladu"
+  },
+  "stop_page_translation": {
+    "message": "Vypnúť preklad"
+  },
+  "auto_detect_language": {
+    "message": "Automaticky rozpoznať"
+  },
   "always_local_files": {
     "message": "Vždy prekladať lokálne súbory (cieľový jazyk: { $lang })"
   },

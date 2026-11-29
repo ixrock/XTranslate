@@ -4,7 +4,7 @@ import { availableLocales, getLocale, getMessage, setLocale, type Locale, type L
 import { getTranslator, googleApiDomain, googleApiDomains, ProviderCodeName, XTranslateProTTSVoice } from "@/providers";
 import { userStore } from "@/pro";
 import { getHotkey, parseHotkey, type Hotkey } from "@/utils/parseHotkey";
-import { FullPageContextMenuMode, pageTranslationStorage } from "@/user-script/page-translator";
+import { FullPageContextMenuMode, pageTranslationStorage, setPageTranslationProvider } from "@/user-script/page-translator";
 import { getManifest } from "@/extension";
 import { navigate } from "@/navigation";
 import { openTranslationWindow } from "@/background/tabs.bgc";
@@ -67,10 +67,8 @@ function provider(page = false): Setting {
     <SelectProvider inputId={id} value={page ? pageTranslationStorage.get().provider : settingsStore.data.vendor}
       filter={t => t.isAvailable() && (!page || t.canTranslateFullPage())} onChange={next => {
       if (next === ProviderCodeName.XTRANSLATE_PRO && !userStore.isProActive) { userStore.showSubscribeDialog(); return; }
-      if (page) {
-        const data = pageTranslationStorage.get();
-        Object.assign(data, getTranslator(next).getSupportedLanguages(data), { provider: next });
-      } else settingsStore.setProvider(next);
+      if (page) setPageTranslationProvider(next);
+      else settingsStore.setProvider(next);
     }}/> };
 }
 

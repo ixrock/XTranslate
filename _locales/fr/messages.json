@@ -11,6 +11,15 @@
   "remove_language_pair": {
     "message": "Retirer la paire"
   },
+  "translation_bar": {
+    "message": "Barre de traduction"
+  },
+  "stop_page_translation": {
+    "message": "Désactiver la traduction"
+  },
+  "auto_detect_language": {
+    "message": "Détection automatique"
+  },
   "always_local_files": {
     "message": "Toujours traduire les fichiers locaux en { $lang }"
   },

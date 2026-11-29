@@ -46,13 +46,17 @@ export const SiteTranslation = observer(() => {
   if (!site || !["https:", "http:", "file:"].includes(site.protocol)) return null;
   const { alwaysTranslatePages, langTo, provider } = pageTranslationStorage.get();
   const active = alwaysTranslatePages.includes(site.origin);
-  const lang = getLanguageName(langTo, getTranslator(provider)?.langTo[langTo]);
+  const translator = getTranslator(provider);
+  const lang = <bdi>{getLanguageName(langTo, translator?.langTo[langTo])}</bdi>;
   return <button className="site-action" aria-pressed={active} onClick={async () => {
     await translateActivePageAction({ action: "toggle" });
     window.close();
   }}>
     <Icon small material="language"/>
-    <span>{getMessage(site.protocol === "file:" ? "always_local_files" : "always_this_site", { lang: <bdi>{lang}</bdi> })}</span>
+    <span>{active ? <>
+      {getMessage("stop_page_translation")}
+      <small><bdi>{translator?.title ?? provider}</bdi> · {lang}</small>
+    </> : getMessage(site.protocol === "file:" ? "always_local_files" : "always_this_site", { lang })}</span>
     <bdi className="site-domain">{site.hostname}</bdi>
   </button>;
 });

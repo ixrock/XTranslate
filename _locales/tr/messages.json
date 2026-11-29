@@ -11,6 +11,15 @@
   "remove_language_pair": {
     "message": "Dil çiftini kaldır"
   },
+  "translation_bar": {
+    "message": "Çeviri çubuğu"
+  },
+  "stop_page_translation": {
+    "message": "Çeviriyi kapat"
+  },
+  "auto_detect_language": {
+    "message": "Otomatik algıla"
+  },
   "always_local_files": {
     "message": "Yerel dosyaları her zaman { $lang } diline çevir"
   },

@@ -11,6 +11,15 @@
   "remove_language_pair": {
     "message": "言語ペアを削除"
   },
+  "translation_bar": {
+    "message": "翻訳バー"
+  },
+  "stop_page_translation": {
+    "message": "翻訳をオフにする"
+  },
+  "auto_detect_language": {
+    "message": "自動検出"
+  },
   "always_local_files": {
     "message": "ローカルファイルを常に{ $lang }に翻訳"
   },

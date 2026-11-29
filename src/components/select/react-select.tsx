@@ -36,6 +36,7 @@ export function ReactSelect<T, IsMulti extends boolean = false>(props: ReactSele
   function onMenuOpen() {
     window.requestAnimationFrame(() => {
       props.onMenuOpen?.();
+      if (!selectRef.current?.menuListRef) return;
       scrollToSelectedOption();
       if (menuPositionHorizontal === "auto") adjustHorizontalPosition();
     });

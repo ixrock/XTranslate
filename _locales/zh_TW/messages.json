@@ -11,6 +11,15 @@
   "remove_language_pair": {
     "message": "移除語言組合"
   },
+  "translation_bar": {
+    "message": "翻譯工具列"
+  },
+  "stop_page_translation": {
+    "message": "關閉翻譯"
+  },
+  "auto_detect_language": {
+    "message": "自動偵測"
+  },
   "always_local_files": {
     "message": "一律將本機檔案翻譯成{ $lang }"
   },

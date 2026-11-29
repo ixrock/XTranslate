@@ -11,6 +11,15 @@
   "remove_language_pair": {
     "message": "언어 쌍 삭제"
   },
+  "translation_bar": {
+    "message": "번역 도구 모음"
+  },
+  "stop_page_translation": {
+    "message": "번역 끄기"
+  },
+  "auto_detect_language": {
+    "message": "자동 감지"
+  },
   "always_local_files": {
     "message": "로컬 파일 항상 번역 (대상 언어: { $lang })"
   },

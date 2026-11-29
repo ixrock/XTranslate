@@ -11,6 +11,15 @@
   "remove_language_pair": {
     "message": "Hapus pasangan bahasa"
   },
+  "translation_bar": {
+    "message": "Bilah terjemahan"
+  },
+  "stop_page_translation": {
+    "message": "Matikan terjemahan"
+  },
+  "auto_detect_language": {
+    "message": "Deteksi otomatis"
+  },
   "always_local_files": {
     "message": "Selalu terjemahkan berkas lokal ke { $lang }"
   },

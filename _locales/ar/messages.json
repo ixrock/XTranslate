@@ -11,6 +11,15 @@
   "remove_language_pair": {
     "message": "إزالة زوج اللغات"
   },
+  "translation_bar": {
+    "message": "شريط الترجمة"
+  },
+  "stop_page_translation": {
+    "message": "إيقاف الترجمة"
+  },
+  "auto_detect_language": {
+    "message": "اكتشاف تلقائي"
+  },
   "always_local_files": {
     "message": "ترجمة الملفات المحلية دائمًا إلى { $lang }"
   },

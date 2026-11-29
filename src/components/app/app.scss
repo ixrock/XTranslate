@@ -99,3 +99,4 @@ body { line-height: 1.45; }
 .site-action { display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 0; text-align: start; }
 .site-domain { color: var(--theme-color-text2); margin-inline-start: auto; font-size: 12px; overflow-wrap: anywhere; }
 .site-action[aria-pressed=true] { color: var(--theme-color-primary); }
+.site-action small { display: block; color: var(--theme-color-text2); }
