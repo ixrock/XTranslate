@@ -16,9 +16,9 @@
   .value { font-size: 1.08em; font-weight: 550; white-space: pre-wrap; }
   .transcription, .translatedFrom { font-size: .82em; }
   .transcription { font-weight: normal; }
-  .icons { display: flex; align-items: center; flex-wrap: wrap; gap: .35em; }
+  .icons { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .35em; }
   .icon, .providerSelect { cursor: pointer; color: inherit; }
-  .icon { --icon-size: 1.15em; padding: .15em; }
+  .icon { --icon-size: 1.15em; box-sizing: content-box; width: 1em; height: 1em; padding: .15em; }
   a { color: inherit; }
   summary { cursor: pointer; font-size: .86em; }
   .dictionary { margin-block: .35em; }
@@ -31,8 +31,7 @@
   .moreActions summary { display: grid; place-items: center; list-style: none; }
   .moreActions summary::-webkit-details-marker { display: none; }
   .moreActions[open] { flex-basis: 100%; }
-  .moreActions[open] summary { justify-content: start; }
-  .additionalActions { display: flex; flex-wrap: wrap; align-items: center; gap: .5em; }
+  .additionalActions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5em; }
   .additionalActions button { background: transparent; color: inherit; font: inherit; cursor: pointer; border: 0; }
   .freeTrialDemo { font-size: .85em; }
   .freeTrialExhausted, .aiFeatureDetails, .translationError { white-space: pre-line; }
