@@ -134,24 +134,15 @@ export class SettingsStore {
   }
 
   @action
-  toggleFavorite(params: { provider: string, sourceType: FavoriteLangDirection, lang: string }) {
-    const { provider, sourceType, lang } = params;
-
+  setFavorites(provider: ProviderCodeName, direction: FavoriteLangDirection, languages: string[]) {
     this.data.favorites ??= {};
-    this.data.favorites[provider] ??= {
-      source: [],
-      target: [],
-    };
+    this.data.favorites[provider] ??= { source: [], target: [] };
+    this.data.favorites[provider][direction] = languages;
+  }
 
-    const favorites = new Set(this.data.favorites[provider][sourceType]);
-    if (favorites.has(lang)) {
-      favorites.delete(lang)
-    } else {
-      favorites.add(lang);
-    }
-
-    // save update to storage
-    this.data.favorites[provider][sourceType] = Array.from(favorites);
+  toggleFavorite({ provider, sourceType, lang }: { provider: ProviderCodeName, sourceType: FavoriteLangDirection, lang: string }) {
+    const current = this.getFavorites(provider, sourceType);
+    this.setFavorites(provider, sourceType, current.includes(lang) ? current.filter(code => code !== lang) : [...current, lang]);
   }
 
   @action.bound

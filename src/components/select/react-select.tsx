@@ -1,7 +1,7 @@
 import * as styles from "./react-select.module.scss";
 import React from "react";
 import { cssNames } from "@/utils";
-import ReactSelectComponent, { GroupBase, Props, PropsValue, OptionsOrGroups, SelectInstance } from "react-select";
+import ReactSelectComponent, { GroupBase, Props, OnChangeValue, OptionsOrGroups, SelectInstance } from "react-select";
 
 export { FormatOptionLabelMeta } from "react-select";
 
@@ -14,17 +14,16 @@ export interface ReactSelectOption<T = unknown> {
   isSelected?: boolean;
 }
 
-export interface ReactSelectProps<Value> extends Omit<Props, "onChange"> {
+export interface ReactSelectProps<Value, IsMulti extends boolean = false> extends Props<ReactSelectOption<Value>, IsMulti> {
   menuNowrap?: boolean; /* default: true*/
   menuPositionHorizontal?: "left" | "right" | "auto"; /*default: auto*/
-  value: PropsValue<ReactSelectOption<Value>>;
+  value: OnChangeValue<ReactSelectOption<Value>, IsMulti>;
   options: OptionsOrGroups<ReactSelectOption<Value>, ReactSelectGroup<Value>>;
-  onChange?(value: ReactSelectOption<Value>): void;
 }
 
-export function ReactSelect<T>(props: ReactSelectProps<T>) {
+export function ReactSelect<T, IsMulti extends boolean = false>(props: ReactSelectProps<T, IsMulti>) {
   const classNamePrefixGlobal = "XTranslateReactSelect";
-  const selectRef = React.useRef<SelectInstance>(null);
+  const selectRef = React.useRef<SelectInstance<ReactSelectOption<T>, IsMulti>>(null);
   const {
     className,
     classNamePrefix,

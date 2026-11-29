@@ -141,7 +141,7 @@ export class SelectLanguage extends React.Component<SelectLanguageProps> {
     evt.preventDefault();
   }
 
-  formatLanguageLabel(opts: { lang: string, title: string, sourceType?: FavoriteLangDirection }): React.ReactNode {
+  formatLanguageLabel(opts: { lang: string, title: React.ReactNode, sourceType?: FavoriteLangDirection }): React.ReactNode {
     const flagIcon = getFlagIcon(opts.lang);
     return (
       <div

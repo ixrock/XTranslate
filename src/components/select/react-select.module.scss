@@ -24,8 +24,13 @@
   }
 
   .inputContainer,
-  .singleValue {
+  .singleValue,
+  :global(.XTranslateReactSelect__multi-value__label) {
     color: var(--theme-color-text);
+  }
+
+  :global(.XTranslateReactSelect__multi-value) {
+    background: var(--surface-result);
   }
 
   // clickable input view

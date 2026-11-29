@@ -1,7 +1,7 @@
 import React from "react";
 import { observer } from "mobx-react";
 import { availableLocales, getLocale, getMessage, setLocale, type Locale, type LocalizationKey } from "@/i18n";
-import { getTranslator, getTranslators, googleApiDomain, googleApiDomains, ProviderCodeName, XTranslateProTTSVoice } from "@/providers";
+import { getTranslator, googleApiDomain, googleApiDomains, ProviderCodeName, XTranslateProTTSVoice } from "@/providers";
 import { userStore } from "@/pro";
 import { getHotkey, parseHotkey, type Hotkey } from "@/utils/parseHotkey";
 import { FullPageContextMenuMode, pageTranslationStorage } from "@/user-script/page-translator";
@@ -13,6 +13,8 @@ import { Footer } from "../app/footer";
 import { exportSettingsDialogState } from "../app/export-settings-dialog";
 import { appearanceSettings } from "../theme-manager/theme-manager";
 import { SelectLanguage } from "../select-language";
+import { ReactSelect } from "../select";
+import { SelectProvider } from "../select-provider";
 import { SelectVoice } from "../select-tts-voice";
 import { SettingsUrlList } from "./settings_url_list";
 import { fullPageTranslateHotkey, getDisplayMode, popupHotkey, popupSkipInjectionUrls, settingsStore, type PopupPosition, type SettingsStorageModel } from "./settings.storage";
@@ -46,29 +48,26 @@ function favoriteLanguages(direction: "source" | "target"): Setting {
   return { id: "favorites-" + direction, label: "favorites_lang_title", context, advanced: true, control: id => {
     const provider = settingsStore.data.vendor;
     const translator = getTranslator(provider);
-    const options = direction === "source" ? translator.langFrom : translator.langTo;
-    const current = settingsStore.getFavorites(provider, direction);
-    return <select id={id} multiple size={4} value={current} onChange={evt => {
-      const values = new Set(Array.from(evt.target.selectedOptions, opt => opt.value));
-      new Set([...current, ...values]).forEach(lang => {
-        if (current.includes(lang) !== values.has(lang)) settingsStore.toggleFavorite({ provider, sourceType: direction, lang });
-      });
-    }}>{Object.entries(options).filter(([code]) => code !== "auto").map(([code, name]) => <option key={code} value={code}>{name}</option>)}</select>;
+    const languages = direction === "source" ? translator.langFrom : translator.langTo;
+    const option = (value: string) => ({ value, label: languages[value] ?? value });
+    return <ReactSelect inputId={id} className="favorite-languages" isMulti closeMenuOnSelect={false} menuNowrap={false}
+      placeholder={getMessage("history_icon_tooltip_search")} noOptionsMessage={() => getMessage("no_results")}
+      options={Object.keys(languages).filter(code => code !== "auto").map(option)}
+      value={settingsStore.getFavorites(provider, direction).map(option)}
+      onChange={selected => settingsStore.setFavorites(provider, direction, selected.map(item => item.value))}/>;
   }};
 }
 
 function provider(page = false): Setting {
   return { id: page ? "page-provider" : "provider", label: "settings_translation_provider_select_title", control: id =>
-    <select id={id} value={page ? pageTranslationStorage.get().provider : settingsStore.data.vendor} onChange={evt => {
-      const next = evt.target.value as ProviderCodeName;
+    <SelectProvider inputId={id} value={page ? pageTranslationStorage.get().provider : settingsStore.data.vendor}
+      filter={t => t.isAvailable() && (!page || t.canTranslateFullPage())} onChange={next => {
       if (next === ProviderCodeName.XTRANSLATE_PRO && !userStore.isProActive) { userStore.showSubscribeDialog(); return; }
       if (page) {
         const data = pageTranslationStorage.get();
         Object.assign(data, getTranslator(next).getSupportedLanguages(data), { provider: next });
       } else settingsStore.setProvider(next);
-    }}>
-      {getTranslators().filter(t => t.isAvailable() && (!page || t.canTranslateFullPage())).map(t => <option key={t.name} value={t.name}>{t.title}</option>)}
-    </select> };
+    }}/> };
 }
 
 function shortcut(id: string, hotkey: Hotkey, onChange: (hk: Hotkey) => void) {
@@ -107,8 +106,11 @@ export const catalog: Record<SettingGroup, Setting[]> = {
     language("source"), language("target"), provider(), language("reverse"), favoriteLanguages("source"), favoriteLanguages("target"),
     flag("textInputAutoTranslateEnabled", "input_auto"), numberField("textInputTranslateDelayMs", "translation_delay"),
     flag("rememberLastText", "remember_last_typed_text"), numberField("safeTranslationLimit", "selection_limit"),
-    { id: "googleDomain", label: "google_domain", advanced: true, control: id => <select id={id} value={googleApiDomain.get()} onChange={e => googleApiDomain.set(e.target.value)}>
-      {googleApiDomains.map(d => <option key={d.domain} value={d.domain}>{d.title}</option>)}</select> },
+    { id: "googleDomain", label: "google_domain", advanced: true, control: id => {
+      const options = googleApiDomains.map(({ domain: value, title: label }) => ({ value, label }));
+      return <ReactSelect inputId={id} options={options} value={options.find(o => o.value === googleApiDomain.get())}
+        onChange={o => googleApiDomain.set(o.value)}/>;
+    }},
   ],
   pages: [
     language("source", true), language("target", true), provider(true),
