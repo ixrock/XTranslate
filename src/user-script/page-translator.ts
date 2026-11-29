@@ -64,6 +64,7 @@ export const pageTranslationStorage = createStorage("page_translations", {
     provider: "google" as ProviderCodeName,
     langFrom: "auto",
     langTo: "en",
+    showTranslationBar: true,
     showOriginalOnHover: true,
     showTranslationOnHover: false,
     showTranslationInDOM: true,
@@ -214,7 +215,7 @@ export class PageTranslator {
 
   protected bindTranslationOnSettingsChange = () => {
     return reaction(() => {
-        const { showMore, alwaysTranslatePages, ...settings } = this.settings;
+        const { showMore, showTranslationBar, alwaysTranslatePages, ...settings } = this.settings;
         return settings;
       },
       () => {

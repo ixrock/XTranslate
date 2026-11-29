@@ -11,6 +11,9 @@
   "remove_language_pair": {
     "message": "Remover par de idiomas"
   },
+  "show_translation_bar": {
+    "message": "Mostrar a barra de tradução"
+  },
   "translation_bar": {
     "message": "Barra de tradução"
   },

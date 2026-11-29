@@ -71,6 +71,10 @@ export const PageTranslationBar = observer(({ cssUrl, onProviderChange, onStop }
           title={proLabel} onClick={() => userStore.openSubscribePage()}>
           <span>{proLabel}</span><b>Pro</b>
         </button>}
+        <label className="bar-visibility">
+          <input type="checkbox" checked={settings.showTranslationBar !== false} onChange={e => { settings.showTranslationBar = e.target.checked; }}/>
+          {getMessage("show_translation_bar")}
+        </label>
         <button className="bar-stop" onClick={onStop}><Icon small material="undo"/>{getMessage("stop_page_translation")}</button>
       </>}
     </section>

@@ -11,6 +11,9 @@
   "remove_language_pair": {
     "message": "言語ペアを削除"
   },
+  "show_translation_bar": {
+    "message": "翻訳バーを表示"
+  },
   "translation_bar": {
     "message": "翻訳バー"
   },

@@ -11,6 +11,9 @@
   "remove_language_pair": {
     "message": "언어 쌍 삭제"
   },
+  "show_translation_bar": {
+    "message": "번역 도구 모음 표시"
+  },
   "translation_bar": {
     "message": "번역 도구 모음"
   },

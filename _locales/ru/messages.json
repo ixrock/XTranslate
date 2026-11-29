@@ -11,6 +11,9 @@
   "remove_language_pair": {
     "message": "Удалить пару"
   },
+  "show_translation_bar": {
+    "message": "Показывать панель перевода"
+  },
   "translation_bar": {
     "message": "Панель перевода"
   },

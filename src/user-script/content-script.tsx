@@ -740,7 +740,7 @@ export class ContentScript extends React.Component {
     return (
       <>
         <link rel="stylesheet" href={ContentScript.cssStylesUrl}/>
-        {ContentScript.isTopFrame && this.pageTranslator.isEnabled &&
+        {ContentScript.isTopFrame && this.pageTranslator.isEnabled && this.pageTranslator.settings.showTranslationBar !== false &&
           <PageTranslationBar cssUrl={ContentScript.cssStylesUrl}
             onProviderChange={provider => void this.handlePageAutoTranslation({ action: "start", provider })}
             onStop={() => void this.handlePageAutoTranslation({ action: "stop" })}/>}

@@ -90,9 +90,10 @@ function positionOptions() {
   return Object.entries(positions).map(([key, label]) => <option key={key} value={key}>{getMessage(label)}</option>);
 }
 
-function pageFlag(key: "showOriginalOnHover" | "showTranslationOnHover" | "showTranslationInDOM" | "letterCaseAutoCorrection", label: LocalizationKey): Setting {
-  return { id: key, label, advanced: true, control: id =>
-    <input id={id} type="checkbox" checked={pageTranslationStorage.get()[key]} onChange={evt => pageTranslationStorage.get()[key] = evt.target.checked}/> };
+function pageFlag(key: "showTranslationBar" | "showOriginalOnHover" | "showTranslationOnHover" | "showTranslationInDOM" | "letterCaseAutoCorrection", label: LocalizationKey, advanced = true): Setting {
+  return { id: key, label, advanced, control: id =>
+    <input id={id} type="checkbox" checked={pageTranslationStorage.get()[key] ?? pageTranslationStorage.defaultValue[key]}
+      onChange={evt => pageTranslationStorage.get()[key] = evt.target.checked}/> };
 }
 
 const VoiceDemo = observer(({ provider }: { provider: ProviderCodeName }) => {
@@ -123,6 +124,7 @@ export const catalog: Record<SettingGroup, Setting[]> = {
   ],
   pages: [
     ...pageTranslationDefaults, language("source", true),
+    pageFlag("showTranslationBar", "show_translation_bar", false),
     { id: "alwaysTranslatePages", label: "settings_title_full_page_always_translate", control: id =>
       <SettingsUrlList inputId={id} originsOnly urlList={pageTranslationStorage.get().alwaysTranslatePages} title={getMessage("settings_title_full_page_always_translate")}/> },
     { id: "contextMenuMode", label: "show_in_context_menu", control: id => <select id={id} value={pageTranslationStorage.get().contextMenuMode}
