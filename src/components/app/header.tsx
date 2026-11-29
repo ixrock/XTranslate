@@ -1,116 +1,44 @@
 import "./header.scss";
 import React from "react";
-import { makeObservable } from "mobx";
 import { observer } from "mobx-react";
-import { isSystemPage } from "@/config";
-import { getTranslator } from "@/providers";
-import { getManifest } from "@/extension";
+import { getUrlParams, navigate } from "@/navigation";
+import { getMessage } from "@/i18n";
+import { userStore } from "@/pro";
 import { activeTabStorage } from "@/background/tabs.bgc";
 import { translateActivePageAction } from "@/background/translate-page.bgc";
-import { Tabs } from "../tabs";
-import { Icon } from "../icon";
-import { getUrlParams, navigate, PageId } from "@/navigation";
-import { pageManager } from "./page-manager";
-import { getMessage } from "@/i18n";
-import { SelectLocaleIcon } from "../select-locale";
-import { exportSettingsDialogState } from "./export-settings-dialog";
-import { ProUserInfo } from "@/components/app/pro-user-info";
 import { pageTranslationStorage } from "@/user-script/page-translator";
-import { DisplayModeToggleIcon } from "./display-mode";
+import { isSystemPage } from "@/config";
+import { Icon } from "../icon";
+import { useProLiteBannerNotification } from "./hooks/use-pro-lite-banner-notification";
 
-@observer
-export class Header extends React.Component {
-  constructor(props: object) {
-    super(props);
-    makeObservable(this);
-  }
+export const Header = observer(() => {
+  const { page } = getUrlParams();
+  useProLiteBannerNotification();
+  return <header className="app-header">
+    <div className="brand-bar">
+      <div className="brand"><img src="assets/icons/48.png" alt="" width="28" height="28"/>XTranslate</div>
+      {userStore.isProActive && <button className="pro-link" onClick={() => void navigate({ page: "settings", section: "account" })}>Pro</button>}
+      <button className="header-icon" aria-label={getMessage("tab_settings")} title={getMessage("tab_settings")}
+        aria-current={page === "settings" || page === "popup" ? "page" : undefined}
+        onClick={() => void navigate({ page: "settings" })}><Icon material="tune"/></button>
+    </div>
+    <nav className="primary-nav">
+      {(["translate", "history"] as const).map(id => <button key={id} aria-current={page === id ? "page" : undefined}
+        onClick={() => void navigate({ page: id })}>
+        <Icon small material={id === "translate" ? "translate" : "history"}/>
+        {getMessage(id === "translate" ? "tab_text_input" : "tab_history")}
+      </button>)}
+    </nav>
+  </header>;
+});
 
-  detachWindow = () => {
-    chrome.windows.create({
-      url: location.href,
-      focused: true,
-      width: 650,
-      height: 700,
-      left: 25,
-      top: 25,
-      type: "popup"
-    });
-  }
-
-  private translateActivePage = async () => {
-    try {
-      await translateActivePageAction({ action: "toggle" });
-    } finally {
-      window.close();
-    }
-  }
-
-  private onTabsChange = async (page: PageId) => {
-    await navigate({ page });
-    window.scrollTo(0, 0);
-  }
-
-  render() {
-    const { name, version } = getManifest();
-    const { page: pageId } = getUrlParams();
-    const activeTab = activeTabStorage.get();
-    const showTranslateIcon = !isSystemPage(activeTab.url);
-    const { provider, langTo, alwaysTranslatePages } = pageTranslationStorage.get();
-    const isAutoTranslatingPage = alwaysTranslatePages.includes(new URL(activeTab.url || location.href).origin);
-
-    const translatePageActionTooltip = isAutoTranslatingPage
-      ? getMessage("context_menu_translate_full_page_context_menu_stop", {
-        site: `"${activeTab.title}" - ${activeTab.url}`,
-      })
-      : getMessage("context_menu_translate_full_page", {
-        lang: getTranslator(provider).langTo[langTo] ?? langTo,
-        pageTitle: activeTab.title,
-      });
-
-    return (
-      <div className="Header">
-        <header className="flex gaps align-center">
-          <div className="app-title">
-            {name} <sup className="app-version">{version}</sup>
-          </div>
-          <div className="box grow flex center">
-            <ProUserInfo/>
-          </div>
-          <div className="action-icons flex gaps box right">
-            {showTranslateIcon && (
-              <Icon
-                small
-                material="g_translate"
-                active={isAutoTranslatingPage}
-                tooltip={translatePageActionTooltip}
-                onClick={this.translateActivePage}
-              />
-            )}
-            <DisplayModeToggleIcon/>
-            <Icon
-              small
-              material="open_in_new"
-              tooltip={{ nowrap: true, children: getMessage("open_in_window") }}
-              onClick={this.detachWindow}
-            />
-            <Icon
-              small
-              material="import_export"
-              tooltip={{ nowrap: true, children: getMessage("import_export_settings") }}
-              onClick={() => exportSettingsDialogState.set(true)}
-            />
-          </div>
-          <SelectLocaleIcon/>
-        </header>
-        <Tabs className="Tabs" value={pageId} onChange={this.onTabsChange}>
-          {pageManager.getAllRegisteredPageIds().map(pageId => {
-            let { Tab } = pageManager.getComponents(pageId);
-            if (Tab) {
-              return <Tab className="Tab" key={pageId} value={pageId}/>
-            }
-          })}
-        </Tabs>
-      </div>
-    );
-  }
-}
+export const SiteTranslation = observer(() => {
+  const tab = activeTabStorage.get();
+  if (!tab.url || isSystemPage(tab.url)) return null;
+  const origin = new URL(tab.url).origin;
+  const active = pageTranslationStorage.get().alwaysTranslatePages.includes(origin);
+  return <button className="site-action" aria-pressed={active} onClick={async () => {
+    await translateActivePageAction({ action: "toggle" });
+    window.close();
+  }}><Icon small material="language"/><span>{getMessage("always_this_site")}</span><span className="site-domain">{new URL(origin).hostname}</span></button>;
+});

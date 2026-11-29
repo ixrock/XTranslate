@@ -1,0 +1,30 @@
+.settings-home, .settings-section {
+  display: grid; gap: 4px;
+  h1 { font-size: 22px; margin: 4px 0 12px; letter-spacing: -.035em; }
+}
+.settings-home > button {
+  display: flex; align-items: center; gap: 14px; text-align: start; padding: 12px 8px;
+  span:nth-child(2) { flex: 1; }
+  &:hover { background: var(--surface-soft); }
+}
+.settings-section {
+  .back-link, .advanced-toggle { width: fit-content; padding: 8px 0; color: var(--theme-color-primary); }
+  .advanced-toggle { display: flex; align-items: center; gap: .35em; margin-top: 8px; }
+  .card-preview { position: sticky; top: 0; z-index: 2; display: grid; justify-items: center; padding: 12px; border-radius: 12px; background: var(--surface-soft); }
+}
+.setting-row {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px;
+  min-width: 0; padding: 12px 2px; border-bottom: 1px solid var(--theme-border-color); scroll-margin-block: 100px;
+  &[data-selected] { background: var(--surface-result); }
+  > label { flex: 1 1 140px; font-size: 14px; }
+  .setting-control { min-width: 0; max-width: 100%; }
+  select, input:not([type=checkbox]):not([type=file]):not([type=color]):not([role=combobox]), button:not([role]) {
+    max-width: 100%; font: inherit; color: inherit; padding: 6px 8px; border-radius: 6px; background: var(--surface-soft);
+  }
+  input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--theme-color-primary); }
+  input[type=number] { width: 6em; }
+  input[type=file] { max-width: 210px; }
+  .SelectLanguage { min-width: 140px; small { display: none; } }
+  .SettingsEditUrlList { flex-wrap: wrap; }
+  .voice-demo { display: flex; flex-wrap: wrap; gap: .4em; }
+}

@@ -16,6 +16,8 @@ export interface SelectLanguageProps {
   to: string;
   className?: string;
   showReverseTranslation?: boolean;
+  field?: "source" | "target" | "reverse";
+  inputId?: string;
   onChange(update: SelectLanguageChangeEvent): void;
 }
 
@@ -153,7 +155,7 @@ export class SelectLanguage extends React.Component<SelectLanguageProps> {
   }
 
   render() {
-    const { className, from: langFrom, to: langTo, provider, showReverseTranslation } = this.props;
+    const { className, field, inputId, from: langFrom, to: langTo, provider, showReverseTranslation } = this.props;
     const autoDetectEnabled = langFrom === "auto";
     const translator = getTranslator(provider);
     const { langTo: targetLangList } = translator;
@@ -170,19 +172,21 @@ export class SelectLanguage extends React.Component<SelectLanguageProps> {
 
     return (
       <div className={cssNames("SelectLanguage flex gaps", className)}>
-        <div className="flex column box grow">
+        {(!field || field === "source") && <div className="flex column box grow">
           <small>{getMessage("source_lang_placeholder")}</small>
           <ReactSelect
             className="Select"
+            inputId={inputId}
+            aria-label={getMessage("source_lang_placeholder")}
             placeholder={getMessage("source_lang_placeholder")}
             value={sourceLang}
             options={this.sourceLanguageOptions}
             onChange={(opt) => this.onChange({ sourceLang: opt.value })}
             formatOptionLabel={({ label: title, value: lang }) => this.formatLanguageLabel({ lang, title, sourceType: "source" })}
           />
-        </div>
+        </div>}
 
-        {!autoDetectEnabled && (
+        {!field && !autoDetectEnabled && (
           <Icon
             material="swap_horiz"
             className="swap-icon"
@@ -192,19 +196,21 @@ export class SelectLanguage extends React.Component<SelectLanguageProps> {
           />
         )}
 
-        <div className="flex column box grow">
+        {(!field || field === "target") && <div className="flex column box grow">
           <small>{getMessage("target_lang_placeholder")}</small>
           <ReactSelect
             className="Select"
+            inputId={field === "target" ? inputId : undefined}
+            aria-label={getMessage("target_lang_placeholder")}
             placeholder={getMessage("target_lang_placeholder")}
             value={targetLang}
             options={this.targetLanguageOptions}
             onChange={opt => this.onChange({ targetLang: opt.value })}
             formatOptionLabel={({ label: title, value: lang }) => this.formatLanguageLabel({ lang, title, sourceType: "target" })}
           />
-        </div>
+        </div>}
 
-        {showReverseTranslation && autoDetectEnabled && (
+        {(field === "reverse" || (showReverseTranslation && autoDetectEnabled)) && (
           <>
             <div className="flex column box grow">
               <small>
@@ -220,6 +226,8 @@ export class SelectLanguage extends React.Component<SelectLanguageProps> {
               <ReactSelect
                 className="Select"
                 value={this.reverseLanguageOptions.find(opt => opt.value === reverseLang)}
+                inputId={inputId}
+                aria-label={getMessage("reverse_translate_select_placeholder")}
                 options={this.reverseLanguageOptions}
                 placeholder={getMessage("reverse_translate_select_placeholder")}
                 onChange={({ value }) => settingsStore.data.langToReverse = value}

@@ -1,4 +1,118 @@
 {
+  "app_version": {
+    "message": "Версия"
+  },
+  "pages_pdf": {
+    "message": "Страницы и PDF"
+  },
+  "selection_card": {
+    "message": "Карточка выделения"
+  },
+  "keyboard_shortcuts": {
+    "message": "Горячие клавиши"
+  },
+  "history_data": {
+    "message": "История и данные"
+  },
+  "app_interface": {
+    "message": "Интерфейс"
+  },
+  "account_pro": {
+    "message": "Аккаунт и Pro"
+  },
+  "quick_search": {
+    "message": "Поиск настроек и разделов"
+  },
+  "no_results": {
+    "message": "Ничего не найдено"
+  },
+  "saved_items": {
+    "message": "Сохранённое"
+  },
+  "save_item": {
+    "message": "Сохранить"
+  },
+  "saved_item": {
+    "message": "Сохранено"
+  },
+  "input_auto": {
+    "message": "Переводить при вводе"
+  },
+  "selection_limit": {
+    "message": "Запрашивать подтверждение для длинных выделений (символов)"
+  },
+  "interface_language": {
+    "message": "Язык интерфейса"
+  },
+  "theme_system": {
+    "message": "Системная"
+  },
+  "theme_light": {
+    "message": "Светлая"
+  },
+  "theme_dark": {
+    "message": "Тёмная"
+  },
+  "box_shadow_blur": {
+    "message": "Размытие тени карточки"
+  },
+  "google_domain": {
+    "message": "Домен переводчика Google"
+  },
+  "icon_position": {
+    "message": "Положение значка выделения"
+  },
+  "pro_voice": {
+    "message": "Голос Pro"
+  },
+  "keep_history": {
+    "message": "Записывать переводы в историю"
+  },
+  "always_this_site": {
+    "message": "Всегда переводить этот сайт"
+  },
+  "empty_history": {
+    "message": "Здесь появятся ваши переводы."
+  },
+  "empty_saved": {
+    "message": "Сохраните перевод, чтобы вернуться к нему здесь."
+  },
+  "original_text": {
+    "message": "Оригинал"
+  },
+  "result_text": {
+    "message": "Перевод"
+  },
+  "dictionary_title": {
+    "message": "Словарь"
+  },
+  "summary_title": {
+    "message": "Краткий пересказ"
+  },
+  "summary_example": {
+    "message": "Пример пересказа"
+  },
+  "summary_example_text": {
+    "message": "Ежедневное чтение понемногу расширяет словарный запас."
+  },
+  "copy_action": {
+    "message": "Скопировать"
+  },
+  "copied_action": {
+    "message": "Скопировано"
+  },
+  "advanced_settings": {
+    "message": "Дополнительные настройки"
+  },
+  "secondary_background": {
+    "message": "Конечный цвет градиента"
+  },
+  "back_button": {
+    "message": "Назад"
+  },
+  "case_auto": {
+    "message": "Учитывать регистр предложений"
+  },
   "short_description": {
     "message": "Легкий перевод текста на веб-страницах"
   },

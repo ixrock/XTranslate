@@ -1,4 +1,118 @@
 {
+  "app_version": {
+    "message": "Version"
+  },
+  "pages_pdf": {
+    "message": "Web pages and PDF"
+  },
+  "selection_card": {
+    "message": "Selection card"
+  },
+  "keyboard_shortcuts": {
+    "message": "Keyboard shortcuts"
+  },
+  "history_data": {
+    "message": "History and data"
+  },
+  "app_interface": {
+    "message": "Interface"
+  },
+  "account_pro": {
+    "message": "Account and Pro"
+  },
+  "quick_search": {
+    "message": "Find settings and sections"
+  },
+  "no_results": {
+    "message": "Nothing found"
+  },
+  "saved_items": {
+    "message": "Saved"
+  },
+  "save_item": {
+    "message": "Save"
+  },
+  "saved_item": {
+    "message": "Saved"
+  },
+  "input_auto": {
+    "message": "Translate as I type"
+  },
+  "selection_limit": {
+    "message": "Ask before translating long selections (characters)"
+  },
+  "interface_language": {
+    "message": "Interface language"
+  },
+  "theme_system": {
+    "message": "System"
+  },
+  "theme_light": {
+    "message": "Light"
+  },
+  "theme_dark": {
+    "message": "Dark"
+  },
+  "box_shadow_blur": {
+    "message": "Card shadow blur"
+  },
+  "google_domain": {
+    "message": "Google translation domain"
+  },
+  "icon_position": {
+    "message": "Selection icon position"
+  },
+  "pro_voice": {
+    "message": "Pro voice"
+  },
+  "keep_history": {
+    "message": "Save translations to history"
+  },
+  "always_this_site": {
+    "message": "Always translate this site"
+  },
+  "empty_history": {
+    "message": "Your translations will appear here."
+  },
+  "empty_saved": {
+    "message": "Save a translation to find it here."
+  },
+  "original_text": {
+    "message": "Original"
+  },
+  "result_text": {
+    "message": "Translation"
+  },
+  "dictionary_title": {
+    "message": "Dictionary"
+  },
+  "summary_title": {
+    "message": "Summary"
+  },
+  "summary_example": {
+    "message": "Example summary"
+  },
+  "summary_example_text": {
+    "message": "A short daily reading habit helps you build your vocabulary over time."
+  },
+  "copy_action": {
+    "message": "Copy"
+  },
+  "copied_action": {
+    "message": "Copied"
+  },
+  "advanced_settings": {
+    "message": "Advanced settings"
+  },
+  "secondary_background": {
+    "message": "Gradient end color"
+  },
+  "back_button": {
+    "message": "Back"
+  },
+  "case_auto": {
+    "message": "Match sentence case"
+  },
   "short_description": {
     "message": "Easy translate text on web-pages"
   },

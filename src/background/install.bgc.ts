@@ -2,7 +2,7 @@
 
 import { isDevelopment } from "../config";
 import { refreshContentScripts } from "./scripting.bgc";
-import { onInstallExtension, openOptionsPage } from '../extension'
+import { createTab, getURL, onInstallExtension } from '../extension'
 import { userStore } from "@/pro";
 
 export function installOrUpdateAppActions() {
@@ -10,7 +10,7 @@ export function installOrUpdateAppActions() {
 
   return onInstallExtension(async (reason) => {
     if (reason === INSTALL || isDevelopment) {
-      void openOptionsPage();
+      void createTab(getURL("options.html?page=translate"));
       void userStore.loadPricing();
     }
 

@@ -7,13 +7,10 @@ import { formatNumber, getIntlLocale, getMessage } from "@/i18n";
 import { Tooltip } from "@/components/tooltip";
 import { Button } from "@/components/button";
 import { userStore } from "@/pro";
-import { useProLiteBannerNotification } from "./hooks/use-pro-lite-banner-notification";
 
 export const ProUserInfo = observer(ProUserInfoRaw);
 
 export function ProUserInfoRaw() {
-  useProLiteBannerNotification();
-
   const {
     user,
     subscription,
@@ -69,7 +66,7 @@ export function ProUserInfoRaw() {
       <div className="ProUserInfo flex column">
         <div className="pro-greeting">
           {getMessage("pro_user_welcome_back", {
-            username: <em>{user.username}</em>,
+            username: <em>{user?.username}</em>,
           })}
         </div>
         <div className="flex align-center">

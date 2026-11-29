@@ -8,8 +8,8 @@ import { reaction } from "mobx";
 import { observer } from "mobx-react";
 import { preloadAppData } from "@/preloadAppData";
 import { getManifest } from "@/extension";
-import { Header } from "./header";
-import { Footer } from './footer'
+import { Header, SiteTranslation } from "./header";
+import { DisplayModeSync } from './display-mode'
 import { Notifications } from "../notifications";
 import { getUrlParams } from "@/navigation";
 import { pageManager } from "./page-manager";
@@ -54,12 +54,13 @@ export class App extends React.Component {
 
     return (
       <div className="App" style={{ direction }}>
+        <DisplayModeSync/>
         <Header/>
         <div
           className="PageContent"
           children={Page ? <Page/> : <p className="notFound">Page not found</p>}
         />
-        <Footer/>
+        {pageId === "translate" && <SiteTranslation/>}
         <Notifications/>
         <ExportSettingsDialog/>
         <AppRateDialog/>
