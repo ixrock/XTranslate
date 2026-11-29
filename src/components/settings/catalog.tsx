@@ -161,7 +161,8 @@ export const catalog: Record<SettingGroup, Setting[]> = {
     { id: "systemDemo", label: "tts_play_demo_sound", context: "tts_default_system_voice", control: () => <VoiceDemo provider={ProviderCodeName.BING}/> },
     { id: "proVoice", label: "pro_voice", control: id => userStore.isProActive ?
       <select id={id} value={userStore.data.ttsVoice} onChange={e => userStore.data.ttsVoice = e.target.value as XTranslateProTTSVoice}>
-        {Object.values(XTranslateProTTSVoice).map(v => <option key={v}>{v}</option>)}</select> : <button id={id} onClick={() => userStore.openSubscribePage()}>{getMessage("pro_upgrade_button_label")}</button> },
+        {Object.entries(XTranslateProTTSVoice).map(([title, voice]) => <option key={voice} value={voice}>{title}</option>)}
+      </select> : <button id={id} onClick={() => userStore.openSubscribePage()}>{getMessage("pro_upgrade_button_label")}</button> },
     { id: "proDemo", label: "tts_play_demo_sound", context: "pro_voice", control: () =>
       userStore.isProActive ? <VoiceDemo provider={ProviderCodeName.XTRANSLATE_PRO}/> : <button onClick={() => userStore.openSubscribePage()}>{getMessage("pro_upgrade_button_label")}</button> },
   ],
