@@ -159,7 +159,7 @@ export function toHistoryItem(data: IHistoryStorageItem): IHistoryItem {
 }
 
 export function isHistoryItem(data: any | IHistoryItem = {}): data is IHistoryItem {
-  return !!(data.from && data.to);
+  return typeof data?.from === "string" && typeof data?.to === "string" && typeof data?.translation === "string";
 }
 
 export function isStorageItem(data: any | IHistoryStorageItemVersion2): data is IHistoryStorageItem {
