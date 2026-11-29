@@ -20,4 +20,12 @@
 
 ![A Spanish paragraph about the composition of The Great Wave appears above a two-sentence summary in English.](./Untitled-5_v6.png)
 
+### Find a section or setting
+
+![Searching for “history” from the Translate tab shows the History tab, the highlighted History and data settings section, and controls such as Save translations to history.](./Untitled-6_v6.png)
+
+### Browse all settings
+
+![The Settings screen lists eight sections, including Web pages, Selection card, Text-to-speech and Keyboard shortcuts.](./Untitled-7_v6.png)
+
 Captured in Chromium with XTranslate 6.0, an English interface and prepared example text, translations and summary. The artwork is a detail of a public-domain woodblock print after Hokusai. [Image credit on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Great_Wave_off_Kanagawa.jpg).
