@@ -16,17 +16,20 @@ export function settingTitle(item: Setting) {
   return [item.context && getMessage(item.context), getMessage(item.label)].filter(Boolean).join(" · ");
 }
 
+export function focusSetting(id: string) {
+  const row = document.getElementById("setting-" + id);
+  if (!row) return;
+  const target = document.getElementById("control-" + id) ?? row.querySelector<HTMLElement>("input:not([type=hidden]),select,button,a[href],[tabindex='0']");
+  (target ?? row).focus({ preventScroll: true });
+  row.scrollIntoView({ block: "center" });
+}
+
 const SettingRow = observer(({ item, selected }: { item: Setting; selected: boolean }) => {
-  const row = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
-    if (!selected) return;
-    const el = row.current;
-    const target = document.getElementById("control-" + item.id) ?? el?.querySelector<HTMLElement>("input:not([type=hidden]),select,button,a[href],[tabindex='0']");
-    (target ?? el)?.focus({ preventScroll: true });
-    el?.scrollIntoView({ block: "center" });
+    if (selected) focusSetting(item.id);
   }, [item, selected]);
   const id = "control-" + item.id;
-  return <div ref={row} className="setting-row" tabIndex={-1} data-selected={selected || undefined}>
+  return <div id={"setting-" + item.id} className="setting-row" tabIndex={-1} data-selected={selected || undefined}>
     <label htmlFor={id}>{settingTitle(item)}</label>
     <div className="setting-control">{item.control(id)}</div>
   </div>;

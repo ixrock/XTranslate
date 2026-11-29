@@ -1,34 +1,60 @@
 import "./quick-search.scss";
 import React from "react";
 import { observer } from "mobx-react";
-import { getMessage } from "@/i18n";
+import { defaultLocale, getLocale, getMessage, messagesMap, type LocalizationKey } from "@/i18n";
 import { getUrlParams, navigate, type NavigationParams } from "@/navigation";
 import { Icon } from "../icon";
 import { catalog } from "../settings/catalog";
 import { settingGroups } from "../settings/catalog-types";
-import { groupIds, settingTitle, type SettingsRoute } from "../settings/settings";
-import { fuzzyMatch } from "@/utils/fuzzyMatch";
+import { focusSetting, groupIds, settingTitle, type SettingsRoute } from "../settings/settings";
 
 type Destination = NavigationParams & Pick<SettingsRoute, "section" | "setting"> & { filter?: string };
 interface SearchItem { title: string; path?: string; terms?: string; target: Destination }
 
+const searchAliases: Partial<Record<LocalizationKey, LocalizationKey[]>> = {
+  selection_card: ["setting_title_popup", "settings_title_appearance"],
+  pages_pdf: ["settings_title_full_page_translation"],
+  settings_title_tts: ["settings_title_voice"],
+  card_shadow: ["sub_header_box_shadow"],
+  type_shadow: ["text_shadow"],
+  selection_limit: ["popup_safe_translation_chars_limit"],
+  input_auto: ["text_input_auto_translation_enabled"],
+  pro_voice: ["pro_select_tts_voice"],
+};
+
+function searchTerms(...keys: LocalizationKey[]) {
+  const local = messagesMap[getLocale()];
+  const english = messagesMap[defaultLocale];
+  return keys.flatMap(key => [key, ...(searchAliases[key] ?? [])])
+    .flatMap(key => [local?.[key]?.value, english?.[key]?.value]).join(" ");
+}
+
 function searchItems(query: string): SearchItem[] {
   const pages: SearchItem[] = [
-    { title: getMessage("tab_text_input"), target: { page: "translate" } },
-    { title: getMessage("tab_history"), target: { page: "history" } },
-    { title: getMessage("saved_items"), path: getMessage("tab_history"), terms: getMessage("history_show_favorites_only"), target: { page: "history", filter: "saved" } },
-    { title: getMessage("tab_settings"), target: { page: "settings" } },
+    { title: getMessage("tab_text_input"), terms: searchTerms("tab_text_input"), target: { page: "translate" } },
+    { title: getMessage("tab_history"), terms: searchTerms("tab_history"), target: { page: "history" } },
+    { title: getMessage("saved_items"), path: getMessage("tab_history"), terms: searchTerms("saved_items", "history_show_favorites_only"), target: { page: "history", filter: "saved" } },
+    { title: getMessage("tab_settings"), terms: searchTerms("tab_settings"), target: { page: "settings" } },
   ];
-  const groups: SearchItem[] = groupIds.map(section => ({
-    title: getMessage(settingGroups[section].label), path: getMessage("tab_settings"), target: { page: "settings", section },
-  }));
+  const route = getUrlParams<SettingsRoute>();
+  const current = route.page === "popup" ? "card" : route.section;
+  const sections = groupIds.includes(current) ? [current, ...groupIds.filter(id => id !== current)] : groupIds;
+  const items: SearchItem[] = [...pages];
+  for (const section of sections) {
+    const groupLabel = settingGroups[section].label;
+    const path = getMessage(groupLabel);
+    const terms = searchTerms(groupLabel);
+    items.push({ title: path, path: getMessage("tab_settings"), terms, target: { page: "settings", section } });
+    for (const item of catalog[section]) {
+      const labels = searchTerms(item.label, ...(item.context ? [item.context] : []), ...(item.keywords ?? []));
+      items.push({ title: settingTitle(item), path, terms: [terms, labels, item.id].join(" "),
+        target: { page: "settings", section, setting: item.id } });
+    }
+  }
   const needle = query.trim().toLowerCase();
-  if (!needle) return [...pages, ...groups];
-  const settings: SearchItem[] = groupIds.flatMap(section => catalog[section].map(item => ({
-    title: settingTitle(item), path: getMessage(settingGroups[section].label),
-    terms: [item.id, ...item.keywords?.map(key => getMessage(key)) ?? []].join(" "),
-    target: { page: "settings" as const, section, setting: item.id },
-  })));
+  if (!needle) return items;
+  const words = needle.match(/[\p{L}\p{M}\p{N}]+/gu);
+  if (!words) return [];
   const score = (item: SearchItem) => {
     const title = item.title.toLowerCase();
     if (title === needle) return 0;
@@ -36,9 +62,10 @@ function searchItems(query: string): SearchItem[] {
     if (title.includes(needle)) return 2;
     return 3;
   };
-  return [...pages, ...groups, ...settings].filter(item =>
-    fuzzyMatch([item.title, item.path, item.terms].filter(Boolean).join(" "), needle, { strict: true })
-  ).sort((a, b) => score(a) - score(b));
+  return items.filter(item => {
+    const text = [item.title, item.path, item.terms].join(" ").toLowerCase();
+    return words.every(word => text.includes(word));
+  }).sort((a, b) => score(a) - score(b));
 }
 
 export const QuickSearch = observer(() => {
@@ -69,19 +96,22 @@ export const QuickSearch = observer(() => {
   }, []);
   React.useEffect(() => {
     if (open) document.getElementById("search-option-" + active)?.scrollIntoView({ block: "nearest" });
-  }, [open, active]);
+  }, [open, active, query]);
   function choose(item?: SearchItem) {
     if (!item) return;
     dialog.current.close();
     const route = getUrlParams<SettingsRoute>();
     if (item.target.setting && route.setting === item.target.setting && route.section === item.target.section) {
-      document.getElementById("control-" + route.setting)?.focus();
+      focusSetting(route.setting);
     } else void navigate(item.target);
   }
 
   return <>
     <button className="header-icon" aria-label={title} title={title + " (" + (navigator.platform.includes("Mac") ? "⌘K" : "Ctrl+K") + ")"} onClick={show}><Icon material="search"/></button>
-    <dialog ref={dialog} className="quick-search" aria-label={title} onClose={() => setOpen(false)}
+    <dialog ref={dialog} className="quick-search" aria-label={title} onClose={() => setOpen(dialog.current.open)}
+      onKeyDown={e => {
+        if (e.key === "Escape" && !e.nativeEvent.isComposing) { e.preventDefault(); dialog.current.close(); }
+      }}
       onClick={e => { if (e.target === dialog.current) dialog.current.close(); }}>
       <div className="search-box">
         <div className="search-bar"><Icon material="search"/><input ref={input} type="search" value={query} placeholder={title}
