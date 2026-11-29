@@ -337,7 +337,7 @@ export class Popup extends React.Component<PopupProps> {
             {transcription ? <i className={styles.transcription}>{" "}[{transcription}]</i> : null}
           </div>
           <div className={styles.icons}>
-            {this.settings.showTextToSpeechIcon && <Icon className={styles.icon} material={materialIcons.ttsPlay}
+            {this.settings.showTextToSpeechIcon && <Icon className={styles.icon} material={materialIcons.ttsPlay} size={24}
               aria-label={getMessage("listen_translation")} tooltip={getMessage("listen_translation")} disabled={this.props.previewMode}
               onClick={() => void translator.speak(translation, langTo)}/>}
             {longText && this.renderSummarizeIcon()}
