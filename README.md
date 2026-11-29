@@ -3,8 +3,9 @@ XTranslate
 Chrome-based browser extension for translating languages.
 Translate single words with dictionary support (Google/Bing) or even full-pages from 100+ foreign languages to your native language.
 
-![Screenshot](https://github.com/ixrock/XTranslate/blob/master/screenshots/Untitled-1.jpg?raw=true)
-See more screenshots [here](./screenshots/README.md).
+![XTranslate shows the English translation beneath a selected Spanish sentence about Mount Fuji.](./screenshots/Untitled-1_v6.png)
+
+[Explore the XTranslate screenshot gallery](./screenshots/README.md).
 
 Features:
 -----------
