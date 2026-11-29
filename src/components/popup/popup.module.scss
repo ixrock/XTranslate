@@ -11,6 +11,7 @@
     &:global { &.left { left: 0; } &.top { top: 0; } &.right { right: 0; } &.bottom { bottom: 0; } }
   }
   .translationResult { display: grid; gap: .45em; overflow: auto; max-width: 100%; }
+  &:not(.previewMode) { max-height: calc(100vh - 12px); overflow: auto; }
   .translation { display: grid; gap: .35em; }
   .value { font-size: 1.08em; font-weight: 550; white-space: pre-wrap; }
   .transcription, .translatedFrom { font-size: .82em; }

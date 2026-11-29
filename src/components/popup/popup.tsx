@@ -12,6 +12,7 @@ import { Icon } from "../icon";
 import { userStore } from "@/pro";
 import { sendMetric } from "@/background/metrics.bgc";
 import { settingsStore } from "../settings/settings.storage";
+import { LanguagePairs } from "../select-language/language-pairs";
 import { cardColors, themeStore } from "../theme-manager/theme.storage";
 import { isFavorite } from "../user-history/favorites.storage";
 import { getLocale, getMessage } from "@/i18n";
@@ -26,12 +27,14 @@ export interface PopupProps extends React.HTMLProps<any> {
   previewMode?: boolean;
   showSummaryExample?: boolean;
   isSummarizing?: boolean;
+  changingPair?: boolean;
   onContentResize?(): void;
   lastParams: TranslatePayload | undefined;
   translation: ITranslationResult | undefined;
   error: Partial<ITranslationError> | undefined;
   summarized?: string;
   onProviderChange?(name: ProviderCodeName): void;
+  onPairChange?(from: string, to: string): void;
   summarize?(evt: React.MouseEvent): Promise<void>;
   aiDemoTranslation?: boolean;
   aiDemoTranslationRequest?(evt: React.MouseEvent): void;
@@ -90,7 +93,7 @@ export class Popup extends React.Component<PopupProps> {
 
   get isVisible() {
     const { summarized, error } = this.props;
-    return error ?? this.translation ?? summarized;
+    return this.props.changingPair || (error ?? this.translation ?? summarized);
   }
 
   get translation(): ITranslationResult | undefined {
@@ -210,6 +213,12 @@ export class Popup extends React.Component<PopupProps> {
   private onProviderChange = (evt: React.ChangeEvent<HTMLSelectElement>) => {
     this.props?.onProviderChange?.(evt.target.value as ProviderCodeName);
   };
+
+  renderLanguagePairs() {
+    const { lastParams, onPairChange } = this.props;
+    if (!this.isVisible || !lastParams || !onPairChange) return;
+    return <LanguagePairs compact provider={lastParams.provider} from={lastParams.from} to={lastParams.to} onSelect={onPairChange}/>;
+  }
 
   renderProviderSelectIcon(): React.ReactNode {
     if (!this.settings.showProviderSelectIcon) {
@@ -440,10 +449,13 @@ export class Popup extends React.Component<PopupProps> {
     return (
       <div
         className={popupClass} tabIndex={-1}
+        onKeyDown={this.props.onKeyDown}
         style={{ ...this.popupStyle, ...(customStyle ?? {}) }}
         ref={this.elemRef}
       >
-        <div inert={previewMode || undefined}>
+        <div inert={previewMode || undefined} dir={this.resultStyles.direction} style={{ maxWidth: this.resultStyles.maxWidth }}>
+          {this.renderLanguagePairs()}
+          {this.props.changingPair && <Icon svg="spinner"/>}
           {this.renderResult() ?? this.renderSummarized()}
           {error && this.renderError()}
         </div>

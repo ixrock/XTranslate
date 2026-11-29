@@ -17,7 +17,7 @@ import { getManifest, getURL, isExtensionContextAlive, MessageType, onMessage, P
 import { proxyRequest } from "../background/httpProxy.bgc";
 import { sendMetric } from "../background/metrics.bgc";
 import { fullPageTranslateHotkey, popupHotkey, popupSkipInjectionUrls, settingsStore } from "../components/settings/settings.storage";
-import { getNextTranslator, getTranslator, getXTranslatePro, ITranslationError, ITranslationResult, ProviderCodeName, Translator } from "../providers";
+import { getNextTranslator, getTranslator, getXTranslatePro, ITranslationError, ITranslationResult, ProviderCodeName } from "../providers";
 import { XTranslateIcon } from "./xtranslate-icon";
 import { XTranslateTooltip } from "./xtranslate-tooltip";
 import { pageTranslationStorage, PageTranslator } from "./page-translator";
@@ -113,6 +113,7 @@ export class ContentScript extends React.Component {
   @observable isRtlSelection = false;
   @observable isIconVisible = false;
   @observable isLoading = false;
+  @observable changingPair = false;
   @observable isFreeTrialUsed = false;
 
   async componentDidMount() {
@@ -131,7 +132,9 @@ export class ContentScript extends React.Component {
     document.addEventListener("mousemove", this.onMouseMove, { signal, capture: true });
     document.addEventListener("mousedown", this.onMouseDown, { signal, capture: true });
     document.addEventListener("dblclick", this.onDoubleClick, { signal, capture: true });
-    document.addEventListener("keydown", this.onKeyDown, { signal, capture: true });
+    document.addEventListener("keydown", evt => {
+      if (evt.target !== ContentScript.rootElem) this.onKeyDown(evt);
+    }, { signal, capture: true });
     window.addEventListener("scroll", this.updatePopupPositionLazy, { signal });
     window.addEventListener("resize", this.updatePopupPositionLazy, { signal });
 
@@ -156,7 +159,7 @@ export class ContentScript extends React.Component {
   }
 
   @computed get isPopupHidden() {
-    return !(this.translation || this.error) && !this.summarized;
+    return !(this.translation || this.error || this.summarized || this.changingPair);
   }
 
   @computed get iconPosition(): React.CSSProperties {
@@ -223,22 +226,22 @@ export class ContentScript extends React.Component {
   }
 
   @action
-  async translate({ internal, ...payloadParams }: Partial<TranslatePayload> = {}, customLoader?: Translator["translate"]) {
-    const payload = this.lastParams = this.getPayloadParams(payloadParams);
+  async translate({ internal, ...payloadParams }: Partial<TranslatePayload> = {}, { changingPair = false, freeTrial = false } = {}) {
+    const payload = this.getPayloadParams(payloadParams);
 
     this.checkContextInvalidationError();
     this.hideIcon();
 
     if (!this.translationConfirmationCheck(payload)) return;
+    this.lastParams = payload;
     this.resetState();
+    this.changingPair = changingPair;
+    this.isFreeTrialUsed = freeTrial;
     const revision = this.revision;
     this.isLoading = true;
 
     try {
-      const translationResult = await (async () => {
-        const translation = await customLoader?.(payload);
-        return translation ?? await getTranslator(payload.provider).translate(payload);
-      })();
+      const translationResult = freeTrial ? await getXTranslatePro().translateTrial(payload) : await getTranslator(payload.provider).translate(payload);
 
       if (revision !== this.revision || !isEqual(payload, this.lastParams)) {
         return;
@@ -270,6 +273,7 @@ export class ContentScript extends React.Component {
     } finally {
       if (revision === this.revision) {
         this.isLoading = false;
+        this.changingPair = false;
         this.refinePosition();
       }
     }
@@ -414,6 +418,7 @@ export class ContentScript extends React.Component {
     this.translation = null;
     this.error = null;
     this.isLoading = false;
+    this.changingPair = false;
     this.summarized = "";
     this.isFreeTrialUsed = false;
   }
@@ -609,12 +614,10 @@ export class ContentScript extends React.Component {
   onMouseDown(evt: MouseEvent) {
     const clickedElem = evt.target as HTMLElement;
     const rightBtnClick = evt.button === 2;
-    if (rightBtnClick) return;
+    if (rightBtnClick || !ContentScript.isOutsideRenderRoot(clickedElem)) return;
 
-    if (ContentScript.isOutsideRenderRoot(clickedElem)) {
-      this.hideIcon();
-      !this.isLoading && this.hidePopup();
-    }
+    this.hideIcon();
+    this.hidePopup();
 
     if (settingsStore.data.showPopupOnClickBySelection && this.isClickedOnSelection()) {
       evt.preventDefault();
@@ -735,7 +738,7 @@ export class ContentScript extends React.Component {
 
     return (
       <div style={iconPosition} inert={this.isSelectingText}>
-        {isLoading && <Icon svg="spinner"/>}
+        {isLoading && !this.changingPair && <Icon svg="spinner"/>}
         {!isLoading && isIconVisible && <XTranslateIcon onMouseDown={onIconClick} title={translateIconTitle}/>}
       </div>
     )
@@ -764,13 +767,6 @@ export class ContentScript extends React.Component {
     }
   }
 
-  @action
-  async translateWithFreeTrial() {
-    const payload = this.getPayloadParams({ ...this.lastParams, provider: ProviderCodeName.XTRANSLATE_PRO });
-    await this.translate(payload, () => getXTranslatePro().translateTrial(payload));
-    if (this.lastParams?.provider === payload.provider && this.lastParams?.text === payload.text && this.translation) this.isFreeTrialUsed = true;
-  }
-
   render() {
     const { translation, error, popupPosition, summarized, summarize } = this;
 
@@ -785,13 +781,16 @@ export class ContentScript extends React.Component {
           error={error}
           lastParams={this.lastParams}
           onProviderChange={this.translateWith}
+          onKeyDown={e => this.onKeyDown(e.nativeEvent)}
+          changingPair={this.changingPair}
+          onPairChange={(from, to) => void this.translate({ ...this.lastParams, from, to }, { changingPair: true, freeTrial: this.isFreeTrialUsed })}
           summarize={summarize}
           summarized={summarized}
           showSummaryExample={this.showSummaryExample}
           isSummarizing={this.isSummarizing}
           onContentResize={this.refinePosition}
           aiDemoTranslation={this.isFreeTrialUsed}
-          aiDemoTranslationRequest={() => this.translateWithFreeTrial()}
+          aiDemoTranslationRequest={() => void this.translate({ ...this.lastParams, provider: ProviderCodeName.XTRANSLATE_PRO }, { freeTrial: true })}
           ref={(ref: Popup) => {
             this.popup = ref
           }}
