@@ -1,4 +1,13 @@
 {
+  "language_pairs": {
+    "message": "भाषा के जोड़े"
+  },
+  "save_language_pair": {
+    "message": "भाषा का जोड़ा सहेजें"
+  },
+  "remove_language_pair": {
+    "message": "भाषा का जोड़ा हटाएँ"
+  },
   "always_local_files": {
     "message": "स्थानीय फ़ाइलों का हमेशा अनुवाद करें"
   },

@@ -1,4 +1,13 @@
 {
+  "language_pairs": {
+    "message": "語言組合"
+  },
+  "save_language_pair": {
+    "message": "儲存語言組合"
+  },
+  "remove_language_pair": {
+    "message": "移除語言組合"
+  },
   "always_local_files": {
     "message": "一律翻譯本機檔案"
   },

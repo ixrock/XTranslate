@@ -1,4 +1,13 @@
 {
+  "language_pairs": {
+    "message": "Jazykové páry"
+  },
+  "save_language_pair": {
+    "message": "Uložiť jazykový pár"
+  },
+  "remove_language_pair": {
+    "message": "Odstrániť jazykový pár"
+  },
   "always_local_files": {
     "message": "Vždy prekladať lokálne súbory"
   },

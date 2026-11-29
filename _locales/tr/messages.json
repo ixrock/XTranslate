@@ -1,4 +1,13 @@
 {
+  "language_pairs": {
+    "message": "Dil çiftleri"
+  },
+  "save_language_pair": {
+    "message": "Dil çiftini kaydet"
+  },
+  "remove_language_pair": {
+    "message": "Dil çiftini kaldır"
+  },
   "always_local_files": {
     "message": "Yerel dosyaları her zaman çevir"
   },

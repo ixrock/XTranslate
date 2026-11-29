@@ -9,6 +9,7 @@ import { getMessage } from "@/i18n";
 import { Icon } from "../icon";
 import { FavoriteLangDirection, settingsStore } from "../settings/settings.storage";
 import { getFlagIcon } from "./flag-icons";
+import { LanguagePairs } from "./language-pairs";
 
 export interface SelectLanguageProps {
   provider: ProviderCodeName;
@@ -170,7 +171,7 @@ export class SelectLanguage extends React.Component<SelectLanguageProps> {
       .flatMap(group => group.options)
       .find(({ value: lang }) => lang == langTo);
 
-    return (
+    return <>
       <div className={cssNames("SelectLanguage flex gaps", className)}>
         {(!field || field === "source") && <div className="flex column box grow">
           <small>{getMessage("source_lang_placeholder")}</small>
@@ -237,6 +238,8 @@ export class SelectLanguage extends React.Component<SelectLanguageProps> {
           </>
         )}
       </div>
-    );
+      {!field && <LanguagePairs provider={provider} from={langFrom} to={langTo}
+        onSelect={(sourceLang, targetLang) => this.onChange({ sourceLang, targetLang })}/>}
+    </>;
   }
 }

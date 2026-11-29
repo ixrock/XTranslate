@@ -1,4 +1,13 @@
 {
+  "language_pairs": {
+    "message": "ভাষার জোড়া"
+  },
+  "save_language_pair": {
+    "message": "ভাষার জোড়া সংরক্ষণ করুন"
+  },
+  "remove_language_pair": {
+    "message": "ভাষার জোড়া সরান"
+  },
   "always_local_files": {
     "message": "স্থানীয় ফাইল সবসময় অনুবাদ করুন"
   },

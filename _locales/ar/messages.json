@@ -1,4 +1,13 @@
 {
+  "language_pairs": {
+    "message": "أزواج اللغات"
+  },
+  "save_language_pair": {
+    "message": "حفظ زوج اللغات"
+  },
+  "remove_language_pair": {
+    "message": "إزالة زوج اللغات"
+  },
   "always_local_files": {
     "message": "ترجمة الملفات المحلية دائمًا"
   },

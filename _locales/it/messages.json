@@ -1,4 +1,13 @@
 {
+  "language_pairs": {
+    "message": "Coppie di lingue"
+  },
+  "save_language_pair": {
+    "message": "Salva coppia di lingue"
+  },
+  "remove_language_pair": {
+    "message": "Rimuovi coppia di lingue"
+  },
   "always_local_files": {
     "message": "Traduci sempre i file locali"
   },

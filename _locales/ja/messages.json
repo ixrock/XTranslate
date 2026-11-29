@@ -1,4 +1,13 @@
 {
+  "language_pairs": {
+    "message": "言語ペア"
+  },
+  "save_language_pair": {
+    "message": "言語ペアを保存"
+  },
+  "remove_language_pair": {
+    "message": "言語ペアを削除"
+  },
   "always_local_files": {
     "message": "ローカルファイルを常に翻訳"
   },

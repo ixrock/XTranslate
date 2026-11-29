@@ -1,4 +1,13 @@
 {
+  "language_pairs": {
+    "message": "Cặp ngôn ngữ"
+  },
+  "save_language_pair": {
+    "message": "Lưu cặp ngôn ngữ"
+  },
+  "remove_language_pair": {
+    "message": "Xóa cặp ngôn ngữ"
+  },
   "always_local_files": {
     "message": "Luôn dịch tệp cục bộ"
   },

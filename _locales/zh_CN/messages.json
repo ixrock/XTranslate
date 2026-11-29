@@ -1,4 +1,13 @@
 {
+  "language_pairs": {
+    "message": "语言对"
+  },
+  "save_language_pair": {
+    "message": "保存语言对"
+  },
+  "remove_language_pair": {
+    "message": "移除语言对"
+  },
   "always_local_files": {
     "message": "始终翻译本地文件"
   },

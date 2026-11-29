@@ -63,6 +63,7 @@ export const settingsStorage = createStorage("settings", {
     historySaveWordsOnly: true,
     historyPageSize: 50,
     favorites: {} as FavoritesList,
+    languagePairs: [] as [from: string, to: string][],
     popupPosition: "" as PopupPosition,
     iconPosition: {} as XIconPosition,
     customPdfViewer: false,

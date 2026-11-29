@@ -13,6 +13,7 @@ import { Footer } from "../app/footer";
 import { exportSettingsDialogState } from "../app/export-settings-dialog";
 import { appearanceSettings } from "../theme-manager/theme-manager";
 import { SelectLanguage } from "../select-language";
+import { LanguagePairs } from "../select-language/language-pairs";
 import { ReactSelect } from "../select";
 import { SelectProvider } from "../select-provider";
 import { SelectVoice } from "../select-tts-voice";
@@ -104,6 +105,11 @@ const VoiceDemo = observer(({ provider }: { provider: ProviderCodeName }) => {
 export const catalog: Record<SettingGroup, Setting[]> = {
   translate: [
     language("source"), language("target"), provider(), language("reverse"), favoriteLanguages("source"), favoriteLanguages("target"),
+    { id: "languagePairs", label: "language_pairs", advanced: true, control: id => {
+      const data = settingsStore.data;
+      return <LanguagePairs inputId={id} provider={data.vendor} from={data.langFrom} to={data.langTo}
+        onSelect={(langFrom, langTo) => Object.assign(data, { langFrom, langTo })}/>;
+    }},
     flag("textInputAutoTranslateEnabled", "input_auto"), numberField("textInputTranslateDelayMs", "translation_delay"),
     flag("rememberLastText", "remember_last_typed_text"), numberField("safeTranslationLimit", "selection_limit"),
     { id: "googleDomain", label: "google_domain", advanced: true, control: id => {

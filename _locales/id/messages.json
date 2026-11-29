@@ -1,4 +1,13 @@
 {
+  "language_pairs": {
+    "message": "Pasangan bahasa"
+  },
+  "save_language_pair": {
+    "message": "Simpan pasangan bahasa"
+  },
+  "remove_language_pair": {
+    "message": "Hapus pasangan bahasa"
+  },
   "always_local_files": {
     "message": "Selalu terjemahkan berkas lokal"
   },

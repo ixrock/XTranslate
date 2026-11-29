@@ -1,4 +1,13 @@
 {
+  "language_pairs": {
+    "message": "언어 쌍"
+  },
+  "save_language_pair": {
+    "message": "언어 쌍 저장"
+  },
+  "remove_language_pair": {
+    "message": "언어 쌍 삭제"
+  },
   "always_local_files": {
     "message": "로컬 파일 항상 번역"
   },

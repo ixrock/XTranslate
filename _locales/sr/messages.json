@@ -1,4 +1,13 @@
 {
+  "language_pairs": {
+    "message": "Jezički parovi"
+  },
+  "save_language_pair": {
+    "message": "Sačuvaj jezički par"
+  },
+  "remove_language_pair": {
+    "message": "Ukloni jezički par"
+  },
   "always_local_files": {
     "message": "Uvek prevodi lokalne datoteke"
   },
