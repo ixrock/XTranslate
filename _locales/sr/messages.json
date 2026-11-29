@@ -71,6 +71,9 @@
   "selection_limit": {
     "message": "Traži potvrdu za dugačke izbore (broj znakova)"
   },
+  "interface_theme": {
+    "message": "Tema interfejsa"
+  },
   "interface_language": {
     "message": "Jezik interfejsa"
   },

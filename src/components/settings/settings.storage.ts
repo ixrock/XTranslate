@@ -28,12 +28,6 @@ export function isDarkDisplayMode(displayMode: DisplayMode, isSystemDark: boolea
   return displayMode === "night" || (displayMode === "auto" && isSystemDark);
 }
 
-export function getNextDisplayMode(displayMode: DisplayMode): DisplayMode {
-  if (displayMode === "day") return "night";
-  if (displayMode === "night") return "auto";
-  return "day";
-}
-
 export const settingsStorage = createStorage("settings", {
   area: "sync", // share synced data via logged-in account (google, firefox, etc.)
   defaultValue: {

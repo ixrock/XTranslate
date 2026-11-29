@@ -71,6 +71,9 @@
   "selection_limit": {
     "message": "Hỏi trước khi dịch vùng chọn dài (số ký tự)"
   },
+  "interface_theme": {
+    "message": "Chủ đề giao diện"
+  },
   "interface_language": {
     "message": "Ngôn ngữ giao diện"
   },

@@ -71,6 +71,9 @@
   "selection_limit": {
     "message": "Тражи потврду за дугачке изборе (број знакова)"
   },
+  "interface_theme": {
+    "message": "Тема интерфејса"
+  },
   "interface_language": {
     "message": "Језик интерфејса"
   },

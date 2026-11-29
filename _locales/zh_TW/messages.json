@@ -71,6 +71,9 @@
   "selection_limit": {
     "message": "翻譯較長的選取文字前詢問（字元數）"
   },
+  "interface_theme": {
+    "message": "介面主題"
+  },
   "interface_language": {
     "message": "介面語言"
   },

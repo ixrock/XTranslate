@@ -71,6 +71,9 @@
   "selection_limit": {
     "message": "Bei langen Auswahlen nachfragen (Zeichen)"
   },
+  "interface_theme": {
+    "message": "Oberflächendesign"
+  },
   "interface_language": {
     "message": "Sprache der Oberfläche"
   },

@@ -80,6 +80,9 @@
   "selection_limit": {
     "message": "Запрашивать подтверждение для длинных выделений (символов)"
   },
+  "interface_theme": {
+    "message": "Тема интерфейса"
+  },
   "interface_language": {
     "message": "Язык интерфейса"
   },

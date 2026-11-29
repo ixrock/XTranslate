@@ -71,6 +71,9 @@
   "selection_limit": {
     "message": "দীর্ঘ নির্বাচন অনুবাদের আগে জিজ্ঞাসা করুন (অক্ষর সংখ্যা)"
   },
+  "interface_theme": {
+    "message": "ইন্টারফেসের থিম"
+  },
   "interface_language": {
     "message": "ইন্টারফেসের ভাষা"
   },

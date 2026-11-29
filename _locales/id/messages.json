@@ -71,6 +71,9 @@
   "selection_limit": {
     "message": "Minta konfirmasi untuk pilihan panjang (karakter)"
   },
+  "interface_theme": {
+    "message": "Tema antarmuka"
+  },
   "interface_language": {
     "message": "Bahasa antarmuka"
   },

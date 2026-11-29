@@ -80,6 +80,9 @@
   "selection_limit": {
     "message": "Ask before translating long selections (characters)"
   },
+  "interface_theme": {
+    "message": "Interface theme"
+  },
   "interface_language": {
     "message": "Interface language"
   },

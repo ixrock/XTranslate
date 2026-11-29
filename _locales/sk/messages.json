@@ -71,6 +71,9 @@
   "selection_limit": {
     "message": "Potvrdiť preklad dlhého výberu (znaky)"
   },
+  "interface_theme": {
+    "message": "Motív rozhrania"
+  },
   "interface_language": {
     "message": "Jazyk rozhrania"
   },

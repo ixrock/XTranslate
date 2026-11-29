@@ -71,6 +71,9 @@
   "selection_limit": {
     "message": "長い選択範囲の翻訳前に確認（文字数）"
   },
+  "interface_theme": {
+    "message": "画面のテーマ"
+  },
   "interface_language": {
     "message": "表示言語"
   },

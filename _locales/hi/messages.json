@@ -71,6 +71,9 @@
   "selection_limit": {
     "message": "लंबे चयन का अनुवाद करने से पहले पूछें (वर्णों की संख्या)"
   },
+  "interface_theme": {
+    "message": "इंटरफ़ेस थीम"
+  },
   "interface_language": {
     "message": "इंटरफ़ेस की भाषा"
   },

@@ -71,6 +71,9 @@
   "selection_limit": {
     "message": "翻译较长选区前询问（字符数）"
   },
+  "interface_theme": {
+    "message": "界面主题"
+  },
   "interface_language": {
     "message": "界面语言"
   },

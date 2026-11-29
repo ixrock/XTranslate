@@ -71,6 +71,9 @@
   "selection_limit": {
     "message": "긴 선택 영역을 번역하기 전에 확인(글자 수)"
   },
+  "interface_theme": {
+    "message": "인터페이스 테마"
+  },
   "interface_language": {
     "message": "인터페이스 언어"
   },

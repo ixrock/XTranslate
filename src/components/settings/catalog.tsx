@@ -183,7 +183,7 @@ export const catalog: Record<SettingGroup, Setting[]> = {
       <button id={id} onClick={() => exportSettingsDialogState.set(true)}>{getMessage("history_icon_tooltip_imp_exp")}</button> },
   ],
   interface: [
-    { id: "displayMode", label: "settings_title_appearance", keywords: ["use_dark_theme", "theme_dark", "theme_light", "theme_system"], control: id =>
+    { id: "displayMode", label: "interface_theme", keywords: ["settings_title_appearance", "use_dark_theme", "theme_dark", "theme_light", "theme_system"], control: id =>
       <select id={id} value={getDisplayMode(settingsStore.data.displayMode)} onChange={e => settingsStore.data.displayMode = getDisplayMode(e.target.value)}>
         <option value="auto">{getMessage("theme_system")}</option><option value="day">{getMessage("theme_light")}</option><option value="night">{getMessage("theme_dark")}</option></select> },
     { id: "locale", label: "interface_language", control: id => <select id={id} value={getLocale()} onChange={e => void setLocale(e.target.value as Locale)}>

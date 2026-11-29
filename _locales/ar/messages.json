@@ -71,6 +71,9 @@
   "selection_limit": {
     "message": "طلب التأكيد قبل ترجمة النصوص الطويلة (عدد الأحرف)"
   },
+  "interface_theme": {
+    "message": "سمة الواجهة"
+  },
   "interface_language": {
     "message": "لغة الواجهة"
   },

@@ -71,6 +71,9 @@
   "selection_limit": {
     "message": "Uzun seçimleri çevirmeden önce sor (karakter)"
   },
+  "interface_theme": {
+    "message": "Arayüz teması"
+  },
   "interface_language": {
     "message": "Arayüz dili"
   },

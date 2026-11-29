@@ -71,6 +71,9 @@
   "selection_limit": {
     "message": "Pedir confirmación para selecciones largas (caracteres)"
   },
+  "interface_theme": {
+    "message": "Tema de la interfaz"
+  },
   "interface_language": {
     "message": "Idioma de la interfaz"
   },
