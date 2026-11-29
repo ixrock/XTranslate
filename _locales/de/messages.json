@@ -12,7 +12,7 @@
     "message": "Sprachpaar entfernen"
   },
   "always_local_files": {
-    "message": "Lokale Dateien immer übersetzen"
+    "message": "Lokale Dateien immer auf { $lang } übersetzen"
   },
   "more_actions": {
     "message": "Weitere Aktionen"
@@ -138,7 +138,7 @@
     "message": "Übersetzungen im Verlauf speichern"
   },
   "always_this_site": {
-    "message": "Diese Website immer übersetzen"
+    "message": "Diese Website immer auf { $lang } übersetzen"
   },
   "empty_history": {
     "message": "Hier erscheinen deine Übersetzungen."

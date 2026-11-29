@@ -12,7 +12,7 @@
     "message": "Quitar par de idiomas"
   },
   "always_local_files": {
-    "message": "Traducir siempre los archivos locales"
+    "message": "Traducir siempre los archivos locales al { $lang }"
   },
   "more_actions": {
     "message": "Más acciones"
@@ -138,7 +138,7 @@
     "message": "Guardar traducciones en el historial"
   },
   "always_this_site": {
-    "message": "Traducir siempre este sitio"
+    "message": "Traducir siempre este sitio al { $lang }"
   },
   "empty_history": {
     "message": "Aquí aparecerán tus traducciones."

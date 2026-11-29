@@ -12,7 +12,7 @@
     "message": "Retirer la paire"
   },
   "always_local_files": {
-    "message": "Toujours traduire les fichiers locaux"
+    "message": "Toujours traduire les fichiers locaux en { $lang }"
   },
   "more_actions": {
     "message": "Autres actions"
@@ -138,7 +138,7 @@
     "message": "Conserver les traductions dans l’historique"
   },
   "always_this_site": {
-    "message": "Toujours traduire ce site"
+    "message": "Toujours traduire ce site en { $lang }"
   },
   "empty_history": {
     "message": "Vos traductions apparaîtront ici."

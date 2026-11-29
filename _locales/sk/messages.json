@@ -12,7 +12,7 @@
     "message": "Odstrániť jazykový pár"
   },
   "always_local_files": {
-    "message": "Vždy prekladať lokálne súbory"
+    "message": "Vždy prekladať lokálne súbory (cieľový jazyk: { $lang })"
   },
   "more_actions": {
     "message": "Ďalšie akcie"
@@ -138,7 +138,7 @@
     "message": "Ukladať preklady do histórie"
   },
   "always_this_site": {
-    "message": "Vždy prekladať túto lokalitu"
+    "message": "Vždy prekladať túto lokalitu (cieľový jazyk: { $lang })"
   },
   "empty_history": {
     "message": "Tu sa zobrazia vaše preklady."

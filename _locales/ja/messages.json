@@ -12,7 +12,7 @@
     "message": "言語ペアを削除"
   },
   "always_local_files": {
-    "message": "ローカルファイルを常に翻訳"
+    "message": "ローカルファイルを常に{ $lang }に翻訳"
   },
   "more_actions": {
     "message": "その他の操作"
@@ -138,7 +138,7 @@
     "message": "翻訳を履歴に保存"
   },
   "always_this_site": {
-    "message": "このサイトを常に翻訳"
+    "message": "このサイトを常に{ $lang }に翻訳"
   },
   "empty_history": {
     "message": "翻訳履歴がここに表示されます。"

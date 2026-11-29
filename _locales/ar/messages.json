@@ -12,7 +12,7 @@
     "message": "إزالة زوج اللغات"
   },
   "always_local_files": {
-    "message": "ترجمة الملفات المحلية دائمًا"
+    "message": "ترجمة الملفات المحلية دائمًا إلى { $lang }"
   },
   "more_actions": {
     "message": "إجراءات أخرى"
@@ -138,7 +138,7 @@
     "message": "حفظ الترجمات في السجل"
   },
   "always_this_site": {
-    "message": "ترجمة هذا الموقع دائمًا"
+    "message": "ترجمة هذا الموقع دائمًا إلى { $lang }"
   },
   "empty_history": {
     "message": "ستظهر ترجماتك هنا."

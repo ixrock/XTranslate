@@ -12,7 +12,7 @@
     "message": "移除語言組合"
   },
   "always_local_files": {
-    "message": "一律翻譯本機檔案"
+    "message": "一律將本機檔案翻譯成{ $lang }"
   },
   "more_actions": {
     "message": "更多操作"
@@ -138,7 +138,7 @@
     "message": "將翻譯儲存至歷史記錄"
   },
   "always_this_site": {
-    "message": "一律翻譯這個網站"
+    "message": "一律將這個網站翻譯成{ $lang }"
   },
   "empty_history": {
     "message": "你的翻譯會顯示在這裡。"

@@ -12,7 +12,7 @@
     "message": "Remove language pair"
   },
   "always_local_files": {
-    "message": "Always translate local files"
+    "message": "Always translate local files into { $lang }"
   },
   "more_actions": {
     "message": "More actions"
@@ -147,7 +147,7 @@
     "message": "Save translations to history"
   },
   "always_this_site": {
-    "message": "Always translate this site"
+    "message": "Always translate this site into { $lang }"
   },
   "empty_history": {
     "message": "Your translations will appear here."

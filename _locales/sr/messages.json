@@ -12,7 +12,7 @@
     "message": "Ukloni jezički par"
   },
   "always_local_files": {
-    "message": "Uvek prevodi lokalne datoteke"
+    "message": "Uvek prevodi lokalne datoteke na { $lang }"
   },
   "more_actions": {
     "message": "Još radnji"
@@ -138,7 +138,7 @@
     "message": "Čuvaj prevode u istoriji"
   },
   "always_this_site": {
-    "message": "Uvek prevodi ovaj sajt"
+    "message": "Uvek prevodi ovaj sajt na { $lang }"
   },
   "empty_history": {
     "message": "Ovde će se pojaviti vaši prevodi."

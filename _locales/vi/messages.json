@@ -12,7 +12,7 @@
     "message": "Xóa cặp ngôn ngữ"
   },
   "always_local_files": {
-    "message": "Luôn dịch tệp cục bộ"
+    "message": "Luôn dịch tệp cục bộ sang { $lang }"
   },
   "more_actions": {
     "message": "Thao tác khác"
@@ -138,7 +138,7 @@
     "message": "Lưu bản dịch vào lịch sử"
   },
   "always_this_site": {
-    "message": "Luôn dịch trang web này"
+    "message": "Luôn dịch trang web này sang { $lang }"
   },
   "empty_history": {
     "message": "Các bản dịch của bạn sẽ xuất hiện ở đây."

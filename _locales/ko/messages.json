@@ -12,7 +12,7 @@
     "message": "언어 쌍 삭제"
   },
   "always_local_files": {
-    "message": "로컬 파일 항상 번역"
+    "message": "로컬 파일 항상 번역 (대상 언어: { $lang })"
   },
   "more_actions": {
     "message": "추가 작업"
@@ -138,7 +138,7 @@
     "message": "번역을 기록에 저장"
   },
   "always_this_site": {
-    "message": "이 사이트 항상 번역"
+    "message": "이 사이트 항상 번역 (대상 언어: { $lang })"
   },
   "empty_history": {
     "message": "번역 기록이 여기에 표시됩니다."

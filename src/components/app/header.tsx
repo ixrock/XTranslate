@@ -2,7 +2,8 @@ import "./header.scss";
 import React from "react";
 import { observer } from "mobx-react";
 import { getUrlParams, navigate } from "@/navigation";
-import { getMessage } from "@/i18n";
+import { getLanguageName, getMessage } from "@/i18n";
+import { getTranslator } from "@/providers";
 import { userStore } from "@/pro";
 import { activeTabStorage } from "@/background/tabs.bgc";
 import { translateActivePageAction } from "@/background/translate-page.bgc";
@@ -43,10 +44,15 @@ export const SiteTranslation = observer(() => {
   const tab = activeTabStorage.get();
   const site = URL.parse(tab.url);
   if (!site || !["https:", "http:", "file:"].includes(site.protocol)) return null;
-  const origin = site.origin;
-  const active = pageTranslationStorage.get().alwaysTranslatePages.includes(origin);
+  const { alwaysTranslatePages, langTo, provider } = pageTranslationStorage.get();
+  const active = alwaysTranslatePages.includes(site.origin);
+  const lang = getLanguageName(langTo, getTranslator(provider)?.langTo[langTo]);
   return <button className="site-action" aria-pressed={active} onClick={async () => {
     await translateActivePageAction({ action: "toggle" });
     window.close();
-  }}><Icon small material="language"/><span>{getMessage(site.protocol === "file:" ? "always_local_files" : "always_this_site")}</span><span className="site-domain">{site.hostname}</span></button>;
+  }}>
+    <Icon small material="language"/>
+    <span>{getMessage(site.protocol === "file:" ? "always_local_files" : "always_this_site", { lang: <bdi>{lang}</bdi> })}</span>
+    <bdi className="site-domain">{site.hostname}</bdi>
+  </button>;
 });

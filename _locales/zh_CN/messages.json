@@ -12,7 +12,7 @@
     "message": "移除语言对"
   },
   "always_local_files": {
-    "message": "始终翻译本地文件"
+    "message": "始终将本地文件翻译为{ $lang }"
   },
   "more_actions": {
     "message": "更多操作"
@@ -138,7 +138,7 @@
     "message": "将翻译保存到历史记录"
   },
   "always_this_site": {
-    "message": "始终翻译此网站"
+    "message": "始终将此网站翻译为{ $lang }"
   },
   "empty_history": {
     "message": "你的翻译将显示在这里。"

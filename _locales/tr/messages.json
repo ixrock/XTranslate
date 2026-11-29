@@ -12,7 +12,7 @@
     "message": "Dil çiftini kaldır"
   },
   "always_local_files": {
-    "message": "Yerel dosyaları her zaman çevir"
+    "message": "Yerel dosyaları her zaman { $lang } diline çevir"
   },
   "more_actions": {
     "message": "Diğer işlemler"
@@ -138,7 +138,7 @@
     "message": "Çevirileri geçmişe kaydet"
   },
   "always_this_site": {
-    "message": "Bu siteyi her zaman çevir"
+    "message": "Bu siteyi her zaman { $lang } diline çevir"
   },
   "empty_history": {
     "message": "Çevirileriniz burada görünecek."

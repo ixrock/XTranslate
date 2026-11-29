@@ -12,7 +12,7 @@
     "message": "Hapus pasangan bahasa"
   },
   "always_local_files": {
-    "message": "Selalu terjemahkan berkas lokal"
+    "message": "Selalu terjemahkan berkas lokal ke { $lang }"
   },
   "more_actions": {
     "message": "Tindakan lainnya"
@@ -138,7 +138,7 @@
     "message": "Simpan terjemahan dalam riwayat"
   },
   "always_this_site": {
-    "message": "Selalu terjemahkan situs ini"
+    "message": "Selalu terjemahkan situs ini ke { $lang }"
   },
   "empty_history": {
     "message": "Terjemahan Anda akan muncul di sini."
