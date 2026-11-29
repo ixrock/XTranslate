@@ -106,6 +106,14 @@ const VoiceDemo = observer(({ provider }: { provider: ProviderCodeName }) => {
 
 export const pageTranslationDefaults = [language("target", true), provider(true)];
 
+function extensionShortcut(): Setting[] {
+  const commands = chrome.commands;
+  if (!commands || !("openShortcutSettings" in commands) || typeof commands.openShortcutSettings !== "function") return [];
+  const open = commands.openShortcutSettings;
+  return [{ id: "openExtension", label: "quick_access_configure_link", control: id =>
+    <button id={id} onClick={() => open()}>{getMessage("keyboard_shortcuts")}</button> }];
+}
+
 export const catalog: Record<SettingGroup, Setting[]> = {
   translate: [
     language("source"), language("target"), provider(), language("reverse"), favoriteLanguages("source"), favoriteLanguages("target"),
@@ -172,8 +180,7 @@ export const catalog: Record<SettingGroup, Setting[]> = {
       <input id={id} type="checkbox" checked={fullPageTranslateHotkey.get().enabled} onChange={e => fullPageTranslateHotkey.merge({ enabled: e.target.checked })}/> },
     { id: "fullPageHotkey", label: "settings_title_full_page_translation", context: "keyboard_shortcuts", control: id =>
       shortcut(id, fullPageTranslateHotkey.get().hotkey, hotkey => fullPageTranslateHotkey.merge({ hotkey })) },
-    { id: "openExtension", label: "quick_access_configure_link", control: id =>
-      <button id={id} onClick={() => void chrome.tabs.create({ url: "chrome://extensions/shortcuts" })}>{getMessage("keyboard_shortcuts")}</button> },
+    ...extensionShortcut(),
     { id: "findShortcut", label: "quick_search", control: () => <kbd>{navigator.platform.includes("Mac") ? "⌘ K" : "Ctrl K"}</kbd> },
   ],
   history: [
