@@ -1,4 +1,10 @@
 {
+  "theme_custom": {
+    "message": "Custom"
+  },
+  "remove_entry": {
+    "message": "Remove entry"
+  },
   "app_version": {
     "message": "Version"
   },

@@ -1,4 +1,10 @@
 {
+  "theme_custom": {
+    "message": "Своя"
+  },
+  "remove_entry": {
+    "message": "Удалить запись"
+  },
   "app_version": {
     "message": "Версия"
   },

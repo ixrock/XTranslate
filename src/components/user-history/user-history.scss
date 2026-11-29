@@ -1,128 +1,21 @@
-@use "../mixins" as *;
-
 .UserHistory {
-  .toolbar-icons {
-    display: flex;
-    gap: 1px;
-  }
-
-  .settings-content {
-    margin: var(--theme-spacing) 0;
-  }
-
-  .loading {
-    padding: var(--theme-spacing);
-    text-align: center;
-  }
-
-  .load-more {
-    margin-top: var(--theme-spacing);
-  }
-
-  .history {
-    position: relative;
-    list-style: none;
-    min-height: 50px;
-
-    &:empty {
-      display: none;
-    }
-
-    .rtl {
-      direction: rtl;
-      text-align: right;
-    }
-
-    .history-date {
-      display: flex;
-      align-items: center;
-      margin: var(--theme-spacing) 0;
-
-      &:after, &:before {
-        content: '';
-        flex: 1;
-        height: 1px;
-        background: var(--theme-border-color);
-      }
-
-      &:before {
-        margin-right: var(--theme-spacing);
-      }
-
-      &:after {
-        margin-left: var(--theme-spacing);
-      }
-    }
-
-    .history-items {
-      border: 1px solid transparent;
-      border-radius: var(--theme-border-radius);
-      white-space: pre-line;
-      padding: calc(var(--theme-spacing) / 3);
-
-      &:not(:last-child) {
-        margin-top: -1px;
-      }
-
-      &.isOpened {
-        border-color: var(--theme-color-text);
-      }
-
-      &:hover, &:focus {
-        cursor: pointer;
-        color: var(--theme-color-contrast);
-        border-color: currentColor;
-
-        * {
-          color: inherit;
-        }
-      }
-
-      .history-item {
-        padding: var(--theme-spacing-half);
-
-        a {
-          @include pseudo-link;
-        }
-
-        &.showDetails {
-          padding: var(--theme-spacing);
-          border-top: 1px dotted; // adds line between results from different translators
-
-          &:first-child {
-            border-top: none;
-          }
-        }
-
-        &.showDetails, &:hover {
-          .icons {
-            visibility: visible;
-          }
-        }
-
-        .translation-service-info {
-          opacity: .7;
-        }
-      }
-
-      .searchMatchedResult {
-        color: var(--theme-color-contrast);
-        font-weight: 500; // semi-bold
-      }
-
-      .transcription {
-        color: silver;
-        font-style: italic;
-      }
-
-      .icons {
-        visibility: hidden;
-        opacity: .5;
-
-        &:hover {
-          opacity: 1;
-        }
-      }
-    }
-  }
+  gap: 12px;
+  .history-bar, .history-tabs, .history-tools, .history-summary { display: flex; align-items: center; gap: 8px; }
+  .history-bar > :first-child { flex: 1; }
+  .history-bar button, .history-tools button, .empty-history button, .history-tools select { padding: 7px; border-radius: 6px; color: var(--theme-color-primary); background: var(--surface-soft); }
+  .history-tabs button { font-size: 13px; padding: 5px 12px; color: var(--theme-color-text2); }
+  .history-tabs [aria-pressed=true] { background: var(--surface-result); color: var(--theme-color-primary); font-weight: 650; }
+  .history-date { margin: 16px 0 4px; color: var(--theme-color-text2); font-size: 12px; }
+  .history-group { border-bottom: 1px solid var(--theme-border-color); }
+  .history-summary { min-width: 0; width: 100%; background: none; color: inherit; text-align: start; padding: 10px 2px; }
+  .history-summary > span { flex: 1; min-width: 0; }
+  .history-summary > span > * { display: block; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+  .history-summary strong { font-weight: 600; }
+  .history-summary small { font-size: 11px; color: var(--theme-color-text2); text-transform: capitalize; }
+  .history-item { background: var(--surface-soft); padding: 10px; border-radius: 8px; margin-bottom: 4px; overflow-wrap: anywhere; }
+  .main-info { flex-wrap: wrap; }
+  .translation-service-info, .transcription { font-size: 12px; color: var(--theme-color-text2); }
+  .rtl { direction: rtl; }
+  .empty-history { text-align: center; padding: 26px 14px; color: var(--theme-color-text2); p { margin: .5em 0; } }
+  mark { background: var(--surface-result); color: var(--theme-color-primary); font-weight: 650; }
 }

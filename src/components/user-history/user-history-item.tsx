@@ -1,5 +1,6 @@
 import React from "react";
 import { observer } from "mobx-react";
+import { getMessage } from "@/i18n";
 import startCase from "lodash/startCase";
 import { cssNames, prevDefault } from "@/utils";
 import { getTranslator, isRTL, Translator } from "@/providers";
@@ -13,7 +14,7 @@ import { saveToFavoritesAction } from "@/background/history.bgc";
 export interface UserHistoryItemProps {
   item: IHistoryItem;
   showDetails: boolean;
-  highlightSearch(text: string): string;
+  highlightSearch(text: string): React.ReactNode;
 }
 
 export const UserHistoryItem = observer(({ item, showDetails, highlightSearch }: UserHistoryItemProps) => {
@@ -51,7 +52,7 @@ export const UserHistoryItem = observer(({ item, showDetails, highlightSearch }:
         <div className="text box grow flex gaps align-center">
           {showDetails && (
             <Icon
-              className="icons tts"
+              className="icons tts" aria-label={getMessage("tts_button")}
               material={materialIcons.ttsPlay}
               onClick={prevDefault(() => translator.speak(text, langFrom))}
             />
@@ -60,8 +61,7 @@ export const UserHistoryItem = observer(({ item, showDetails, highlightSearch }:
             <a
               href={sourceTextUrl}
               onClick={prevDefault(() => navigate(sourceTextUrl))}
-              dangerouslySetInnerHTML={{ __html: highlightSearch(text) }}
-            />
+            >{highlightSearch(text)}</a>
           </div>
           {transcription ? <span className="transcription">({transcription})</span> : null}
         </div>
@@ -69,17 +69,16 @@ export const UserHistoryItem = observer(({ item, showDetails, highlightSearch }:
           <a
             href={reverseTranslationUrl}
             onClick={prevDefault(() => navigate(reverseTranslationUrl))}
-            dangerouslySetInnerHTML={{ __html: highlightSearch(translation) }}
-          />
+          >{highlightSearch(translation)}</a>
         </div>
         <Icon
-          className="icons favorites"
+          className="icons favorites" aria-label={getMessage(favorite ? "history_unmark_as_favorite" : "history_mark_as_favorite")}
           material={favorite ? materialIcons.favorite : materialIcons.unfavorite}
           onClick={toggleFavorite}
         />
         <Icon
           material="remove_circle_outline"
-          className="icons remove-icon"
+          className="icons remove-icon" aria-label={getMessage("remove_entry")}
           onClick={clearItem}
         />
       </div>

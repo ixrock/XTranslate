@@ -31,7 +31,7 @@ export function getHistoryItemId(item: ITranslationResult | IHistoryItem): strin
   if (isHistoryItem(item)) {
     return generateId(item.text, item.from, item.to);
   } else {
-    return generateId(item.originalText, item.langDetected, item.langTo);
+    return generateId(item.originalText, item.langDetected || item.langFrom, item.langTo);
   }
 }
 
@@ -40,7 +40,7 @@ export function generateId(originalText: string, from: string, to: string): IHis
 }
 
 export function importHistory(data: IHistoryItem | IHistoryStorageItem) {
-  const storageItem = isStorageItem(data) ? data : toStorageItem(data);
+  const storageItem = isHistoryItem(data) ? toStorageItem(data) : data;
 
   const item = isHistoryItem(data) ? data : toHistoryItem(storageItem);
   const { translations } = historyStorage.get();

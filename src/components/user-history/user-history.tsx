@@ -3,25 +3,20 @@ import "./user-history.scss";
 import React from "react";
 import groupBy from "lodash/groupBy";
 import orderBy from "lodash/orderBy";
-import { action, computed, makeObservable, observable, reaction, runInAction } from "mobx";
+import { action, computed, makeObservable, observable, runInAction } from "mobx";
 import { observer } from "mobx-react";
-import { bindGlobalHotkey, cssNames, disposer, fuzzyMatch, isHotkeyPressed, SimpleHotkey } from "@/utils";
-import { getUrlParams, type NavigationParams } from "@/navigation";
+import { fuzzyMatch } from "@/utils";
+import { getUrlParams, navigate, type NavigationParams } from "@/navigation";
 import { ProviderCodeName } from "@/providers";
-import { Checkbox } from "../checkbox";
-import { Menu, MenuItem } from "../menu";
-import { FileInput, ImportingFile, NumberInput, SearchInput } from "../input";
-import { Option, Select } from "../select";
+import { FileInput, ImportingFile, SearchInput } from "../input";
 import { Button } from "../button";
 import { settingsStore } from "../settings/settings.storage";
 import { pageManager } from "../app/page-manager";
 import { exportHistory, HistoryRecord, historyStorage, IHistoryItem, IHistoryItemId, IHistoryStorageItem, importHistory, ProviderHistoryRecord, toHistoryItem } from "./history.storage";
 import { Icon } from "../icon";
-import { Tab } from "../tabs";
 import { Spinner } from "../spinner";
 import { Notifications } from "../notifications";
-import { getMessage } from "@/i18n";
-import { isMac, materialIcons } from "@/config";
+import { getIntlLocale, getMessage } from "@/i18n";
 import { favoritesStorage } from "./favorites.storage";
 import { UserHistoryItem } from "./user-history-item";
 
@@ -35,8 +30,6 @@ enum HistoryTimeFrame {
 
 @observer
 export class UserHistory extends React.Component {
-  private dispose = disposer();
-  public searchInput?: SearchInput;
   public importHistoryInput?: FileInput<string>;
 
   constructor(props: object) {
@@ -46,9 +39,7 @@ export class UserHistory extends React.Component {
 
   @observable page = 1;
   @observable searchText = "";
-  @observable searchResults = observable.set<IHistoryItemId>();
   @observable detailsVisible = observable.set<IHistoryItemId>();
-  @observable showSearch = false;
   @observable showSettings = getUrlParams<NavigationParams & { tools?: string }>().tools === "clear";
   @observable showOnlyFavorites = getUrlParams<NavigationParams & { filter?: string }>().filter === "saved";
   @observable showImportExport = getUrlParams<NavigationParams & { tools?: string }>().tools === "files";
@@ -56,50 +47,8 @@ export class UserHistory extends React.Component {
   @observable isLoaded = false;
 
   async componentDidMount() {
-    await this.preloadStores();
-
-    this.dispose.push(
-      this.bindSearchResults(),
-      this.bindGlobalHotkey(),
-    );
-  }
-
-  @action
-  private async preloadStores() {
-    await Promise.all([
-      historyStorage.load(),
-      favoritesStorage.load(),
-    ]);
-
+    await Promise.all([historyStorage.load(), favoritesStorage.load()]);
     this.isLoaded = true;
-  }
-
-  private bindSearchResults() {
-    return reaction(() => this.searchText, async (searchText) => {
-      if (!searchText) {
-        this.searchResults.clear();
-      } else {
-        console.info(`[USER-HISTORY]: searching.. ${searchText}`)
-        const searchResults: IHistoryItemId[] = await this.search(searchText);
-        this.searchResults.replace(searchResults);
-      }
-    }, {
-      name: "history-search",
-      delay: 500,
-    });
-  };
-
-  private bindGlobalHotkey() {
-    const hotkey = SearchInput.defaultProps.globalHotkey as SimpleHotkey; // default hotkey from <SearchInput>
-
-    return bindGlobalHotkey(hotkey, action(() => {
-      this.showSearch = true;
-      this.searchInput?.input?.focus();
-    }));
-  }
-
-  componentWillUnmount() {
-    this.dispose();
   }
 
   @computed get pageSize() {
@@ -135,8 +84,9 @@ export class UserHistory extends React.Component {
       .filter(translation => Object.values(translation).length > 0);
 
     // handle search-results for render() & exporting data flow
-    if (this.searchText) {
-      items = Array.from(this.searchResults).map(id => this.items[id]);
+    if (this.searchText.trim()) {
+      items = items.filter(group => Object.values(group).some(item =>
+        fuzzyMatch(item.text, this.searchText) || fuzzyMatch(item.translation, this.searchText)));
     }
 
     return orderBy(
@@ -166,45 +116,16 @@ export class UserHistory extends React.Component {
   }
 
   @computed get hasMore(): boolean {
-    if (this.searchText && !this.searchResults.size) {
-      return; // searching just started or results are empty, nothing to show more..
-    }
+
     return this.itemsListSorted.length > this.pageSize;
   }
 
-  private normalizeSearchValue(text: string) {
-    return String(text).toLowerCase().trim();
-  }
-
-  async search(searchText: string): Promise<IHistoryItemId[]> {
-    searchText = this.normalizeSearchValue(searchText);
-
-    const searchResults = Object
-      .entries(this.items)
-      .filter(([itemId, translations]) => {
-        return Object.values(translations).some(({ text, translation }: IHistoryItem) => {
-          const searchFields = [text, translation].map(this.normalizeSearchValue);
-          return searchFields.some(data => fuzzyMatch(data, searchText));
-        });
-      });
-
-    return searchResults.map(([itemId]) => itemId);
-  }
-
-  private highlightSearch = (text: string): string => {
-    if (!this.searchText) {
-      return text;
-    }
-
-    const match = fuzzyMatch(text, this.searchText, {
-      strict: false,
-      wordReplacer(value) {
-        return `<span class="searchMatchedResult">${value}</span>`;
-      }
-    });
-
-    return match ? match.output : text;
-  }
+  private highlightSearch = (value: string): React.ReactNode => {
+    const match = this.searchText && fuzzyMatch(value, this.searchText);
+    if (!match) return value;
+    const pattern = new RegExp("(" + match.matchedWords.join("|") + ")", "giu");
+    return value.split(pattern).map((part, i) => i % 2 ? <mark key={i}>{part}</mark> : part);
+  };
 
   exportHistory(format: "json" | "csv") {
     const itemsFlat = this.itemsListSorted.map(results => Object.values(results)).flat();
@@ -267,16 +188,21 @@ export class UserHistory extends React.Component {
       return <Spinner center/>;
     }
 
+    if (!this.itemsListSorted.length) return <div className="empty-history">
+      <Icon material={this.showOnlyFavorites ? "bookmark_border" : "history"}/>
+      <p>{getMessage(this.searchText ? "no_results" : this.showOnlyFavorites ? "empty_saved" : "empty_history")}</p>
+      {!this.searchText && !this.showOnlyFavorites && !settingsStore.data.historyEnabled && <button onClick={() => void navigate({ page: "settings", section: "history", setting: "historyEnabled" })}>{getMessage("keep_history")}</button>}
+    </div>;
     return (
       <div className="history">
         {Array.from(this.itemsGroupedByDay).map(([dayTime, translations]) => {
           return (
             <React.Fragment key={dayTime}>
               <div className="history-date">
-                {new Date(dayTime).toDateString()}
+                {new Date(dayTime).toLocaleDateString(getIntlLocale(), { day: 'numeric', month: 'long', year: 'numeric' })}
               </div>
               {translations.map((translation: ProviderHistoryRecord<IHistoryItem>) => {
-                const historyItems = Object.values(translation);
+                const historyItems = orderBy(Object.values(translation), 'date', 'desc');
                 if (!historyItems.length) {
                   return; // might be empty group after manual items remove
                 }
@@ -285,18 +211,17 @@ export class UserHistory extends React.Component {
                 const toggleGroup = () => this.toggleDetails(groupId);
 
                 return (
-                  <div
-                    key={groupId}
-                    className={`history-items ${cssNames({ isOpened })}`}
-                    tabIndex={0} // make focusable
-                    onClick={toggleGroup}
-                    onKeyDown={(evt) => isHotkeyPressed({ key: "Enter" }, evt) && toggleGroup()}
-                  >
-                    {historyItems.map(item => (
+                  <div className="history-group" key={groupId}>
+                    <button className="history-summary" aria-expanded={isOpened} onClick={toggleGroup}>
+                      <span><span dir="auto">{this.highlightSearch(historyItems[0].text)}</span><strong dir="auto">{this.highlightSearch(historyItems[0].translation)}</strong></span>
+                      <small>{historyItems.map(item => item.vendor === "xtranslate_pro" ? "Pro" : item.vendor).join(" · ")}</small>
+                      <Icon small material={isOpened ? "expand_less" : "expand_more"}/>
+                    </button>
+                    {isOpened && historyItems.map(item => (
                       <UserHistoryItem
                         key={item.vendor}
                         item={item}
-                        showDetails={this.detailsVisible.has(item.id)}
+                        showDetails
                         highlightSearch={this.highlightSearch}
                       />
                     ))}
@@ -329,121 +254,31 @@ export class UserHistory extends React.Component {
     Notifications.ok(getMessage("history_import_success", { itemsCount: items.length }));
   }
 
-  @action
-  onClearSearch = (evt: React.KeyboardEvent) => {
-    if (this.searchText) return;
-    this.toggleSearch();
-  };
-
-  @action
-  toggleSearch = () => {
-    this.showSearch = !this.showSearch;
-  };
-
   renderHeader() {
-    var { clearTimeFrame, showSettings, showSearch, showImportExport, showOnlyFavorites, clearItemsByTimeFrame } = this;
-    var { historyEnabled, historySaveWordsOnly, historyPageSize } = settingsStore.data;
-    return (
-      <>
-        <div className="settings flex gaps justify-center">
-          <Checkbox
-            label={getMessage("history_enabled_flag")}
-            checked={historyEnabled}
-            onChange={v => settingsStore.data.historyEnabled = v}
-          />
-          <div className="toolbar-icons">
-            <Icon
-              material="search"
-              active={showSearch}
-              tooltip={`${getMessage("history_icon_tooltip_search")} (${isMac() ? "Cmd" : "Ctrl"}+F)`}
-              onClick={this.toggleSearch}
-            />
-            <Icon
-              className="favorites"
-              material={showOnlyFavorites ? materialIcons.favorite : materialIcons.unfavorite}
-              active={showOnlyFavorites}
-              tooltip={getMessage("history_show_favorites_only")}
-              onClick={() => this.showOnlyFavorites = !showOnlyFavorites}
-            />
-            <Icon
-              id="import_export_menu_icon_trigger"
-              material="import_export"
-              active={showImportExport}
-              tooltip={!showImportExport ? getMessage("history_icon_tooltip_imp_exp") : undefined}
-              onClick={action(() => this.showImportExport = !showImportExport)}
-            />
-            <Menu
-              anchorId="import_export_menu_icon_trigger"
-              onClose={action(() => this.showImportExport = false)}
-            >
-              <MenuItem onClick={() => this.importHistoryInput.selectFiles()}>
-                {getMessage("history_import_entries", { format: "JSON" })}
-              </MenuItem>
-              <MenuItem spacer/>
-              <MenuItem onClick={() => this.exportHistory("json")}>
-                {getMessage("history_export_entries", { format: "JSON" })}
-              </MenuItem>
-              <MenuItem onClick={() => this.exportHistory("csv")}>
-                {getMessage("history_export_entries", { format: "CSV" })}
-              </MenuItem>
-            </Menu>
-            <Icon
-              material="settings"
-              active={showSettings}
-              tooltip={!showSettings ? getMessage("history_icon_tooltip_settings") : undefined}
-              onClick={() => this.showSettings = !showSettings}
-            />
-          </div>
-        </div>
-        <div className="settings-content flex column gaps">
-          {showSearch && (
-            <SearchInput
-              autoFocus
-              placeholder={getMessage("history_search_input_placeholder")}
-              value={this.searchText}
-              onChange={v => this.searchText = v}
-              onClear={this.onClearSearch}
-              ref={ref => {
-                this.searchInput = ref;
-              }}
-            />
-          )}
-          {showSettings && (
-            <div className="flex column gaps">
-              <div className="flex gaps align-center">
-                <Select className="box grow" value={clearTimeFrame} onChange={v => this.clearTimeFrame = v}>
-                  <Option value={HistoryTimeFrame.HOUR} label={getMessage("history_clear_period_hour")}/>
-                  <Option value={HistoryTimeFrame.DAY} label={getMessage("history_clear_period_day")}/>
-                  <Option value={HistoryTimeFrame.MONTH} label={getMessage("history_clear_period_month")}/>
-                  <Option value={HistoryTimeFrame.YEAR} label={getMessage("history_clear_period_year")}/>
-                  <Option value={HistoryTimeFrame.ALL} label={getMessage("history_clear_period_all")}/>
-                </Select>
-                <Button
-                  accent label={getMessage("history_button_clear")}
-                  onClick={clearItemsByTimeFrame}
-                />
-              </div>
-              <div className="box flex gaps align-center">
-                <Checkbox
-                  className="dictionary-only box grow"
-                  label={getMessage("history_settings_save_words_only")}
-                  checked={historySaveWordsOnly}
-                  onChange={v => settingsStore.data.historySaveWordsOnly = v}
-                />
-                <div className="page-size flex gaps align-center">
-                  <span className="box grow">{getMessage("history_page_size")}</span>
-                  <NumberInput
-                    step={10} min={10} max={100000}
-                    value={historyPageSize}
-                    onChange={v => settingsStore.data.historyPageSize = v}
-                  />
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-      </>
-    )
+    return <>
+      <div className="history-bar">
+        <SearchInput autoFocus showSearchIcon aria-label={getMessage("history_search_input_placeholder")}
+          placeholder={getMessage("history_search_input_placeholder")} value={this.searchText}
+          onChange={value => { this.searchText = value; this.page = 1; }}/>
+        <button aria-label={getMessage("history_data")} title={getMessage("history_data")} onClick={() => void navigate({ page: "settings", section: "history" })}><Icon small material="tune"/></button>
+      </div>
+      <div className="history-tabs">{[false, true].map(saved => <button key={String(saved)} aria-pressed={this.showOnlyFavorites === saved}
+        onClick={() => { this.showOnlyFavorites = saved; this.page = 1; }}>
+        {getMessage(saved ? "saved_items" : "history_clear_period_all")}
+      </button>)}</div>
+      {this.showImportExport && <div className="history-tools">
+        <button onClick={() => this.importHistoryInput.selectFiles()}>{getMessage("history_import_entries", { format: "JSON" })}</button>
+        {(["json", "csv"] as const).map(format => <button key={format} onClick={() => this.exportHistory(format)}>
+          {getMessage("history_export_entries", { format: format.toUpperCase() })}
+        </button>)}
+      </div>}
+      {this.showSettings && <div className="history-tools">
+        <select aria-label={getMessage("history_button_clear")} value={this.clearTimeFrame} onChange={e => this.clearTimeFrame = e.target.value as HistoryTimeFrame}>
+          {Object.values(HistoryTimeFrame).map(v => <option key={v} value={v}>{getMessage(`history_clear_period_${v}`)}</option>)}
+        </select>
+        <Button accent label={getMessage("history_button_clear")} onClick={this.clearItemsByTimeFrame}/>
+      </div>}
+    </>;
   }
 
   render() {
@@ -473,6 +308,5 @@ export class UserHistory extends React.Component {
 }
 
 pageManager.registerComponents("history", {
-  Tab: props => <Tab {...props} label={getMessage("tab_history")} icon="history"/>,
   Page: UserHistory,
 });
