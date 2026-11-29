@@ -11,7 +11,7 @@ import { getManifest } from "@/extension";
 import { Header, SiteTranslation } from "./header";
 import { DisplayModeSync } from './display-mode'
 import { Notifications } from "../notifications";
-import { getUrlParams } from "@/navigation";
+import { getUrlParams, type NavigationParams } from "@/navigation";
 import { pageManager } from "./page-manager";
 import { ExportSettingsDialog } from "./export-settings-dialog";
 import { AppRateDialog } from "./app-rate.dialog";
@@ -48,7 +48,7 @@ export class App extends React.Component {
   }
 
   render() {
-    const { page: pageId } = getUrlParams();
+    const { page: pageId, filter, tools } = getUrlParams<NavigationParams & { filter?: string; tools?: string }>();
     const { Page } = pageManager.getComponents(pageId);
     const direction = isRTL(getLocale()) ? "rtl" : "ltr";
 
@@ -58,7 +58,7 @@ export class App extends React.Component {
         <Header/>
         <div
           className="PageContent"
-          children={Page ? <Page/> : <p className="notFound">Page not found</p>}
+          children={Page ? <Page key={pageId === "history" ? [filter, tools].join("/") : pageId}/> : <p className="notFound">Page not found</p>}
         />
         {pageId === "translate" && <SiteTranslation/>}
         <Notifications/>

@@ -8,6 +8,7 @@ import { activeTabStorage } from "@/background/tabs.bgc";
 import { translateActivePageAction } from "@/background/translate-page.bgc";
 import { pageTranslationStorage } from "@/user-script/page-translator";
 import { isSystemPage } from "@/config";
+import { QuickSearch } from "./quick-search";
 import { Icon } from "../icon";
 import { useProLiteBannerNotification } from "./hooks/use-pro-lite-banner-notification";
 
@@ -18,6 +19,7 @@ export const Header = observer(() => {
     <div className="brand-bar">
       <div className="brand"><img src="assets/icons/48.png" alt="" width="28" height="28"/>XTranslate</div>
       {userStore.isProActive && <button className="pro-link" onClick={() => void navigate({ page: "settings", section: "account" })}>Pro</button>}
+      <QuickSearch/>
       <button className="header-icon" aria-label={getMessage("tab_settings")} title={getMessage("tab_settings")}
         aria-current={page === "settings" || page === "popup" ? "page" : undefined}
         onClick={() => void navigate({ page: "settings" })}><Icon material="tune"/></button>

@@ -6,6 +6,7 @@ import orderBy from "lodash/orderBy";
 import { action, computed, makeObservable, observable, reaction, runInAction } from "mobx";
 import { observer } from "mobx-react";
 import { bindGlobalHotkey, cssNames, disposer, fuzzyMatch, isHotkeyPressed, SimpleHotkey } from "@/utils";
+import { getUrlParams, type NavigationParams } from "@/navigation";
 import { ProviderCodeName } from "@/providers";
 import { Checkbox } from "../checkbox";
 import { Menu, MenuItem } from "../menu";
@@ -48,9 +49,9 @@ export class UserHistory extends React.Component {
   @observable searchResults = observable.set<IHistoryItemId>();
   @observable detailsVisible = observable.set<IHistoryItemId>();
   @observable showSearch = false;
-  @observable showSettings = false;
-  @observable showOnlyFavorites = false;
-  @observable showImportExport = false;
+  @observable showSettings = getUrlParams<NavigationParams & { tools?: string }>().tools === "clear";
+  @observable showOnlyFavorites = getUrlParams<NavigationParams & { filter?: string }>().filter === "saved";
+  @observable showImportExport = getUrlParams<NavigationParams & { tools?: string }>().tools === "files";
   @observable clearTimeFrame = HistoryTimeFrame.HOUR;
   @observable isLoaded = false;
 
