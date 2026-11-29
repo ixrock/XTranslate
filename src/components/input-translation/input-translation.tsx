@@ -25,6 +25,10 @@ import { SummaryExample } from "../popup/summary-example";
 const lastInputText = createStorage<string>("last_input_text");
 const compactSummaryLength = 280;
 
+function focusSourceText(input: HTMLTextAreaElement | null) {
+  input?.focus();
+}
+
 @observer
 export class InputTranslation extends React.Component {
   private stopRoute: IReactionDisposer;
@@ -315,7 +319,8 @@ export class InputTranslation extends React.Component {
         <div className="card-heading"><label htmlFor="source-text">{getMessage("original_text")}</label>
           <button className="quiet-icon" title={getMessage("open_in_window")} aria-label={getMessage("open_in_window")}
             onClick={() => void openTranslationWindow({ params: this.params, translation: this.translation, summary: this.summarized })}><Icon small material="open_in_new"/></button></div>
-        <textarea id="source-text" dir="auto" autoFocus rows={3} value={text} placeholder={getMessage("text_field_placeholder")}
+        <textarea id="source-text" dir="auto" ref={getUrlParams().page === "translate" ? focusSourceText : null}
+          rows={3} value={text} placeholder={getMessage("text_field_placeholder")}
           onChange={e => {
             this.update({ text: e.target.value });
             const text = e.target.value;
