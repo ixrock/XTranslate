@@ -1,4 +1,7 @@
 {
+  "subscription": {
+    "message": "サブスクリプション"
+  },
   "language_pairs": {
     "message": "言語ペア"
   },
@@ -681,7 +684,7 @@
     "message": "6つの音声から選べるAIベースの人間のようなテキスト読み上げ ({ $provider } 提供)"
   },
   "pro_version_ai_summarize_feature": {
-    "message": "あらゆるテキストを簡潔な要約に変換 (より速い学習と理解を促進)"
+    "message": "長い文章の要点を自分の言語で読めます。"
   },
   "pro_upgrade_button_label": {
     "message": "PROにアップグレード"

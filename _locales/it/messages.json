@@ -1,4 +1,7 @@
 {
+  "subscription": {
+    "message": "Abbonamento"
+  },
   "language_pairs": {
     "message": "Coppie di lingue"
   },
@@ -681,7 +684,7 @@
     "message": "Sintesi vocale simile all'umano basata su AI con 6 voci a scelta (alimentato da { $provider })"
   },
   "pro_version_ai_summarize_feature": {
-    "message": "Trasforma qualsiasi testo in un riassunto nitido (promuove un apprendimento e una comprensione più veloci)"
+    "message": "Leggi i punti principali di un testo lungo nella tua lingua."
   },
   "pro_upgrade_button_label": {
     "message": "Passa a PRO"

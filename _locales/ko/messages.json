@@ -1,4 +1,7 @@
 {
+  "subscription": {
+    "message": "구독"
+  },
   "language_pairs": {
     "message": "언어 쌍"
   },
@@ -681,7 +684,7 @@
     "message": "6가지 음성 선택이 가능한 AI 기반 인간 유사 텍스트 음성 변환 ({ $provider } 제공)"
   },
   "pro_version_ai_summarize_feature": {
-    "message": "모든 텍스트를 명확한 요약으로 변환 (더 빠른 학습 및 이해 촉진)"
+    "message": "긴 글의 핵심을 내 언어로 읽어 보세요."
   },
   "pro_upgrade_button_label": {
     "message": "PRO로 업그레이드"

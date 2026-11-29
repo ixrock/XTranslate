@@ -1,4 +1,7 @@
 {
+  "subscription": {
+    "message": "Subscrição"
+  },
   "language_pairs": {
     "message": "Pares de idiomas"
   },
@@ -681,7 +684,7 @@
     "message": "Texto para fala semelhante ao humano baseado em IA com 6 vozes à escolha (alimentado por { $provider })"
   },
   "pro_version_ai_summarize_feature": {
-    "message": "Transforme qualquer texto num resumo nítido (promove aprendizagem e compreensão mais rápidas)"
+    "message": "Leia os pontos principais de um texto longo no seu idioma."
   },
   "pro_upgrade_button_label": {
     "message": "Atualizar para PRO"

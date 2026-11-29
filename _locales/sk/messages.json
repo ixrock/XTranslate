@@ -1,4 +1,7 @@
 {
+  "subscription": {
+    "message": "Predplatné"
+  },
   "language_pairs": {
     "message": "Jazykové páry"
   },
@@ -678,7 +681,7 @@
     "message": "Prevod textu na reč založený na AS s výberom 6 hlasov (pomocou { $provider })"
   },
   "pro_version_ai_summarize_feature": {
-    "message": "Premeňte akýkoľvek text na prehľadné zhrnutie (podporuje rýchlejšie učenie a pochopenie)"
+    "message": "Prečítajte si hlavné body dlhého textu vo svojom jazyku."
   },
   "pro_upgrade_button_label": {
     "message": "Upgradovať na PRO"

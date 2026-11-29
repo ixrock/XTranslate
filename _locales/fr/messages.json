@@ -1,4 +1,7 @@
 {
+  "subscription": {
+    "message": "Abonnement"
+  },
   "language_pairs": {
     "message": "Paires de langues"
   },
@@ -681,7 +684,7 @@
     "message": "Synthèse vocale de type humain basée sur l'IA avec 6 voix au choix (propulsé par { $provider })"
   },
   "pro_version_ai_summarize_feature": {
-    "message": "Transformez n'importe quel texte en un résumé clair (favorise un apprentissage et une compréhension plus rapides)"
+    "message": "Retrouvez l’essentiel d’un long texte dans votre langue."
   },
   "pro_upgrade_button_label": {
     "message": "Passer à PRO"

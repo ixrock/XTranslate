@@ -1,4 +1,7 @@
 {
+  "subscription": {
+    "message": "Pretplata"
+  },
   "language_pairs": {
     "message": "Jezički parovi"
   },
@@ -678,7 +681,7 @@
     "message": "Tekst u govor sličan ljudskom zasnovan na AI-ju sa 6 mogućih glasova (pokreće { $provider })"
   },
   "pro_version_ai_summarize_feature": {
-    "message": "Pretvorite bilo koji tekst u jasan sažetak (podstiče brže učenje i razumevanje)"
+    "message": "Pročitajte najvažnije delove dugog teksta na svom jeziku."
   },
   "pro_upgrade_button_label": {
     "message": "Nadogradite na PRO"

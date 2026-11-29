@@ -1,4 +1,7 @@
 {
+  "subscription": {
+    "message": "订阅"
+  },
   "language_pairs": {
     "message": "语言对"
   },
@@ -681,7 +684,7 @@
     "message": "基于 AI 的类人文本转语音，有 6 种声音可供选择 (由 { $provider } 提供支持)"
   },
   "pro_version_ai_summarize_feature": {
-    "message": "将任何文本转化为清晰的摘要 (促进更快的学习和理解)"
+    "message": "用你的语言阅读长文的要点。"
   },
   "pro_upgrade_button_label": {
     "message": "升级到 PRO"

@@ -1,4 +1,7 @@
 {
+  "subscription": {
+    "message": "Abonelik"
+  },
   "language_pairs": {
     "message": "Dil çiftleri"
   },
@@ -684,7 +687,7 @@
     "message": "6 ses seçeneği ile AI tabanlı insan benzeri metin okuma ({ $provider } tarafından desteklenmektedir)"
   },
   "pro_version_ai_summarize_feature": {
-    "message": "Herhangi bir metni net bir özete dönüştürün (daha hızlı öğrenmeyi ve anlamayı teşvik eder)"
+    "message": "Uzun bir metnin ana noktalarını kendi dilinizde okuyun."
   },
   "pro_upgrade_button_label": {
     "message": "PRO'ya yükselt"

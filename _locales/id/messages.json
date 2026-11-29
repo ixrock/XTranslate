@@ -1,4 +1,7 @@
 {
+  "subscription": {
+    "message": "Langganan"
+  },
   "language_pairs": {
     "message": "Pasangan bahasa"
   },
@@ -681,7 +684,7 @@
     "message": "Teks-ke-ucapan mirip manusia berbasis AI dengan 6 pilihan suara (didukung oleh { $provider })"
   },
   "pro_version_ai_summarize_feature": {
-    "message": "Ubah teks apa pun menjadi ringkasan singkat (mempromosikan pembelajaran dan pemahaman yang lebih cepat)"
+    "message": "Baca poin utama dari teks panjang dalam bahasa Anda."
   },
   "pro_upgrade_button_label": {
     "message": "Tingkatkan ke PRO"

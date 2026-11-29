@@ -1,4 +1,7 @@
 {
+  "subscription": {
+    "message": "Gói đăng ký"
+  },
   "language_pairs": {
     "message": "Cặp ngôn ngữ"
   },
@@ -681,7 +684,7 @@
     "message": "Văn bản thành giọng nói giống con người dựa trên AI với 6 giọng nói để lựa chọn (được cung cấp bởi { $provider })"
   },
   "pro_version_ai_summarize_feature": {
-    "message": "Biến bất kỳ văn bản nào thành bản tóm tắt rõ ràng (thúc đẩy học tập và hiểu nhanh hơn)"
+    "message": "Đọc các ý chính của văn bản dài bằng ngôn ngữ của bạn."
   },
   "pro_upgrade_button_label": {
     "message": "Nâng cấp lên PRO"

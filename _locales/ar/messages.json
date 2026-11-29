@@ -1,4 +1,7 @@
 {
+  "subscription": {
+    "message": "الاشتراك"
+  },
   "language_pairs": {
     "message": "أزواج اللغات"
   },
@@ -681,7 +684,7 @@
     "message": "تحويل نص إلى كلام شبيه بالبشر مع 6 أصوات للاختيار (بدعم من { $provider })"
   },
   "pro_version_ai_summarize_feature": {
-    "message": "حول أي نص إلى ملخص موجز (يعزز التعلم والفهم السريع)"
+    "message": "اقرأ أهم النقاط في نص طويل بلغتك."
   },
   "pro_upgrade_button_label": {
     "message": "الترقية إلى PRO"

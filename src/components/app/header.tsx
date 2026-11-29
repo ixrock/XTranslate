@@ -14,6 +14,8 @@ import { getDisplayMode, getNextDisplayMode, settingsStore } from "../settings/s
 
 export const Header = observer(() => {
   const { page } = getUrlParams();
+  const paid = userStore.isProActive && userStore.isPaidUser;
+  const proTitle = getMessage(paid ? "account_pro" : "pro_upgrade_button_label");
   const mode = getDisplayMode(settingsStore.data.displayMode);
   const nextMode = getNextDisplayMode(mode);
   const themeNames = { auto: "theme_system", day: "theme_light", night: "theme_dark" } as const;
@@ -21,8 +23,12 @@ export const Header = observer(() => {
   useProLiteBannerNotification();
   return <header className="app-header">
     <div className="brand-bar">
-      <div className="brand"><img src="assets/icons/48.png" alt="" width="28" height="28"/>XTranslate</div>
-      {userStore.isProActive && <button className="pro-link" onClick={() => void navigate({ page: "settings", section: "account" })}>Pro</button>}
+      <div className="brand"><img src="assets/icons/48.png" alt="" width="28" height="28"/>XTranslate
+        <button className="pro-link" title={proTitle} aria-label={proTitle}
+          onClick={() => void navigate({ page: "settings", section: "account" })}>
+          {!paid && <Icon small material="auto_awesome"/>}Pro
+        </button>
+      </div>
       <QuickSearch/>
       <button className="header-icon" title={themeTitle} aria-label={themeTitle}
         onClick={() => settingsStore.data.displayMode = nextMode}><Icon material={{ auto: "brightness_auto", day: "light_mode", night: "dark_mode" }[mode]}/></button>

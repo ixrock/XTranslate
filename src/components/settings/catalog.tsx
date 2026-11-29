@@ -189,7 +189,7 @@ export const catalog: Record<SettingGroup, Setting[]> = {
     { id: "detach", label: "open_in_window", control: id => <button id={id} onClick={() => void openTranslationWindow()}>{getMessage("open_in_window")}</button> },
   ],
   account: [
-    { id: "subscription", label: "account_pro", control: () => <ProUserInfo/> },
+    { id: "subscription", label: "subscription", control: () => <ProUserInfo/> },
     { id: "share", label: "share_with_friends", control: () => <Footer/> },
     { id: "version", label: "app_version", control: () => <span>{getManifest().version}</span> },
   ],

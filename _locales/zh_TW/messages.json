@@ -1,4 +1,7 @@
 {
+  "subscription": {
+    "message": "訂閱"
+  },
   "language_pairs": {
     "message": "語言組合"
   },
@@ -681,7 +684,7 @@
     "message": "基於 AI 的類人文字轉語音，有 6 種聲音可供選擇 (由 { $provider } 提供支援)"
   },
   "pro_version_ai_summarize_feature": {
-    "message": "將任何文字轉化為清晰的摘要 (促進更快的學習和理解)"
+    "message": "用你的語言閱讀長文重點。"
   },
   "pro_upgrade_button_label": {
     "message": "升級到 PRO"

@@ -1,4 +1,7 @@
 {
+  "subscription": {
+    "message": "Abonnement"
+  },
   "language_pairs": {
     "message": "Sprachpaare"
   },
@@ -681,7 +684,7 @@
     "message": "KI-basierte menschenähnliche Text-zu-Sprache mit 6 Stimmen zur Auswahl (betrieben von { $provider })"
   },
   "pro_version_ai_summarize_feature": {
-    "message": "Verwandeln Sie jeden Text in eine klare Zusammenfassung (fördert schnelleres Lernen und Verstehen)"
+    "message": "Lies die wichtigsten Punkte eines langen Textes in deiner Sprache."
   },
   "pro_upgrade_button_label": {
     "message": "Auf PRO upgraden"

@@ -10,3 +10,10 @@
     }
   }
 }
+
+.pro-offer { display: grid; gap: 12px; color: var(--theme-color-text); font-size: 14px; }
+.pro-offer .summary-example {
+  display: grid; justify-items: start; gap: 7px; padding: 12px; border-radius: 10px; background: var(--surface-result);
+  blockquote { color: var(--theme-color-text2); }
+  a { color: var(--theme-bgc); }
+}
