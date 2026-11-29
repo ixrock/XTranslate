@@ -333,7 +333,9 @@ export class InputTranslation extends React.Component {
           }}/>
         <div className="source-actions">
           {!this.translation && (!settingsStore.data.textInputAutoTranslateEnabled || this.error) && <button className="workspace-action primary"
-            disabled={!canTranslate || this.isLoading} onClick={() => void this.translate()}>{getMessage("translate_button")}</button>}
+            disabled={!canTranslate || this.isLoading} aria-keyshortcuts="Enter" onClick={() => void this.translate()}>
+            {getMessage("translate_button")} <kbd>Enter</kbd>
+          </button>}
           {canTranslate && <button className="workspace-action" onClick={this.speak}><Icon small material={this.isSpeaking && !this.isPaused ? "pause" : "volume_up"}/>{getMessage("tts_button")}</button>}
           <div className="provider-row"><SelectProvider aria-label={getMessage("settings_translation_provider_select_title")} value={provider}
             onChange={this.onProviderChange} filter={p => p.isAvailable()}/></div>

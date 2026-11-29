@@ -15,6 +15,7 @@
   .workspace-action { color: var(--theme-color-primary); padding: 7px 11px; font-size: 13px; font-weight: 600; }
   .workspace-action:hover { background: var(--surface-soft); }
   .workspace-action.primary { color: white; background: #6740b0; }
+  .workspace-action kbd { font: inherit; font-size: 11px; opacity: .85; }
   .workspace-action:disabled { opacity: .55; cursor: default; }
   .result-region:empty { display: none; }
   .result-region { display: grid; gap: 8px; }
