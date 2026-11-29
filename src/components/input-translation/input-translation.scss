@@ -7,7 +7,7 @@
   .source-card, .result-card { border-radius: 12px; padding: 14px; }
   .source-card { border: 1px solid var(--theme-border-color); }
   .source-card:focus-within { border-color: var(--theme-color-primary); }
-  .source-card textarea { width: 100%; resize: vertical; min-height: 72px; max-height: 32vh; padding: 6px 0; outline: none; background: transparent; font: inherit; line-height: 1.55; }
+  .source-card textarea { width: 100%; resize: vertical; min-height: 62px; max-height: 32vh; padding: 6px 0; outline: none; background: transparent; font: inherit; line-height: 1.55; }
   .card-heading, .result-actions, .source-actions, .workspace-action, .quiet-icon { display: flex; align-items: center; gap: 7px; }
   .card-heading { justify-content: space-between; margin-bottom: 3px; }
   .quiet-icon { padding: 3px; background: transparent; color: var(--theme-color-text2); }
@@ -28,8 +28,10 @@
   table { width: 100%; font-size: 14px; }
   td { vertical-align: top; padding: 2px; }
   .link { color: var(--theme-color-primary); background: transparent; }
+  .provider-row { margin-inline-start: auto; }
+  .provider-row small { display: none; }
   .provider-row > div { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; }
-  .provider-row > div > div { min-width: 144px; }
+  .provider-row > div > div { min-width: 104px; }
   .summary-action.featured { background: var(--surface-soft); border-radius: 9px; }
   .summary-action small { font-size: 11px; }
   .summary-example { padding: 10px; p { margin: .4em 0; } }

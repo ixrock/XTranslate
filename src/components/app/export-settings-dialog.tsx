@@ -70,7 +70,7 @@ export class ExportSettingsDialog extends React.Component<ExportSettingsDialogPr
           Notifications.ok(getMessage("imported_setting_successful", { key: "settings" }));
         }
         if (theme) {
-          themeStorage.set(theme.data);
+          themeStorage.set({ ...themeStorage.defaultValue, ...theme.data, palette: theme.data.palette ?? "custom" });
           Notifications.ok(getMessage("imported_setting_successful", { key: "theme" }));
         }
         if (favorites) {

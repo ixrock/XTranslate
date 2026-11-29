@@ -7,6 +7,7 @@ import { getHotkey, parseHotkey, type Hotkey } from "@/utils/parseHotkey";
 import { FullPageContextMenuMode, pageTranslationStorage } from "@/user-script/page-translator";
 import { getManifest } from "@/extension";
 import { navigate } from "@/navigation";
+import { openTranslationWindow } from "@/background/tabs.bgc";
 import { ProUserInfo } from "../app/pro-user-info";
 import { Footer } from "../app/footer";
 import { exportSettingsDialogState } from "../app/export-settings-dialog";
@@ -25,7 +26,7 @@ function flag(key: Flag, label: LocalizationKey, advanced = false): Setting {
 
 function numberField(key: "textInputTranslateDelayMs" | "safeTranslationLimit" | "historyPageSize", label: LocalizationKey, min = 0): Setting {
   return { id: key, label, control: id =>
-    <input id={id} type="number" min={min} value={settingsStore.data[key]} onChange={evt => {
+    <input id={id} type="number" min={min} max={key === "historyPageSize" ? 100000 : undefined} value={settingsStore.data[key]} onChange={evt => {
       if (evt.target.validity.valid && Number.isFinite(evt.target.valueAsNumber)) settingsStore.data[key] = evt.target.valueAsNumber;
     }}/> };
 }
@@ -37,6 +38,22 @@ function language(field: "source" | "target" | "reverse", page = false): Setting
     const provider = page ? pageTranslationStorage.get().provider : settingsStore.data.vendor;
     return <SelectLanguage inputId={id} field={field} provider={provider} from={data.langFrom} to={data.langTo}
       onChange={({ langFrom, langTo }) => Object.assign(data, { langFrom, langTo })}/>;
+  }};
+}
+
+function favoriteLanguages(direction: "source" | "target"): Setting {
+  const context = direction === "source" ? "source_lang_placeholder" : "target_lang_placeholder";
+  return { id: "favorites-" + direction, label: "favorites_lang_title", context, advanced: true, control: id => {
+    const provider = settingsStore.data.vendor;
+    const translator = getTranslator(provider);
+    const options = direction === "source" ? translator.langFrom : translator.langTo;
+    const current = settingsStore.getFavorites(provider, direction);
+    return <select id={id} multiple size={4} value={current} onChange={evt => {
+      const values = new Set(Array.from(evt.target.selectedOptions, opt => opt.value));
+      new Set([...current, ...values]).forEach(lang => {
+        if (current.includes(lang) !== values.has(lang)) settingsStore.toggleFavorite({ provider, sourceType: direction, lang });
+      });
+    }}>{Object.entries(options).filter(([code]) => code !== "auto").map(([code, name]) => <option key={code} value={code}>{name}</option>)}</select>;
   }};
 }
 
@@ -87,7 +104,7 @@ const VoiceDemo = observer(({ provider }: { provider: ProviderCodeName }) => {
 
 export const catalog: Record<SettingGroup, Setting[]> = {
   translate: [
-    language("source"), language("target"), provider(), language("reverse"),
+    language("source"), language("target"), provider(), language("reverse"), favoriteLanguages("source"), favoriteLanguages("target"),
     flag("textInputAutoTranslateEnabled", "input_auto"), numberField("textInputTranslateDelayMs", "translation_delay"),
     flag("rememberLastText", "remember_last_typed_text"), numberField("safeTranslationLimit", "selection_limit"),
     { id: "googleDomain", label: "google_domain", advanced: true, control: id => <select id={id} value={googleApiDomain.get()} onChange={e => googleApiDomain.set(e.target.value)}>
@@ -147,7 +164,7 @@ export const catalog: Record<SettingGroup, Setting[]> = {
     { id: "findShortcut", label: "quick_search", control: () => <kbd>{navigator.platform.includes("Mac") ? "⌘ K" : "Ctrl K"}</kbd> },
   ],
   history: [
-    flag("historyEnabled", "keep_history"), flag("historySaveWordsOnly", "history_settings_save_words_only"), numberField("historyPageSize", "history_page_size", 1),
+    flag("historyEnabled", "keep_history"), flag("historySaveWordsOnly", "history_settings_save_words_only"), numberField("historyPageSize", "history_page_size", 10),
     { id: "historyFiles", label: "history_icon_tooltip_imp_exp", context: "tab_history", control: id =>
       <button id={id} onClick={() => void navigate({ page: "history", tools: "files" })}>{getMessage("history_icon_tooltip_imp_exp")}</button> },
     { id: "clearHistory", label: "history_button_clear", control: id =>
@@ -161,9 +178,7 @@ export const catalog: Record<SettingGroup, Setting[]> = {
         <option value="auto">{getMessage("theme_system")}</option><option value="day">{getMessage("theme_light")}</option><option value="night">{getMessage("theme_dark")}</option></select> },
     { id: "locale", label: "interface_language", control: id => <select id={id} value={getLocale()} onChange={e => void setLocale(e.target.value as Locale)}>
       {Object.entries(availableLocales).map(([v, l]) => <option key={v} value={v}>{l.native}</option>)}</select> },
-    { id: "detach", label: "open_in_window", control: id => <button id={id} onClick={() => void chrome.windows.create({
-      url: chrome.runtime.getURL("options.html?page=translate"), type: "popup", width: 650, height: 700, focused: true,
-    })}>{getMessage("open_in_window")}</button> },
+    { id: "detach", label: "open_in_window", control: id => <button id={id} onClick={() => void openTranslationWindow()}>{getMessage("open_in_window")}</button> },
   ],
   account: [
     { id: "subscription", label: "account_pro", control: () => <ProUserInfo/> },

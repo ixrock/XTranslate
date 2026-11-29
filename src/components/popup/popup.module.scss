@@ -1,255 +1,41 @@
 @use "../mixins" as *;
 
 .Popup {
-  --theme-spacing: .6em;
-
-  position: absolute;
-  visibility: hidden;
-  opacity: 0;
-  padding: var(--theme-spacing);
-  transition: opacity 100ms ease-out;
-  transition-delay: 100ms;
-  line-height: normal;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-
-  &.previewMode {
-    position: relative;
-    margin: auto;
-    white-space: nowrap;
+  --theme-spacing: .6em; --theme-spacing-half: .3em;
+  position: absolute; visibility: hidden; opacity: 0; padding: .8em 1em;
+  line-height: 1.45; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+  max-width: calc(100vw - 12px); overflow-wrap: anywhere;
+  &.visible { visibility: visible; opacity: 1; z-index: 10000 !important; }
+  &.previewMode { position: relative; max-width: 100%; }
+  &.fixedPos { position: fixed; margin: var(--theme-spacing);
+    &:global { &.left { left: 0; } &.top { top: 0; } &.right { right: 0; } &.bottom { bottom: 0; } }
   }
-
-  &.fixedPos {
-    position: fixed;
-    margin: var(--theme-spacing);
-
-    &:global {
-      &.left {
-        left: 0;
-      }
-
-      &.top {
-        top: 0;
-      }
-
-      &.right {
-        right: 0;
-      }
-
-      &.bottom {
-        bottom: 0;
-      }
-    }
-  }
-
-  &.visible {
-    visibility: visible;
-    opacity: 1;
-    z-index: 10000 !important;
-  }
-
-  .icon {
-    --icon-size: 1.6em;
-    --icon-bgc-active: none;
-
-    width: auto;
-    height: auto;
-    opacity: .75;
-    cursor: pointer;
-    user-select: none;
-    color: inherit !important;
-    border-radius: 0 !important;
-    overflow: hidden; // avoid jumping scrollbar on first show (due <Icon> size based on material-icons font)
-
-    &:focus, &:hover {
-      opacity: 1;
-    }
-  }
-
-  .translationResult {
-    --flexGap: var(--theme-spacing-half);
-
-    display: flex;
-    flex-direction: column;
-    gap: var(--flexGap);
-    padding-right: var(--flexGap);
-
-    @include custom-scrollbar($borderSpace: 1px) {
-      --theme-scrollbar-size: .5em;
-      --theme-scrollbar-bgc: none;
-      border: 1px solid;
-    }
-
-    .freeTrialDemo {
-      position: relative;
-      display: flex;
-      gap: var(--theme-spacing);
-      align-items: center;
-      justify-content: center;
-      font-size: small;
-      white-space: pre-line;
-      cursor: pointer;
-      background: #00000066;
-      padding: .5em;
-      border-radius: 5px;
-
-      > div {
-        flex: 1;
-      }
-
-      a {
-        font-weight: bold;
-      }
-
-      input[type="checkbox"] {
-        appearance: none;
-        margin: 0;
-
-        &:checked ~ .aiFeatureDetails {
-          display: block;
-        }
-      }
-
-      .aiFeatureDetails {
-        display: none;
-      }
-    }
-
-    .freeTrialExhausted {
-      display: flex;
-      flex-direction: column;
-      gap: .5lh;
-
-      .closeIcon {
-        position: absolute;
-        right: 3px;
-        top: 3px;
-        opacity: .5;
-        color: inherit;
-
-        &:hover {
-          opacity: 1;
-        }
-      }
-    }
-
-    .translation {
-      display: flex;
-      align-items: flex-start;
-      gap: var(--flexGap);
-
-      .value {
-        padding: 2px 0;
-        flex: 1 0;
-      }
-
-      .transcription {
-        opacity: .75;
-        font-style: normal;
-      }
-
-      .icons {
-        display: flex;
-        gap: 2px;
-        align-items: center;
-        position: sticky;
-        top: .3em;
-      }
-    }
-
-    .dictionary {
-      margin-top: var(--theme-spacing-half);
-
-      .wordType {
-        font-weight: bold;
-        position: sticky;
-        top: 0;
-      }
-
-      .wordMeanings {
-        display: grid;
-        grid-template-columns: minmax(50%, min-content) auto;
-
-        .dictWord {
-          font-style: italic;
-          text-align: right;
-          opacity: .75;
-          padding: 0 .5em;
-        }
-
-        .dictTranslation {
-          font-size: small;
-          color: inherit;
-        }
-      }
-    }
-  }
-
-  .translationError {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--flexGap);
-    white-space: pre-line;
-
-    .errorInfo {
-      flex: 1;
-    }
-
-    .errorIcon {
-      pointer-events: none;
-    }
-
-    a {
-      font-style: italic;
-    }
-  }
-
-  a {
-    color: inherit;
-  }
-
-  .translatedFrom {
-    font-style: italic;
-    opacity: .75;
-  }
-
-  .providerSelect {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--theme-spacing-half);
-
-    &:hover .providerSelectIcon {
-      opacity: 1;
-    }
-
-    .providerSelectIcon {
-      --icon-size: 16px;
-    }
-
-    select {
-      all: unset;
-      position: absolute;
-      font: inherit;
-      inset: 0;
-      opacity: 0;
-      appearance: none;
-      color: transparent;
-      border: none;
-      cursor: pointer;
-    }
-  }
-
-  .contextAd {
-    display: flex;
-    gap: var(--theme-spacing-half);
-    align-items: center;
-    justify-content: space-between;
-    text-decoration: none;
-    font-weight: bold;
-
-    &:hover {
-      color: var(--theme-text-color-adaptive);
-    }
-  }
+  .translationResult { display: grid; gap: .45em; overflow: auto; max-width: 100%; }
+  .translation { display: grid; gap: .35em; }
+  .value { font-size: 1.08em; font-weight: 550; white-space: pre-wrap; }
+  .transcription, .translatedFrom { font-size: .82em; }
+  .transcription { font-weight: normal; }
+  .icons { display: flex; align-items: center; flex-wrap: wrap; gap: .35em; }
+  .icon, .providerSelect { cursor: pointer; color: inherit; }
+  .icon { --icon-size: 1.15em; padding: .15em; }
+  a { color: inherit; }
+  summary { cursor: pointer; font-size: .86em; }
+  .dictionary { margin-block: .35em; }
+  .wordType { font-weight: bold; }
+  .wordMeanings { display: grid; grid-template-columns: auto 1fr; gap: 0 .6em; }
+  .dictWord { font-style: italic; } .dictTranslation { font-size: .88em; }
+  .providerSelect { position: relative; display: inline-flex; }
+  .providerSelectIcon { --icon-size: 1.1em; }
+  .providerSelect select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+  .moreActions summary { display: grid; place-items: center; list-style: none; }
+  .moreActions summary::-webkit-details-marker { display: none; }
+  .moreActions[open] { flex-basis: 100%; }
+  .moreActions[open] summary { justify-content: start; }
+  .additionalActions { display: flex; flex-wrap: wrap; align-items: center; gap: .5em; }
+  .additionalActions button { background: transparent; color: inherit; font: inherit; cursor: pointer; border: 0; }
+  .freeTrialDemo { font-size: .85em; }
+  .freeTrialExhausted, .aiFeatureDetails, .translationError { white-space: pre-line; }
+  .freeTrialExhausted { position: relative; } .closeIcon { float: inline-end; }
+  .errorInfo { font-size: .9em; } .errorIcon { vertical-align: middle; }
+  :focus-visible, .providerSelect:focus-within { outline: 2px solid currentColor; outline-offset: 1px; }
 }

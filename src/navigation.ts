@@ -3,7 +3,7 @@
 
 import { createObservableHistory } from "mobx-observable-history";
 import { createTab, getManifest, getURL, isOptionsPage } from "./extension";
-import type { ProviderCodeName } from "./providers";
+import type { ITranslationResult, ProviderCodeName } from "./providers";
 
 export const navigation = createObservableHistory(); // not available in service-worker aka "background page"
 
@@ -49,4 +49,19 @@ export function getPageUrlAbs<Params = {}>(params: NavigationParams & Params, wi
 
 export function getTranslationPageUrl(params: Partial<TranslationPageParams>): string {
   return `?${new URLSearchParams({ ...params, page: "translate" })}`;
+}
+
+export interface TranslationWindowState {
+  params: TranslationPageParams;
+  translation?: ITranslationResult;
+  summary?: string;
+}
+
+export async function takeTranslationWindowState(): Promise<TranslationWindowState | undefined> {
+  const tab = await chrome.tabs.getCurrent();
+  if (!tab?.id) return;
+  const key = "translation-window:" + tab.id;
+  const { [key]: state } = await chrome.storage.session.get(key);
+  await chrome.storage.session.remove(key);
+  return state as TranslationWindowState;
 }

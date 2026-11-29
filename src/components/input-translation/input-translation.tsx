@@ -4,13 +4,13 @@ import isEqual from "lodash/isEqual";
 import { comparer, action, makeObservable, observable, reaction, type IReactionDisposer } from "mobx";
 import { observer } from "mobx-react";
 import { getTranslator, getXTranslatePro, isRTL, type ITranslationError, type ITranslationResult, ProviderCodeName, Translator } from "@/providers";
-import { getUrlParams, type TranslationPageParams } from "@/navigation";
+import { getUrlParams, takeTranslationWindowState, type TranslationPageParams } from "@/navigation";
 import { createStorage } from "@/storage";
 import { getMessage } from "@/i18n";
 import { materialIcons } from "@/config";
 import { saveToFavoritesAction } from "@/background/history.bgc";
 import { getSelectedTextAction } from "@/background/selected-text.bgc";
-import { openReader, readOpenedContent } from "@/background/reader.bgc";
+import { openTranslationWindow } from "@/background/tabs.bgc";
 import { sendMetric } from "@/background/metrics.bgc";
 import { userStore } from "@/pro";
 import { getTranslationResultText } from "../copy-to-clipboard-icon";
@@ -20,7 +20,6 @@ import { SelectProvider } from "../select-provider";
 import { Icon } from "../icon";
 import { Spinner } from "../spinner";
 import { settingsStore } from "../settings/settings.storage";
-import { pageManager } from "../app/page-manager";
 import { SummaryExample } from "../popup/summary-example";
 
 const lastInputText = createStorage<string>("last_input_text");
@@ -30,6 +29,7 @@ const compactSummaryLength = 280;
 export class InputTranslation extends React.Component {
   private stopRoute: IReactionDisposer;
   private stopAuto: IReactionDisposer;
+  private stopDefaults: IReactionDisposer;
   private autoTimer?: ReturnType<typeof setTimeout>;
   private copyTimer?: ReturnType<typeof setTimeout>;
   private revision = 0;
@@ -59,13 +59,16 @@ export class InputTranslation extends React.Component {
     this.stopRoute = reaction(() => getUrlParams<TranslationPageParams & { reader?: string }>(), route => {
       if (route.page === "translate") void this.restore(route);
     }, { fireImmediately: true, equals: comparer.structural });
-    this.stopAuto = reaction(() => [this.params, settingsStore.data.textInputAutoTranslateEnabled, settingsStore.data.textInputTranslateDelayMs],
+    this.stopDefaults = reaction(() => [settingsStore.data.vendor, settingsStore.data.langFrom, settingsStore.data.langTo] as const,
+      ([provider, from, to]) => { if (!this.params.text) this.update({ provider, from, to }); }, { equals: comparer.structural });
+    this.stopAuto = reaction(() => [this.params, settingsStore.data.textInputAutoTranslateEnabled, settingsStore.data.textInputTranslateDelayMs, getUrlParams().page],
       () => this.scheduleTranslation());
   }
 
   componentWillUnmount() {
     this.stopRoute();
     this.stopAuto();
+    this.stopDefaults();
     this.revision++;
     this.lastRoute++;
     clearTimeout(this.autoTimer);
@@ -79,7 +82,7 @@ export class InputTranslation extends React.Component {
     const revision = this.revision;
     const alreadyInitialized = this.initialized;
     this.initialized = true;
-    const reader = route.reader && await readOpenedContent();
+    const reader = route.reader && await takeTranslationWindowState();
     if (ticket !== this.lastRoute || revision !== this.revision) return;
     if (reader) {
       this.update(reader.params);
@@ -101,7 +104,7 @@ export class InputTranslation extends React.Component {
 
   private scheduleTranslation() {
     clearTimeout(this.autoTimer);
-    if (settingsStore.data.textInputAutoTranslateEnabled && this.params.text.trim() && !this.translation) {
+    if (getUrlParams().page === "translate" && settingsStore.data.textInputAutoTranslateEnabled && this.params.text.trim() && !this.translation) {
       this.autoTimer = setTimeout(() => void this.translate(), settingsStore.data.textInputTranslateDelayMs);
     }
   }
@@ -128,6 +131,8 @@ export class InputTranslation extends React.Component {
     const { from: langFrom, to: langTo } = this.params;
     const langs = getTranslator(provider).getSupportedLanguages({ langFrom, langTo });
     this.update({ provider, from: langs.langFrom, to: langs.langTo });
+    settingsStore.setProvider(provider);
+    Object.assign(settingsStore.data, langs);
   };
 
   private translateText(text: string) {
@@ -302,23 +307,31 @@ export class InputTranslation extends React.Component {
     const { provider, from, to, text } = this.params;
     const canTranslate = Boolean(text.trim());
     return <main className="InputTranslation">
-      <SelectLanguage provider={provider} from={from} to={to} onChange={p => this.update({ from: p.langFrom, to: p.langTo })}/>
+      <SelectLanguage provider={provider} from={from} to={to} onChange={({ langFrom, langTo }) => {
+        this.update({ from: langFrom, to: langTo });
+        if (provider === settingsStore.data.vendor) Object.assign(settingsStore.data, { langFrom, langTo });
+      }}/>
       <section className="source-card">
         <div className="card-heading"><label htmlFor="source-text">{getMessage("original_text")}</label>
           <button className="quiet-icon" title={getMessage("open_in_window")} aria-label={getMessage("open_in_window")}
-            onClick={() => void openReader({ params: this.params, translation: this.translation, summary: this.summarized })}><Icon small material="open_in_new"/></button></div>
+            onClick={() => void openTranslationWindow({ params: this.params, translation: this.translation, summary: this.summarized })}><Icon small material="open_in_new"/></button></div>
         <textarea id="source-text" dir="auto" autoFocus rows={3} value={text} placeholder={getMessage("text_field_placeholder")}
           onChange={e => {
             this.update({ text: e.target.value });
-            if (settingsStore.data.rememberLastText) lastInputText.set(e.target.value);
+            const text = e.target.value;
+            if (settingsStore.data.rememberLastText) void lastInputText.load().then(() => {
+              if (this.params.text === text && settingsStore.data.rememberLastText) lastInputText.set(text);
+            });
           }}
           onKeyDown={e => {
             if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void this.translate(); }
           }}/>
         <div className="source-actions">
-          {!this.translation && !settingsStore.data.textInputAutoTranslateEnabled && <button className="workspace-action primary"
+          {!this.translation && (!settingsStore.data.textInputAutoTranslateEnabled || this.error) && <button className="workspace-action primary"
             disabled={!canTranslate || this.isLoading} onClick={() => void this.translate()}>{getMessage("translate_button")}</button>}
           {canTranslate && <button className="workspace-action" onClick={this.speak}><Icon small material={this.isSpeaking && !this.isPaused ? "pause" : "volume_up"}/>{getMessage("tts_button")}</button>}
+          <div className="provider-row"><SelectProvider aria-label={getMessage("settings_translation_provider_select_title")} value={provider}
+            onChange={this.onProviderChange} filter={p => p.isAvailable()}/></div>
         </div>
       </section>
       <div className="result-region" aria-live="polite" aria-busy={this.isLoading || this.isSummarizing}>
@@ -327,7 +340,6 @@ export class InputTranslation extends React.Component {
         {this.summarized && <section className="result-card"><h2>{getMessage("summary_title")}</h2><p dir={isRTL(to) ? "rtl" : "ltr"}>{this.summarized}</p></section>}
         {this.error && <p role="alert" className="translation-error">{this.error.message ?? String(this.error)}</p>}
       </div>
-      <div className="provider-row"><SelectProvider value={provider} onChange={this.onProviderChange} filter={p => p.isAvailable()}/></div>
       {canTranslate && <div className={text.length >= compactSummaryLength ? "summary-action featured" : "summary-action"}>
         <button className="workspace-action" onClick={this.summarize} disabled={this.isSummarizing}><Icon small material="auto_awesome"/>{getMessage("summarize_button")} <small>Pro</small></button>
         {this.showExample && <SummaryExample/>}
@@ -335,5 +347,3 @@ export class InputTranslation extends React.Component {
     </main>;
   }
 }
-
-pageManager.registerComponents("translate", { Page: InputTranslation });

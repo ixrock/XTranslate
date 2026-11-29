@@ -3,7 +3,6 @@ import React from "react";
 import { observer } from "mobx-react";
 import { getMessage } from "@/i18n";
 import { getUrlParams, navigate, type NavigationParams } from "@/navigation";
-import { pageManager } from "../app/page-manager";
 import { Icon } from "../icon";
 import { Popup } from "../popup";
 import { catalog } from "./catalog";
@@ -72,6 +71,3 @@ const SettingsSection = observer(({ section, target }: { section: SettingGroup; 
     </>}
   </main>;
 });
-
-pageManager.registerComponents("settings", { Page: Settings });
-pageManager.registerComponents("popup", { Page: Settings });

@@ -12,7 +12,9 @@ import { Header, SiteTranslation } from "./header";
 import { DisplayModeSync } from './display-mode'
 import { Notifications } from "../notifications";
 import { getUrlParams, type NavigationParams } from "@/navigation";
-import { pageManager } from "./page-manager";
+import { InputTranslation } from "../input-translation";
+import { UserHistory } from "../user-history";
+import { Settings } from "../settings";
 import { ExportSettingsDialog } from "./export-settings-dialog";
 import { AppRateDialog } from "./app-rate.dialog";
 import { isRTL } from "@/providers";
@@ -27,6 +29,8 @@ export class App extends React.Component {
     void userSubscriptionRefreshAction({ force: true }); // always get latest user-subscription info
 
     const { name: appName, description: appDescription } = getManifest();
+    const toolbarPopup = chrome.extension.getViews({ type: "popup" }).includes(window);
+    document.documentElement.dataset.view = toolbarPopup ? "popup" : "page";
     document.title = `${appName} - ${appDescription}`;
 
     // create DOM placeholder
@@ -49,14 +53,13 @@ export class App extends React.Component {
 
   render() {
     const { page: pageId, filter, tools } = getUrlParams<NavigationParams & { filter?: string; tools?: string }>();
-    const { Page } = pageManager.getComponents(pageId);
     const direction = isRTL(getLocale()) ? "rtl" : "ltr";
 
     return (
       <div className="App" style={{ direction }}>
         <DisplayModeSync/>
         <Header/>
-        <PageContent page={pageId} viewKey={[filter, tools].join("/")} Page={Page}/>
+        <PageContent page={pageId} viewKey={[filter, tools].join("/")}/>
         {pageId === "translate" && <SiteTranslation/>}
         <Notifications/>
         <ExportSettingsDialog/>
@@ -66,13 +69,13 @@ export class App extends React.Component {
   }
 }
 
-function PageContent({ page, viewKey, Page }: { page: NavigationParams["page"]; viewKey: string; Page?: React.ComponentType }) {
+function PageContent({ page, viewKey }: { page: NavigationParams["page"]; viewKey: string }) {
   const [visited, setVisited] = React.useState(page === "translate");
   React.useEffect(() => { if (page === "translate") setVisited(true); }, [page]);
-  const Translate = pageManager.getComponents("translate").Page;
   return <div className="PageContent">
-    {(visited || page === "translate") && <div hidden={page !== "translate"}><Translate/></div>}
-    {page !== "translate" && (Page ? <Page key={viewKey}/> : <p>Page not found</p>)}
+    {(visited || page === "translate") && <div hidden={page !== "translate"}><InputTranslation/></div>}
+    {page === "history" && <UserHistory key={viewKey}/>}
+    {(page === "settings" || page === "popup") && <Settings/>}
   </div>;
 }
 

@@ -11,7 +11,6 @@ import { ProviderCodeName } from "@/providers";
 import { FileInput, ImportingFile, SearchInput } from "../input";
 import { Button } from "../button";
 import { settingsStore } from "../settings/settings.storage";
-import { pageManager } from "../app/page-manager";
 import { exportHistory, HistoryRecord, historyStorage, IHistoryItem, IHistoryItemId, IHistoryStorageItem, importHistory, ProviderHistoryRecord, toHistoryItem } from "./history.storage";
 import { Icon } from "../icon";
 import { Spinner } from "../spinner";
@@ -306,7 +305,3 @@ export class UserHistory extends React.Component {
     );
   }
 }
-
-pageManager.registerComponents("history", {
-  Page: UserHistory,
-});

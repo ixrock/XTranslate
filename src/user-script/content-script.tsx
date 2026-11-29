@@ -104,6 +104,9 @@ export class ContentScript extends React.Component {
   @observable.ref error: Partial<ITranslationError>;
   @observable.ref selectionRects: DOMRectNormalized[] = [];
   @observable summarized = "";
+  @observable showSummaryExample = false;
+  @observable isSummarizing = false;
+  private revision = 0;
   @observable popupPosition: React.CSSProperties = {};
   @observable selectedText = "";
   @observable isSelectingText = false;
@@ -228,6 +231,7 @@ export class ContentScript extends React.Component {
 
     if (!this.translationConfirmationCheck(payload)) return;
     this.resetState();
+    const revision = this.revision;
     this.isLoading = true;
 
     try {
@@ -236,7 +240,7 @@ export class ContentScript extends React.Component {
         return translation ?? await getTranslator(payload.provider).translate(payload);
       })();
 
-      if (!isEqual(payload, this.lastParams)) {
+      if (revision !== this.revision || !isEqual(payload, this.lastParams)) {
         return;
       }
 
@@ -251,6 +255,7 @@ export class ContentScript extends React.Component {
         });
       }
     } catch (err) {
+      if (revision !== this.revision) return;
       this.error = err;
 
       if (!internal) {
@@ -263,8 +268,10 @@ export class ContentScript extends React.Component {
         })
       }
     } finally {
-      this.isLoading = false;
-      this.refinePosition();
+      if (revision === this.revision) {
+        this.isLoading = false;
+        this.refinePosition();
+      }
     }
   }
 
@@ -407,6 +414,9 @@ export class ContentScript extends React.Component {
 
   @action
   resetState() {
+    this.revision++;
+    this.showSummaryExample = false;
+    this.isSummarizing = false;
     this.translation = null;
     this.error = null;
     this.isLoading = false;
@@ -476,7 +486,7 @@ export class ContentScript extends React.Component {
   @action
   refinePosition() {
     const hasAutoPosition = settingsStore.data.popupPosition === "";
-    if (!hasAutoPosition || !this.selectionRects.length) {
+    if (!hasAutoPosition || !this.selectionRects?.length) {
       return; // skip: no position refining is needed
     }
 
@@ -543,7 +553,7 @@ export class ContentScript extends React.Component {
   }
 
   isClickedOnSelection() {
-    if (!this.selectedText || !this.selectionRects.length) return;
+    if (!this.selectedText || !this.selectionRects?.length) return;
     const { x, y } = this.mousePos;
 
     return this.selectionRects.some(({ left, top, right, bottom }) => {
@@ -741,34 +751,34 @@ export class ContentScript extends React.Component {
   async summarize(evt: React.MouseEvent) {
     evt.stopPropagation();
 
-    if (!this.lastParams) {
-      this.lastParams = this.getPayloadParams();
+    if (!userStore.isProActive) {
+      this.showSummaryExample = !this.showSummaryExample;
+      return;
     }
-
-    this.lastParams.provider = ProviderCodeName.XTRANSLATE_PRO;
-    this.resetState();
-    this.isLoading = true;
-
+    if (this.isSummarizing || !this.lastParams) return;
+    const { text, to: targetLang } = this.lastParams;
+    const revision = this.revision;
+    this.isSummarizing = true;
+    this.error = null;
     try {
-      const { text, to: targetLang } = this.lastParams;
-      this.summarized = await getXTranslatePro().summarize({ text, targetLang });
+      const result = await getXTranslatePro().summarize({ text, targetLang });
+      if (revision === this.revision) this.summarized = result;
     } catch (err) {
-      this.error = err;
+      if (revision === this.revision) this.error = err;
     } finally {
-      this.isLoading = false
+      if (revision === this.revision) this.isSummarizing = false;
     }
   }
 
   @action
   async translateWithFreeTrial() {
-    this.lastParams.provider = ProviderCodeName.XTRANSLATE_PRO;
-    const payload = this.getPayloadParams(this.lastParams);
+    const payload = this.getPayloadParams({ ...this.lastParams, provider: ProviderCodeName.XTRANSLATE_PRO });
     await this.translate(payload, () => getXTranslatePro().translateTrial(payload));
-    this.isFreeTrialUsed = true;
+    if (this.lastParams?.provider === payload.provider && this.lastParams?.text === payload.text && this.translation) this.isFreeTrialUsed = true;
   }
 
   render() {
-    const { translation, error, popupPosition, speak, summarized, summarize, isPopupHidden } = this;
+    const { translation, error, popupPosition, speak, summarized, summarize } = this;
 
     return (
       <>
@@ -784,7 +794,9 @@ export class ContentScript extends React.Component {
           onProviderChange={this.translateWith}
           summarize={summarize}
           summarized={summarized}
-          showPromoBanner={!isPopupHidden}
+          showSummaryExample={this.showSummaryExample}
+          isSummarizing={this.isSummarizing}
+          onContentResize={this.refinePosition}
           aiDemoTranslation={this.isFreeTrialUsed}
           aiDemoTranslationRequest={() => this.translateWithFreeTrial()}
           ref={(ref: Popup) => {
