@@ -3,34 +3,38 @@ import * as styles from "./popup.module.scss"
 import React, { CSSProperties } from "react";
 import { computed, makeObservable } from "mobx";
 import { observer } from "mobx-react";
-import sample from "lodash/sample"
 import { materialIcons } from "@/config";
 import { cssNames, prevDefault } from "@/utils";
 import { toCssColor } from "@/utils/toCssColor";
 import { TranslatePayload } from "@/extension";
-import { freeTrialStorage, getAllLanguages, getTranslator, getTranslators, getXTranslatePro, isRTL, ITranslationError, ITranslationResult, LangFrom, LangTo, ProviderCodeName } from "@/providers";
+import { freeTrialStorage, getAllLanguages, getTranslator, getTranslators, getXTranslatePro, isRTL, ITranslationError, ITranslationResult, LangTo, ProviderCodeName } from "@/providers";
 import { Icon } from "../icon";
 import { userStore } from "@/pro";
 import { sendMetric } from "@/background/metrics.bgc";
 import { settingsStore } from "../settings/settings.storage";
-import { themeStore } from "../theme-manager/theme.storage";
+import { LanguagePairs } from "../select-language/language-pairs";
+import { cardColors, themeStore } from "../theme-manager/theme.storage";
 import { isFavorite } from "../user-history/favorites.storage";
 import { getLocale, getMessage } from "@/i18n";
 import { saveToFavoritesAction } from "@/background/history.bgc";
 import { CopyToClipboardIcon } from "../copy-to-clipboard-icon";
-import { PopupPromoBanner } from "@/components/popup/popup_promo";
+import { SummaryExample } from "./summary-example";
+import { openTranslationWindow } from "@/background/tabs.bgc";
 import { Tooltip } from "@/components/tooltip";
 import { Button } from "@/components/button";
 
 export interface PopupProps extends React.HTMLProps<any> {
   previewMode?: boolean;
-  showPromoBanner?: boolean;
+  showSummaryExample?: boolean;
+  isSummarizing?: boolean;
+  changingPair?: boolean;
+  onContentResize?(): void;
   lastParams: TranslatePayload | undefined;
   translation: ITranslationResult | undefined;
   error: Partial<ITranslationError> | undefined;
   summarized?: string;
   onProviderChange?(name: ProviderCodeName): void;
-  speak?(): Promise<HTMLAudioElement | SpeechSynthesisUtterance | void>;
+  onPairChange?(from: string, to: string): void;
   summarize?(evt: React.MouseEvent): Promise<void>;
   aiDemoTranslation?: boolean;
   aiDemoTranslationRequest?(evt: React.MouseEvent): void;
@@ -39,15 +43,22 @@ export interface PopupProps extends React.HTMLProps<any> {
 @observer
 export class Popup extends React.Component<PopupProps> {
   private elemRef = React.createRef<HTMLDivElement>();
-  private translationMock?: ITranslationResult;
+  private resize?: ResizeObserver;
+
+  componentDidMount() {
+    if (this.props.onContentResize) {
+      this.resize = new ResizeObserver(this.props.onContentResize);
+      this.resize.observe(this.elem);
+    }
+  }
+
+  componentWillUnmount() { this.resize?.disconnect(); }
 
   static get translationMock(): ITranslationResult {
-    const langs = getAllLanguages();
-    delete langs.en;
     return {
       vendor: settingsStore.data.vendor,
-      langFrom: sample(Object.keys(langs)),
-      langTo: "en",
+      langFrom: "en",
+      langTo: settingsStore.data.langTo,
       translation: getMessage("popup_demo_translation"),
       dictionary: [
         {
@@ -77,18 +88,17 @@ export class Popup extends React.Component<PopupProps> {
   }
 
   get isFavorite() {
-    return isFavorite(this.translation);
+    return !this.props.previewMode && isFavorite(this.translation);
   }
 
   get isVisible() {
     const { summarized, error } = this.props;
-    return error ?? this.translation ?? summarized;
+    return this.props.changingPair || (error ?? this.translation ?? summarized);
   }
 
   get translation(): ITranslationResult | undefined {
     if (this.props.previewMode) {
-      this.translationMock ??= Popup.translationMock;
-      return this.translationMock;
+      return Popup.translationMock;
     }
     return this.props.translation;
   }
@@ -102,18 +112,25 @@ export class Popup extends React.Component<PopupProps> {
       boxShadowColor, boxShadowBlur, boxShadowInner
     } = themeStore.data;
 
+    const palette = themeStore.data.palette;
+    const preset = Boolean(palette && palette !== "custom");
+    const display = this.settings.displayMode;
+    const colorScheme = palette === "auto" ? (display === "day" ? "light" : display === "night" ? "dark" : "light dark") : palette;
+    const tone = (key: keyof typeof cardColors.light) => `light-dark(${cardColors.light[key]}, ${cardColors.dark[key]})`;
+
     return {
-      background: bgcLinear
+      colorScheme: preset ? colorScheme : undefined,
+      background: preset ? tone("surface") : bgcLinear
         ? `linear-gradient(180deg, ${toCssColor(bgcMain)}, ${toCssColor(bgcSecondary)})`
         : toCssColor(bgcMain),
       borderRadius: borderRadius,
       fontFamily: fontFamily,
       fontSize: fontSize + "px",
-      color: toCssColor(textColor),
+      color: preset ? tone("text") : toCssColor(textColor),
       border: borderWidth ? [
         borderWidth + "px",
         borderStyle,
-        toCssColor(borderColor)
+        preset ? tone("edge") : toCssColor(borderColor)
       ].join(" ") : "",
       textShadow: (textShadowRadius || textShadowOffsetX || textShadowOffsetY) ? [
         textShadowOffsetX + "px",
@@ -124,7 +141,7 @@ export class Popup extends React.Component<PopupProps> {
       boxShadow: boxShadowBlur ? [
         boxShadowInner ? "inset" : "",
         0, 0, boxShadowBlur + "px",
-        toCssColor(boxShadowColor)
+        preset ? tone("shadow") : toCssColor(boxShadowColor)
       ].join(" ") : ""
     };
   }
@@ -157,7 +174,8 @@ export class Popup extends React.Component<PopupProps> {
         className={styles.icon}
         material={this.isFavorite ? materialIcons.favorite : materialIcons.unfavorite}
         onClick={this.toggleFavorites}
-        tooltip={getMessage("history_mark_as_favorite")}
+        aria-label={getMessage(this.isFavorite ? "history_unmark_as_favorite" : "history_mark_as_favorite")}
+        tooltip={getMessage(this.isFavorite ? "history_unmark_as_favorite" : "history_mark_as_favorite")}
       />
     )
   }
@@ -175,21 +193,6 @@ export class Popup extends React.Component<PopupProps> {
     )
   }
 
-  // TODO: support paused/playing icon state
-  renderPlayTextIcon() {
-    if (!this.settings.showTextToSpeechIcon) {
-      return;
-    }
-    return (
-      <Icon
-        className={styles.icon}
-        material={materialIcons.ttsPlay}
-        tooltip={getMessage("popup_play_icon_title")}
-        onClick={prevDefault(this.props.speak)}
-      />
-    );
-  }
-
   renderSummarizeIcon() {
     if (!this.settings.showPopupSummarizeIcon) {
       return;
@@ -199,6 +202,8 @@ export class Popup extends React.Component<PopupProps> {
       <Icon
         className={styles.icon}
         material={materialIcons.summarize}
+        disabled={this.props.isSummarizing}
+        aria-label={getMessage("summarize_button")}
         tooltip={getMessage("summarize_button")}
         onClick={prevDefault(this.props.summarize)}
       />
@@ -208,6 +213,13 @@ export class Popup extends React.Component<PopupProps> {
   private onProviderChange = (evt: React.ChangeEvent<HTMLSelectElement>) => {
     this.props?.onProviderChange?.(evt.target.value as ProviderCodeName);
   };
+
+  renderLanguagePairs() {
+    const { lastParams, onPairChange } = this.props;
+    if (!this.isVisible || !lastParams || !onPairChange) return;
+    return <LanguagePairs compact provider={lastParams.provider} from={lastParams.from} to={lastParams.to}
+      translation={this.translation} onSelect={onPairChange}/>;
+  }
 
   renderProviderSelectIcon(): React.ReactNode {
     if (!this.settings.showProviderSelectIcon) {
@@ -232,6 +244,7 @@ export class Popup extends React.Component<PopupProps> {
         <select
           value={providerName}
           onChange={this.onProviderChange}
+          aria-label={getMessage("popup_select_provider_title")}
           title={provider?.title}
         >
           {getTranslators().map(({ name, title, isAvailable }) => {
@@ -263,8 +276,7 @@ export class Popup extends React.Component<PopupProps> {
     };
 
     return (
-      <label className={styles.freeTrialDemo}>
-        <input type="checkbox"/>
+      <div className={styles.freeTrialDemo}>
         {aiDemoTranslation && (
           <div>
             {getMessage("pro_self_improve_with_ai_free_remain_today", {
@@ -300,7 +312,7 @@ export class Popup extends React.Component<PopupProps> {
         <div className={styles.aiFeatureDetails}>
           {getMessage("pro_self_ad_features")}
         </div>
-      </label>
+      </div>
     );
   }
 
@@ -311,25 +323,42 @@ export class Popup extends React.Component<PopupProps> {
 
     const translator = getTranslator(vendor);
     const directionResults = isRTL(langTo) ? "rtl" : "ltr";
+    const longText = (this.translation.originalText?.length ?? 0) >= 280;
+    const trial = this.renderFreeTrialActionsOrUpgradeToProSuggestion();
+    const reader = !this.props.previewMode && (<Icon material="open_in_new" small className={styles.icon} aria-label={getMessage("open_in_window")} tooltip={getMessage("open_in_window")} onClick={() => void openTranslationWindow({
+              params: { page: "translate", from: langFrom, to: langTo, provider: vendor, text: this.translation.originalText },
+              translation: this.translation, summary: this.props.summarized,
+            })}/>);
 
     return (
       <div className={styles.translationResult} style={this.resultStyles}>
         <div className={styles.translation}>
-          <div className={styles.icons}>
-            {this.renderPlayTextIcon()}
-          </div>
           <div className={styles.value} style={{ direction: directionResults }}>
             <span>{translation}</span>
             {transcription ? <i className={styles.transcription}>{" "}[{transcription}]</i> : null}
           </div>
           <div className={styles.icons}>
-            {this.renderSummarizeIcon()}
+            {this.settings.showTextToSpeechIcon && <Icon className={styles.icon} material={materialIcons.ttsPlay} size={24}
+              aria-label={getMessage("listen_translation")} tooltip={getMessage("listen_translation")} disabled={this.props.previewMode}
+              onClick={() => void translator.speak(translation, langTo)}/>}
+            {longText && this.renderSummarizeIcon()}
             {this.renderSaveToFavoritesIcon()}
             {this.renderCopyTranslationIcon(this.translation)}
             {this.renderProviderSelectIcon()}
+            {longText && reader}
+            {(this.props.previewMode || !longText || trial || this.settings.showTextToSpeechIcon) && <details className={styles.moreActions}>
+              <summary aria-label={getMessage("more_actions")} title={getMessage("more_actions")}><Icon small material="more_horiz"/></summary>
+              <div className={styles.additionalActions}>
+                {this.settings.showTextToSpeechIcon && <button type="button" disabled={this.props.previewMode}
+                  onClick={() => void translator.speak(this.translation.originalText, langFrom)}>{getMessage("listen_original")}</button>}
+                {!longText && this.settings.showPopupSummarizeIcon && <button type="button" onClick={this.props.summarize} disabled={this.props.isSummarizing}>{getMessage("summarize_button")} · Pro</button>}
+                {!longText && reader}
+                {trial}
+              </div>
+            </details>}
           </div>
         </div>
-        {dictionary.map(({ wordType, meanings }) =>
+        {dictionary.length > 0 && <details><summary>{getMessage("dictionary_title")}</summary>{dictionary.map(({ wordType, meanings }) =>
           <div key={wordType} className={styles.dictionary} style={{ direction: directionResults }}>
             <div className={styles.wordType}>{wordType}</div>
             <div className={styles.wordMeanings}>
@@ -350,8 +379,10 @@ export class Popup extends React.Component<PopupProps> {
               })}
             </div>
           </div>
-        )}
-        {this.renderFreeTrialActionsOrUpgradeToProSuggestion()}
+        )}</details>}
+        {this.renderSummarized()}
+        {this.props.showSummaryExample && <SummaryExample/>}
+        {this.props.isSummarizing && <Icon svg="spinner"/>}
         {
           this.settings.showTranslatedFrom && (
             <div className={styles.translatedFrom}>
@@ -388,18 +419,18 @@ export class Popup extends React.Component<PopupProps> {
   }
 
   renderSummarized() {
-    const { summarized, error } = this.props;
-    if (!summarized || error) return;
+    const { summarized } = this.props;
+    if (!summarized) return;
 
     return (
       <div className={styles.translationResult} style={this.resultStyles}>
         <div className={styles.translation}>
-          <span className={styles.value}>
+          <strong>{getMessage("summary_title")}</strong>
+          <span className={styles.value} dir={isRTL(this.translation?.langTo ?? this.props.lastParams?.to) ? "rtl" : "ltr"}>
             {summarized}
           </span>
           <div className={styles.icons}>
             {this.renderCopyTranslationIcon(summarized)}
-            {this.renderProviderSelectIcon()}
           </div>
         </div>
       </div>
@@ -408,7 +439,7 @@ export class Popup extends React.Component<PopupProps> {
 
   render() {
     const { popupPosition } = this.settings;
-    const { previewMode, error, className, style: customStyle, showPromoBanner } = this.props;
+    const { previewMode, error, className, style: customStyle } = this.props;
     const hasAutoPosition = popupPosition === "";
     const popupClass = cssNames(styles.Popup, className, popupPosition, {
       [styles.visible]: this.isVisible,
@@ -416,16 +447,19 @@ export class Popup extends React.Component<PopupProps> {
       [styles.previewMode]: previewMode,
     });
 
-    const promoBanner = showPromoBanner && userStore.isPromoVisible ? <PopupPromoBanner/> : null;
-    const mainContent = promoBanner ?? this.renderResult() ?? this.renderSummarized();
-
     return (
       <div
         className={popupClass} tabIndex={-1}
+        onKeyDown={this.props.onKeyDown}
         style={{ ...this.popupStyle, ...(customStyle ?? {}) }}
         ref={this.elemRef}
       >
-        {error ? this.renderError() : mainContent}
+        <div inert={previewMode || undefined} dir={this.resultStyles.direction} style={{ maxWidth: this.resultStyles.maxWidth }}>
+          {this.renderLanguagePairs()}
+          {this.props.changingPair && <Icon svg="spinner"/>}
+          {this.renderResult() ?? this.renderSummarized()}
+          {error && this.renderError()}
+        </div>
       </div>
     );
   }

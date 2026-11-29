@@ -3,8 +3,9 @@ XTranslate
 Chrome-based browser extension for translating languages.
 Translate single words with dictionary support (Google/Bing) or even full-pages from 100+ foreign languages to your native language.
 
-![Screenshot](https://github.com/ixrock/XTranslate/blob/master/screenshots/Untitled-1.jpg?raw=true)
-See more screenshots [here](./screenshots/README.md).
+![XTranslate shows the English translation beneath a selected Spanish sentence about Mount Fuji.](./screenshots/Untitled-1_v6.png)
+
+[Explore the XTranslate screenshot gallery](./screenshots/README.md).
 
 Features:
 -----------
@@ -22,7 +23,7 @@ Features:
 You can get even some translation from images by mouse overing the image element and
 press hotkey (`title` or `alt` attributes will be used when applicable).
 
-1) Translate texts in **PDF** files _(disabled by default)_.\
+1) Translate selected text in **PDF** files. Enable this in **Settings → Selection card** _(disabled by default)_.\
    This option will replace default browser's PDF-viewer and sometimes might not work correctly due [CORS](https://developer.mozilla.org/en-US/docs/Glossary/CORS).\
    Anyway, even when it's enabled you can re-open PDF document with default viewer by clicking special Chrome-logo icon at PDF's top toolbar.
 
@@ -30,7 +31,7 @@ press hotkey (`title` or `alt` attributes will be used when applicable).
 
 3) Create your unique design (theme) for the popup with translation results
 
-4) Customize ways of getting translation and other options in app's settings
+4) Open **Settings** to browse translation, appearance, keyboard and history preferences. Use **⌘K** on macOS or **Ctrl+K** inside the extension to find a setting or open a section directly.
 
 5) Type any text in the app's action window and get translation with dictionary support for single words
 
@@ -84,8 +85,7 @@ XTranslate architecture overview:
          │ messages channgel / sync store
          ▼
 ┌─────────────── Action Window ─────────────┐
-│ — settings page                           │
-│ — popup theming and customization page    │
+│ — settings and quick search               │
 │ — text input                              │
 │ — history page                            │
 └───────────────────────────────────────────┘

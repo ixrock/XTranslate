@@ -1,4 +1,217 @@
 {
+  "subscription": {
+    "message": "Pretplata"
+  },
+  "language_pairs": {
+    "message": "Jezički parovi"
+  },
+  "save_language_pair": {
+    "message": "Sačuvaj jezički par"
+  },
+  "remove_language_pair": {
+    "message": "Ukloni jezički par"
+  },
+  "show_translation_bar": {
+    "message": "Prikaži traku za prevođenje"
+  },
+  "translation_bar": {
+    "message": "Traka za prevođenje"
+  },
+  "stop_page_translation": {
+    "message": "Isključi prevod"
+  },
+  "auto_detect_language": {
+    "message": "Automatsko prepoznavanje"
+  },
+  "always_local_files": {
+    "message": "Uvek prevodi lokalne datoteke na { $lang }"
+  },
+  "more_actions": {
+    "message": "Još radnji"
+  },
+  "card_shadow": {
+    "message": "Senka kartice"
+  },
+  "type_shadow": {
+    "message": "Senka teksta"
+  },
+  "text_and_selections": {
+    "message": "Unos teksta i iskačući prozor za izabrani tekst"
+  },
+  "page_source_language": {
+    "message": "Izvorni jezik stranica"
+  },
+  "page_target_language": {
+    "message": "Jezik prevoda stranica"
+  },
+  "page_translation_provider": {
+    "message": "Servis za prevod stranica"
+  },
+  "text_source_language": {
+    "message": "Izvorni jezik unetog i izabranog teksta"
+  },
+  "text_target_language": {
+    "message": "Jezik prevoda unetog i izabranog teksta"
+  },
+  "text_translation_provider": {
+    "message": "Servis za prevod unetog i izabranog teksta"
+  },
+  "text_reverse_language": {
+    "message": "Jezik obrnutog prevoda unetog i izabranog teksta"
+  },
+  "shared_favorite_source_languages": {
+    "message": "Omiljeni izvorni jezici za tekst i stranice"
+  },
+  "shared_favorite_target_languages": {
+    "message": "Omiljeni ciljni jezici za tekst i stranice"
+  },
+  "typing_delay_ms": {
+    "message": "Vreme čekanja nakon unosa (ms)"
+  },
+  "web_pages": {
+    "message": "Veb-stranice"
+  },
+  "translate_pdf_selection": {
+    "message": "Otvaraj PDF datoteke u aplikaciji XTranslate radi prevođenja izabranog teksta"
+  },
+  "pages_pdf": {
+    "message": "Veb-stranice i PDF"
+  },
+  "selection_card": {
+    "message": "Kartica za izabrani tekst"
+  },
+  "keyboard_shortcuts": {
+    "message": "Prečice na tastaturi"
+  },
+  "history_data": {
+    "message": "Istorija i podaci"
+  },
+  "app_interface": {
+    "message": "Interfejs"
+  },
+  "xtranslate_website": {
+    "message": "Veb-sajt XTranslate"
+  },
+  "sign_in_to_xtranslate": {
+    "message": "Prijavi se na XTranslate"
+  },
+  "open_xtranslate_account": {
+    "message": "Otvori moj XTranslate nalog"
+  },
+  "account_pro": {
+    "message": "Nalog i Pro"
+  },
+  "listen_original": {
+    "message": "Slušaj original"
+  },
+  "listen_translation": {
+    "message": "Slušaj prevod"
+  },
+  "quick_search": {
+    "message": "Pretražite podešavanja i odeljke"
+  },
+  "no_results": {
+    "message": "Nema rezultata"
+  },
+  "saved_items": {
+    "message": "Sačuvano"
+  },
+  "save_item": {
+    "message": "Sačuvaj"
+  },
+  "saved_item": {
+    "message": "Sačuvano"
+  },
+  "input_auto": {
+    "message": "Prevodi dok kucam"
+  },
+  "selection_limit": {
+    "message": "Traži potvrdu za dugačke izbore (broj znakova)"
+  },
+  "interface_theme": {
+    "message": "Tema interfejsa"
+  },
+  "interface_language": {
+    "message": "Jezik interfejsa"
+  },
+  "theme_system": {
+    "message": "Sistemska"
+  },
+  "theme_light": {
+    "message": "Svetla"
+  },
+  "theme_dark": {
+    "message": "Tamna"
+  },
+  "box_shadow_blur": {
+    "message": "Zamućenje senke kartice"
+  },
+  "google_domain": {
+    "message": "Domen Google prevodioca"
+  },
+  "icon_position": {
+    "message": "Položaj ikone za izbor"
+  },
+  "pro_voice": {
+    "message": "Pro glas"
+  },
+  "keep_history": {
+    "message": "Čuvaj prevode u istoriji"
+  },
+  "always_this_site": {
+    "message": "Uvek prevodi ovaj sajt na { $lang }"
+  },
+  "empty_history": {
+    "message": "Ovde će se pojaviti vaši prevodi."
+  },
+  "empty_saved": {
+    "message": "Sačuvajte prevod da biste ga ovde pronašli."
+  },
+  "original_text": {
+    "message": "Original"
+  },
+  "result_text": {
+    "message": "Prevod"
+  },
+  "dictionary_title": {
+    "message": "Rečnik"
+  },
+  "summary_title": {
+    "message": "Sažetak"
+  },
+  "summary_example": {
+    "message": "Primer sažetka"
+  },
+  "summary_example_text": {
+    "message": "Svakodnevno kratko čitanje vremenom proširuje rečnik."
+  },
+  "copy_action": {
+    "message": "Kopiraj"
+  },
+  "copied_action": {
+    "message": "Kopirano"
+  },
+  "advanced_settings": {
+    "message": "Napredna podešavanja"
+  },
+  "secondary_background": {
+    "message": "Završna boja preliva"
+  },
+  "back_button": {
+    "message": "Nazad"
+  },
+  "case_auto": {
+    "message": "Uskladi velika i mala slova u rečenicama"
+  },
+  "app_version": {
+    "message": "Verzija"
+  },
+  "theme_custom": {
+    "message": "Prilagođena"
+  },
+  "remove_entry": {
+    "message": "Ukloni stavku"
+  },
   "short_description": {
     "message": "Lako prevedite tekst na veb stranicama"
   },
@@ -531,7 +744,7 @@
     "message": "Tekst u govor sličan ljudskom zasnovan na AI-ju sa 6 mogućih glasova (pokreće { $provider })"
   },
   "pro_version_ai_summarize_feature": {
-    "message": "Pretvorite bilo koji tekst u jasan sažetak (podstiče brže učenje i razumevanje)"
+    "message": "Pročitajte najvažnije delove dugog teksta na svom jeziku."
   },
   "pro_upgrade_button_label": {
     "message": "Nadogradite na PRO"

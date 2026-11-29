@@ -1,4 +1,217 @@
 {
+  "subscription": {
+    "message": "구독"
+  },
+  "language_pairs": {
+    "message": "언어 쌍"
+  },
+  "save_language_pair": {
+    "message": "언어 쌍 저장"
+  },
+  "remove_language_pair": {
+    "message": "언어 쌍 삭제"
+  },
+  "show_translation_bar": {
+    "message": "번역 도구 모음 표시"
+  },
+  "translation_bar": {
+    "message": "번역 도구 모음"
+  },
+  "stop_page_translation": {
+    "message": "번역 끄기"
+  },
+  "auto_detect_language": {
+    "message": "자동 감지"
+  },
+  "always_local_files": {
+    "message": "로컬 파일 항상 번역 (대상 언어: { $lang })"
+  },
+  "more_actions": {
+    "message": "추가 작업"
+  },
+  "card_shadow": {
+    "message": "카드 그림자"
+  },
+  "type_shadow": {
+    "message": "텍스트 그림자"
+  },
+  "text_and_selections": {
+    "message": "입력한 텍스트와 선택 영역 번역 팝업"
+  },
+  "page_source_language": {
+    "message": "페이지 원문 언어"
+  },
+  "page_target_language": {
+    "message": "페이지를 번역할 언어"
+  },
+  "page_translation_provider": {
+    "message": "페이지 번역 서비스"
+  },
+  "text_source_language": {
+    "message": "입력하거나 선택한 텍스트의 원문 언어"
+  },
+  "text_target_language": {
+    "message": "입력하거나 선택한 텍스트를 번역할 언어"
+  },
+  "text_translation_provider": {
+    "message": "입력하거나 선택한 텍스트의 번역 서비스"
+  },
+  "text_reverse_language": {
+    "message": "입력하거나 선택한 텍스트의 역번역 언어"
+  },
+  "shared_favorite_source_languages": {
+    "message": "텍스트와 페이지에서 즐겨 쓰는 원문 언어"
+  },
+  "shared_favorite_target_languages": {
+    "message": "텍스트와 페이지에서 즐겨 쓰는 번역 언어"
+  },
+  "typing_delay_ms": {
+    "message": "입력 후 대기 시간(ms)"
+  },
+  "web_pages": {
+    "message": "웹페이지"
+  },
+  "translate_pdf_selection": {
+    "message": "선택한 텍스트를 번역할 수 있도록 XTranslate에서 PDF 열기"
+  },
+  "pages_pdf": {
+    "message": "웹페이지 및 PDF"
+  },
+  "selection_card": {
+    "message": "선택 영역 카드"
+  },
+  "keyboard_shortcuts": {
+    "message": "키보드 단축키"
+  },
+  "history_data": {
+    "message": "기록 및 데이터"
+  },
+  "app_interface": {
+    "message": "인터페이스"
+  },
+  "xtranslate_website": {
+    "message": "XTranslate 웹사이트"
+  },
+  "sign_in_to_xtranslate": {
+    "message": "XTranslate에 로그인"
+  },
+  "open_xtranslate_account": {
+    "message": "내 XTranslate 계정 열기"
+  },
+  "account_pro": {
+    "message": "계정 및 Pro"
+  },
+  "listen_original": {
+    "message": "원문 듣기"
+  },
+  "listen_translation": {
+    "message": "번역문 듣기"
+  },
+  "quick_search": {
+    "message": "설정 및 메뉴 검색"
+  },
+  "no_results": {
+    "message": "검색 결과 없음"
+  },
+  "saved_items": {
+    "message": "저장됨"
+  },
+  "save_item": {
+    "message": "저장"
+  },
+  "saved_item": {
+    "message": "저장됨"
+  },
+  "input_auto": {
+    "message": "입력할 때 번역"
+  },
+  "selection_limit": {
+    "message": "긴 선택 영역을 번역하기 전에 확인(글자 수)"
+  },
+  "interface_theme": {
+    "message": "인터페이스 테마"
+  },
+  "interface_language": {
+    "message": "인터페이스 언어"
+  },
+  "theme_system": {
+    "message": "시스템"
+  },
+  "theme_light": {
+    "message": "밝게"
+  },
+  "theme_dark": {
+    "message": "어둡게"
+  },
+  "box_shadow_blur": {
+    "message": "카드 그림자 흐림"
+  },
+  "google_domain": {
+    "message": "Google 번역 도메인"
+  },
+  "icon_position": {
+    "message": "선택 아이콘 위치"
+  },
+  "pro_voice": {
+    "message": "Pro 음성"
+  },
+  "keep_history": {
+    "message": "번역을 기록에 저장"
+  },
+  "always_this_site": {
+    "message": "이 사이트 항상 번역 (대상 언어: { $lang })"
+  },
+  "empty_history": {
+    "message": "번역 기록이 여기에 표시됩니다."
+  },
+  "empty_saved": {
+    "message": "번역을 저장하면 여기에서 찾을 수 있습니다."
+  },
+  "original_text": {
+    "message": "원문"
+  },
+  "result_text": {
+    "message": "번역"
+  },
+  "dictionary_title": {
+    "message": "사전"
+  },
+  "summary_title": {
+    "message": "요약"
+  },
+  "summary_example": {
+    "message": "요약 예시"
+  },
+  "summary_example_text": {
+    "message": "매일 조금씩 읽는 습관은 어휘력을 키우는 데 도움이 됩니다."
+  },
+  "copy_action": {
+    "message": "복사"
+  },
+  "copied_action": {
+    "message": "복사됨"
+  },
+  "advanced_settings": {
+    "message": "고급 설정"
+  },
+  "secondary_background": {
+    "message": "그라데이션 끝 색상"
+  },
+  "back_button": {
+    "message": "뒤로"
+  },
+  "case_auto": {
+    "message": "문장의 대소문자 맞추기"
+  },
+  "app_version": {
+    "message": "버전"
+  },
+  "theme_custom": {
+    "message": "사용자 지정"
+  },
+  "remove_entry": {
+    "message": "항목 삭제"
+  },
   "short_description": {
     "message": "웹 페이지의 텍스트를 쉽게 번역"
   },
@@ -534,7 +747,7 @@
     "message": "6가지 음성 선택이 가능한 AI 기반 인간 유사 텍스트 음성 변환 ({ $provider } 제공)"
   },
   "pro_version_ai_summarize_feature": {
-    "message": "모든 텍스트를 명확한 요약으로 변환 (더 빠른 학습 및 이해 촉진)"
+    "message": "긴 글의 핵심을 내 언어로 읽어 보세요."
   },
   "pro_upgrade_button_label": {
     "message": "PRO로 업그레이드"

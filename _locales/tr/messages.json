@@ -1,4 +1,217 @@
 {
+  "subscription": {
+    "message": "Abonelik"
+  },
+  "language_pairs": {
+    "message": "Dil çiftleri"
+  },
+  "save_language_pair": {
+    "message": "Dil çiftini kaydet"
+  },
+  "remove_language_pair": {
+    "message": "Dil çiftini kaldır"
+  },
+  "show_translation_bar": {
+    "message": "Çeviri çubuğunu göster"
+  },
+  "translation_bar": {
+    "message": "Çeviri çubuğu"
+  },
+  "stop_page_translation": {
+    "message": "Çeviriyi kapat"
+  },
+  "auto_detect_language": {
+    "message": "Otomatik algıla"
+  },
+  "always_local_files": {
+    "message": "Yerel dosyaları her zaman { $lang } diline çevir"
+  },
+  "more_actions": {
+    "message": "Diğer işlemler"
+  },
+  "card_shadow": {
+    "message": "Kart gölgesi"
+  },
+  "type_shadow": {
+    "message": "Metin gölgesi"
+  },
+  "text_and_selections": {
+    "message": "Yazılan metin ve seçili metin için açılır pencere"
+  },
+  "page_source_language": {
+    "message": "Sayfaların kaynak dili"
+  },
+  "page_target_language": {
+    "message": "Sayfaların çevrileceği dil"
+  },
+  "page_translation_provider": {
+    "message": "Sayfa çevirisi sağlayıcısı"
+  },
+  "text_source_language": {
+    "message": "Yazılan ve seçilen metnin kaynak dili"
+  },
+  "text_target_language": {
+    "message": "Yazılan ve seçilen metnin hedef dili"
+  },
+  "text_translation_provider": {
+    "message": "Yazılan ve seçilen metin için çeviri sağlayıcısı"
+  },
+  "text_reverse_language": {
+    "message": "Yazılan ve seçilen metin için ters çeviri dili"
+  },
+  "shared_favorite_source_languages": {
+    "message": "Metin ve sayfalar için favori kaynak diller"
+  },
+  "shared_favorite_target_languages": {
+    "message": "Metin ve sayfalar için favori hedef diller"
+  },
+  "typing_delay_ms": {
+    "message": "Yazdıktan sonra bekleme süresi (ms)"
+  },
+  "web_pages": {
+    "message": "Web sayfaları"
+  },
+  "translate_pdf_selection": {
+    "message": "Seçili metni çevirmek için PDF dosyalarını XTranslate ile aç"
+  },
+  "pages_pdf": {
+    "message": "Web sayfaları ve PDF"
+  },
+  "selection_card": {
+    "message": "Seçim kartı"
+  },
+  "keyboard_shortcuts": {
+    "message": "Klavye kısayolları"
+  },
+  "history_data": {
+    "message": "Geçmiş ve veriler"
+  },
+  "app_interface": {
+    "message": "Arayüz"
+  },
+  "xtranslate_website": {
+    "message": "XTranslate web sitesi"
+  },
+  "sign_in_to_xtranslate": {
+    "message": "XTranslate’e giriş yap"
+  },
+  "open_xtranslate_account": {
+    "message": "XTranslate hesabımı aç"
+  },
+  "account_pro": {
+    "message": "Hesap ve Pro"
+  },
+  "listen_original": {
+    "message": "Kaynak metni dinle"
+  },
+  "listen_translation": {
+    "message": "Çeviriyi dinle"
+  },
+  "quick_search": {
+    "message": "Ayar ve bölüm ara"
+  },
+  "no_results": {
+    "message": "Sonuç bulunamadı"
+  },
+  "saved_items": {
+    "message": "Kaydedilenler"
+  },
+  "save_item": {
+    "message": "Kaydet"
+  },
+  "saved_item": {
+    "message": "Kaydedildi"
+  },
+  "input_auto": {
+    "message": "Yazarken çevir"
+  },
+  "selection_limit": {
+    "message": "Uzun seçimleri çevirmeden önce sor (karakter)"
+  },
+  "interface_theme": {
+    "message": "Arayüz teması"
+  },
+  "interface_language": {
+    "message": "Arayüz dili"
+  },
+  "theme_system": {
+    "message": "Sistem"
+  },
+  "theme_light": {
+    "message": "Açık"
+  },
+  "theme_dark": {
+    "message": "Koyu"
+  },
+  "box_shadow_blur": {
+    "message": "Kart gölgesinin bulanıklığı"
+  },
+  "google_domain": {
+    "message": "Google çeviri alan adı"
+  },
+  "icon_position": {
+    "message": "Seçim simgesinin konumu"
+  },
+  "pro_voice": {
+    "message": "Pro sesi"
+  },
+  "keep_history": {
+    "message": "Çevirileri geçmişe kaydet"
+  },
+  "always_this_site": {
+    "message": "Bu siteyi her zaman { $lang } diline çevir"
+  },
+  "empty_history": {
+    "message": "Çevirileriniz burada görünecek."
+  },
+  "empty_saved": {
+    "message": "Burada bulmak için bir çeviri kaydedin."
+  },
+  "original_text": {
+    "message": "Kaynak metin"
+  },
+  "result_text": {
+    "message": "Çeviri"
+  },
+  "dictionary_title": {
+    "message": "Sözlük"
+  },
+  "summary_title": {
+    "message": "Özet"
+  },
+  "summary_example": {
+    "message": "Örnek özet"
+  },
+  "summary_example_text": {
+    "message": "Her gün biraz okumak zamanla kelime dağarcığını geliştirir."
+  },
+  "copy_action": {
+    "message": "Kopyala"
+  },
+  "copied_action": {
+    "message": "Kopyalandı"
+  },
+  "advanced_settings": {
+    "message": "Gelişmiş ayarlar"
+  },
+  "secondary_background": {
+    "message": "Geçişin bitiş rengi"
+  },
+  "back_button": {
+    "message": "Geri"
+  },
+  "case_auto": {
+    "message": "Cümlenin büyük ve küçük harf düzenini koru"
+  },
+  "app_version": {
+    "message": "Sürüm"
+  },
+  "theme_custom": {
+    "message": "Özel"
+  },
+  "remove_entry": {
+    "message": "Kaydı kaldır"
+  },
   "short_description": {
     "message": "Web sayfalarındaki metni kolayca çevirin"
   },
@@ -537,7 +750,7 @@
     "message": "6 ses seçeneği ile AI tabanlı insan benzeri metin okuma ({ $provider } tarafından desteklenmektedir)"
   },
   "pro_version_ai_summarize_feature": {
-    "message": "Herhangi bir metni net bir özete dönüştürün (daha hızlı öğrenmeyi ve anlamayı teşvik eder)"
+    "message": "Uzun bir metnin ana noktalarını kendi dilinizde okuyun."
   },
   "pro_upgrade_button_label": {
     "message": "PRO'ya yükselt"

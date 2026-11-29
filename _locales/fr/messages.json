@@ -1,4 +1,217 @@
 {
+  "subscription": {
+    "message": "Abonnement"
+  },
+  "language_pairs": {
+    "message": "Paires de langues"
+  },
+  "save_language_pair": {
+    "message": "Enregistrer la paire"
+  },
+  "remove_language_pair": {
+    "message": "Retirer la paire"
+  },
+  "show_translation_bar": {
+    "message": "Afficher la barre de traduction"
+  },
+  "translation_bar": {
+    "message": "Barre de traduction"
+  },
+  "stop_page_translation": {
+    "message": "Désactiver la traduction"
+  },
+  "auto_detect_language": {
+    "message": "Détection automatique"
+  },
+  "always_local_files": {
+    "message": "Toujours traduire les fichiers locaux en { $lang }"
+  },
+  "more_actions": {
+    "message": "Autres actions"
+  },
+  "card_shadow": {
+    "message": "Ombre de la carte"
+  },
+  "type_shadow": {
+    "message": "Ombre du texte"
+  },
+  "text_and_selections": {
+    "message": "Saisie de texte et fenêtre de traduction de la sélection"
+  },
+  "page_source_language": {
+    "message": "Langue d’origine des pages"
+  },
+  "page_target_language": {
+    "message": "Traduire les pages en"
+  },
+  "page_translation_provider": {
+    "message": "Service de traduction des pages"
+  },
+  "text_source_language": {
+    "message": "Langue source du texte saisi ou sélectionné"
+  },
+  "text_target_language": {
+    "message": "Langue cible du texte saisi ou sélectionné"
+  },
+  "text_translation_provider": {
+    "message": "Service de traduction du texte saisi ou sélectionné"
+  },
+  "text_reverse_language": {
+    "message": "Langue de traduction inverse du texte saisi ou sélectionné"
+  },
+  "shared_favorite_source_languages": {
+    "message": "Langues sources favorites pour le texte et les pages"
+  },
+  "shared_favorite_target_languages": {
+    "message": "Langues cibles favorites pour le texte et les pages"
+  },
+  "typing_delay_ms": {
+    "message": "Délai après la saisie (ms)"
+  },
+  "web_pages": {
+    "message": "Pages web"
+  },
+  "translate_pdf_selection": {
+    "message": "Ouvrir les PDF dans XTranslate pour traduire le texte sélectionné"
+  },
+  "pages_pdf": {
+    "message": "Pages web et PDF"
+  },
+  "selection_card": {
+    "message": "Carte de sélection"
+  },
+  "keyboard_shortcuts": {
+    "message": "Raccourcis clavier"
+  },
+  "history_data": {
+    "message": "Historique et données"
+  },
+  "app_interface": {
+    "message": "Interface"
+  },
+  "xtranslate_website": {
+    "message": "Site de XTranslate"
+  },
+  "sign_in_to_xtranslate": {
+    "message": "Se connecter à XTranslate"
+  },
+  "open_xtranslate_account": {
+    "message": "Accéder à mon compte XTranslate"
+  },
+  "account_pro": {
+    "message": "Compte et Pro"
+  },
+  "listen_original": {
+    "message": "Écouter l’original"
+  },
+  "listen_translation": {
+    "message": "Écouter la traduction"
+  },
+  "quick_search": {
+    "message": "Rechercher un réglage ou une rubrique"
+  },
+  "no_results": {
+    "message": "Aucun résultat"
+  },
+  "saved_items": {
+    "message": "Enregistrés"
+  },
+  "save_item": {
+    "message": "Enregistrer"
+  },
+  "saved_item": {
+    "message": "Enregistré"
+  },
+  "input_auto": {
+    "message": "Traduire pendant la saisie"
+  },
+  "selection_limit": {
+    "message": "Demander confirmation pour les sélections longues (caractères)"
+  },
+  "interface_theme": {
+    "message": "Thème de l’interface"
+  },
+  "interface_language": {
+    "message": "Langue de l’interface"
+  },
+  "theme_system": {
+    "message": "Système"
+  },
+  "theme_light": {
+    "message": "Clair"
+  },
+  "theme_dark": {
+    "message": "Sombre"
+  },
+  "box_shadow_blur": {
+    "message": "Flou de l’ombre de la carte"
+  },
+  "google_domain": {
+    "message": "Domaine de traduction Google"
+  },
+  "icon_position": {
+    "message": "Position de l’icône de sélection"
+  },
+  "pro_voice": {
+    "message": "Voix Pro"
+  },
+  "keep_history": {
+    "message": "Conserver les traductions dans l’historique"
+  },
+  "always_this_site": {
+    "message": "Toujours traduire ce site en { $lang }"
+  },
+  "empty_history": {
+    "message": "Vos traductions apparaîtront ici."
+  },
+  "empty_saved": {
+    "message": "Enregistrez une traduction pour la retrouver ici."
+  },
+  "original_text": {
+    "message": "Original"
+  },
+  "result_text": {
+    "message": "Traduction"
+  },
+  "dictionary_title": {
+    "message": "Dictionnaire"
+  },
+  "summary_title": {
+    "message": "Résumé"
+  },
+  "summary_example": {
+    "message": "Exemple de résumé"
+  },
+  "summary_example_text": {
+    "message": "Lire un peu chaque jour enrichit progressivement le vocabulaire."
+  },
+  "copy_action": {
+    "message": "Copier"
+  },
+  "copied_action": {
+    "message": "Copié"
+  },
+  "advanced_settings": {
+    "message": "Réglages avancés"
+  },
+  "secondary_background": {
+    "message": "Couleur de fin du dégradé"
+  },
+  "back_button": {
+    "message": "Retour"
+  },
+  "case_auto": {
+    "message": "Adapter la casse des phrases"
+  },
+  "app_version": {
+    "message": "Version"
+  },
+  "theme_custom": {
+    "message": "Personnalisé"
+  },
+  "remove_entry": {
+    "message": "Supprimer l’entrée"
+  },
   "short_description": {
     "message": "Traduisez facilement le texte sur les pages web"
   },
@@ -534,7 +747,7 @@
     "message": "Synthèse vocale de type humain basée sur l'IA avec 6 voix au choix (propulsé par { $provider })"
   },
   "pro_version_ai_summarize_feature": {
-    "message": "Transformez n'importe quel texte en un résumé clair (favorise un apprentissage et une compréhension plus rapides)"
+    "message": "Retrouvez l’essentiel d’un long texte dans votre langue."
   },
   "pro_upgrade_button_label": {
     "message": "Passer à PRO"

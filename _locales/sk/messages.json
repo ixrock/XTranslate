@@ -1,4 +1,217 @@
 {
+  "subscription": {
+    "message": "Predplatné"
+  },
+  "language_pairs": {
+    "message": "Jazykové páry"
+  },
+  "save_language_pair": {
+    "message": "Uložiť jazykový pár"
+  },
+  "remove_language_pair": {
+    "message": "Odstrániť jazykový pár"
+  },
+  "show_translation_bar": {
+    "message": "Zobraziť panel prekladu"
+  },
+  "translation_bar": {
+    "message": "Panel prekladu"
+  },
+  "stop_page_translation": {
+    "message": "Vypnúť preklad"
+  },
+  "auto_detect_language": {
+    "message": "Automaticky rozpoznať"
+  },
+  "always_local_files": {
+    "message": "Vždy prekladať lokálne súbory (cieľový jazyk: { $lang })"
+  },
+  "more_actions": {
+    "message": "Ďalšie akcie"
+  },
+  "card_shadow": {
+    "message": "Tieň karty"
+  },
+  "type_shadow": {
+    "message": "Tieň textu"
+  },
+  "text_and_selections": {
+    "message": "Zadaný text a okno pre výber textu"
+  },
+  "page_source_language": {
+    "message": "Zdrojový jazyk stránok"
+  },
+  "page_target_language": {
+    "message": "Cieľový jazyk stránok"
+  },
+  "page_translation_provider": {
+    "message": "Prekladač stránok"
+  },
+  "text_source_language": {
+    "message": "Zdrojový jazyk zadaného a vybraného textu"
+  },
+  "text_target_language": {
+    "message": "Cieľový jazyk zadaného a vybraného textu"
+  },
+  "text_translation_provider": {
+    "message": "Prekladač zadaného a vybraného textu"
+  },
+  "text_reverse_language": {
+    "message": "Jazyk spätného prekladu zadaného a vybraného textu"
+  },
+  "shared_favorite_source_languages": {
+    "message": "Obľúbené zdrojové jazyky pre text a stránky"
+  },
+  "shared_favorite_target_languages": {
+    "message": "Obľúbené cieľové jazyky pre text a stránky"
+  },
+  "typing_delay_ms": {
+    "message": "Oneskorenie po zadaní textu (ms)"
+  },
+  "web_pages": {
+    "message": "Webové stránky"
+  },
+  "translate_pdf_selection": {
+    "message": "Otvárať súbory PDF v XTranslate na preklad vybraného textu"
+  },
+  "pages_pdf": {
+    "message": "Webové stránky a PDF"
+  },
+  "selection_card": {
+    "message": "Karta výberu"
+  },
+  "keyboard_shortcuts": {
+    "message": "Klávesové skratky"
+  },
+  "history_data": {
+    "message": "História a údaje"
+  },
+  "app_interface": {
+    "message": "Rozhranie"
+  },
+  "xtranslate_website": {
+    "message": "Web XTranslate"
+  },
+  "sign_in_to_xtranslate": {
+    "message": "Prihlásiť sa do XTranslate"
+  },
+  "open_xtranslate_account": {
+    "message": "Otvoriť môj účet XTranslate"
+  },
+  "account_pro": {
+    "message": "Účet a Pro"
+  },
+  "listen_original": {
+    "message": "Vypočuť si originál"
+  },
+  "listen_translation": {
+    "message": "Vypočuť si preklad"
+  },
+  "quick_search": {
+    "message": "Hľadať nastavenia a sekcie"
+  },
+  "no_results": {
+    "message": "Nič sa nenašlo"
+  },
+  "saved_items": {
+    "message": "Uložené"
+  },
+  "save_item": {
+    "message": "Uložiť"
+  },
+  "saved_item": {
+    "message": "Uložené"
+  },
+  "input_auto": {
+    "message": "Prekladať pri písaní"
+  },
+  "selection_limit": {
+    "message": "Potvrdiť preklad dlhého výberu (znaky)"
+  },
+  "interface_theme": {
+    "message": "Motív rozhrania"
+  },
+  "interface_language": {
+    "message": "Jazyk rozhrania"
+  },
+  "theme_system": {
+    "message": "Systémová"
+  },
+  "theme_light": {
+    "message": "Svetlá"
+  },
+  "theme_dark": {
+    "message": "Tmavá"
+  },
+  "box_shadow_blur": {
+    "message": "Rozmazanie tieňa karty"
+  },
+  "google_domain": {
+    "message": "Doména prekladača Google"
+  },
+  "icon_position": {
+    "message": "Poloha ikony výberu"
+  },
+  "pro_voice": {
+    "message": "Hlas Pro"
+  },
+  "keep_history": {
+    "message": "Ukladať preklady do histórie"
+  },
+  "always_this_site": {
+    "message": "Vždy prekladať túto lokalitu (cieľový jazyk: { $lang })"
+  },
+  "empty_history": {
+    "message": "Tu sa zobrazia vaše preklady."
+  },
+  "empty_saved": {
+    "message": "Uložte si preklad a nájdete ho tu."
+  },
+  "original_text": {
+    "message": "Originál"
+  },
+  "result_text": {
+    "message": "Preklad"
+  },
+  "dictionary_title": {
+    "message": "Slovník"
+  },
+  "summary_title": {
+    "message": "Zhrnutie"
+  },
+  "summary_example": {
+    "message": "Ukážkové zhrnutie"
+  },
+  "summary_example_text": {
+    "message": "Každodenné krátke čítanie postupne rozširuje slovnú zásobu."
+  },
+  "copy_action": {
+    "message": "Kopírovať"
+  },
+  "copied_action": {
+    "message": "Skopírované"
+  },
+  "advanced_settings": {
+    "message": "Rozšírené nastavenia"
+  },
+  "secondary_background": {
+    "message": "Koncová farba prechodu"
+  },
+  "back_button": {
+    "message": "Späť"
+  },
+  "case_auto": {
+    "message": "Prispôsobiť veľkosť písmen vo vetách"
+  },
+  "app_version": {
+    "message": "Verzia"
+  },
+  "theme_custom": {
+    "message": "Vlastná"
+  },
+  "remove_entry": {
+    "message": "Odstrániť záznam"
+  },
   "short_description": {
     "message": "Jednoduchý preklad textu na webových stránkach"
   },
@@ -531,7 +744,7 @@
     "message": "Prevod textu na reč založený na AS s výberom 6 hlasov (pomocou { $provider })"
   },
   "pro_version_ai_summarize_feature": {
-    "message": "Premeňte akýkoľvek text na prehľadné zhrnutie (podporuje rýchlejšie učenie a pochopenie)"
+    "message": "Prečítajte si hlavné body dlhého textu vo svojom jazyku."
   },
   "pro_upgrade_button_label": {
     "message": "Upgradovať na PRO"

@@ -1,4 +1,3 @@
-import "./footer.scss"
 import React from "react";
 import { observer } from "mobx-react";
 import { getExtensionUrl } from "@/config";
@@ -29,12 +28,7 @@ export class Footer extends React.Component {
 
   render() {
     return (
-      <div className="Footer flex gaps">
-        <div className="social-icons">
-          {getMessage("share_with_friends")}:{" "}
-          <CopyToClipboardIcon iconName="share" content={this.shareText}/>
-        </div>
-      </div>
+      <CopyToClipboardIcon iconName="share" tooltip={getMessage("share_with_friends")} content={this.shareText}/>
     );
   }
 }

@@ -8,7 +8,8 @@ export const userSubscriptionRefreshAction = createIsomorphicAction({
     await userStore.whenReady;
 
     if (userStore.cacheResetRequired || force) {
-      return await userStore.loadSubscriptionSafe();
+      await userStore.loadSubscriptionSafe();
     }
+    return userStore.isProActive;
   }
 });

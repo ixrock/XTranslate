@@ -37,6 +37,7 @@ export class XTranslatePro extends Translator {
   override publicUrl = websiteURL;
   override apiUrl = `${websiteURL}/api`;
   public subscribePageUrl = `${websiteURL}/subscribe`;
+  public billingPageUrl = `${websiteURL}/billing`;
   public loginUrl = `${websiteURL}/api/auth/signin?callbackUrl=/billing`;
 
   private disconnectTtsStream?: () => void;
@@ -559,6 +560,7 @@ export class XTranslatePro extends Translator {
   }
 
   private async streamBlobAudio(blob: Blob): Promise<boolean> {
+    const playbackId = XTranslatePro.playbackId;
     const contentType = blob.type || "audio/mpeg";
     if (!window.MediaSource || !MediaSource.isTypeSupported(contentType)) {
       return false;
@@ -625,6 +627,11 @@ export class XTranslatePro extends Translator {
         const reader = blob.stream().getReader();
         const readNext = (): void => {
           void reader.read().then(({ done, value }) => {
+            if (playbackId !== XTranslatePro.playbackId) {
+              resolveOnce(false);
+              void reader.cancel();
+              return;
+            }
             if (done) {
               streamFinished = true;
               processQueue();
@@ -689,8 +696,10 @@ export class XTranslatePro extends Translator {
       return false;
     }
 
+    const playbackId = XTranslatePro.playbackId;
     const requestBody = await this.getTtsRequestBody(text, voice);
     const cachedBlob = await this.getCachedBlob(requestBody);
+    if (playbackId !== XTranslatePro.playbackId) return false;
     if (cachedBlob) {
       return this.streamBlobAudio(cachedBlob);
     }
@@ -699,6 +708,7 @@ export class XTranslatePro extends Translator {
     if (inFlightRequest) {
       try {
         const inFlightBlob = await inFlightRequest;
+        if (playbackId !== XTranslatePro.playbackId) return false;
         return this.streamBlobAudio(inFlightBlob);
       } catch {
         return false;
@@ -743,7 +753,7 @@ export class XTranslatePro extends Translator {
       const onDisconnect = () => {
         if (this.disconnectTtsStream === disconnect) this.disconnectTtsStream = undefined;
         if (!portFinished) rejectBlob(new Error("TTS stream has been disconnected"));
-        if (!streamStarted) resolveOnce(false);
+        if (!audioStarted) resolveOnce(false);
       };
       const disconnect = () => {
         // Chrome only notifies the other end when we disconnect our own port.
@@ -840,7 +850,7 @@ export class XTranslatePro extends Translator {
           streamStarted = true;
           processQueue();
 
-          if (!audioStarted) {
+          if (!audioStarted && playbackId === XTranslatePro.playbackId) {
             audioStarted = true;
             resolveOnce(true);
             void this.audio.play().catch((error: unknown): void => {

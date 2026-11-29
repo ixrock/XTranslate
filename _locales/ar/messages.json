@@ -1,4 +1,217 @@
 {
+  "subscription": {
+    "message": "الاشتراك"
+  },
+  "language_pairs": {
+    "message": "أزواج اللغات"
+  },
+  "save_language_pair": {
+    "message": "حفظ زوج اللغات"
+  },
+  "remove_language_pair": {
+    "message": "إزالة زوج اللغات"
+  },
+  "show_translation_bar": {
+    "message": "إظهار شريط الترجمة"
+  },
+  "translation_bar": {
+    "message": "شريط الترجمة"
+  },
+  "stop_page_translation": {
+    "message": "إيقاف الترجمة"
+  },
+  "auto_detect_language": {
+    "message": "اكتشاف تلقائي"
+  },
+  "always_local_files": {
+    "message": "ترجمة الملفات المحلية دائمًا إلى { $lang }"
+  },
+  "more_actions": {
+    "message": "إجراءات أخرى"
+  },
+  "card_shadow": {
+    "message": "ظل البطاقة"
+  },
+  "type_shadow": {
+    "message": "ظل النص"
+  },
+  "text_and_selections": {
+    "message": "النص المُدخَل ونافذة ترجمة النص المحدد"
+  },
+  "page_source_language": {
+    "message": "اللغة الأصلية للصفحات"
+  },
+  "page_target_language": {
+    "message": "لغة ترجمة الصفحات"
+  },
+  "page_translation_provider": {
+    "message": "خدمة ترجمة الصفحات"
+  },
+  "text_source_language": {
+    "message": "اللغة الأصلية للنص المُدخَل أو المحدد"
+  },
+  "text_target_language": {
+    "message": "لغة ترجمة النص المُدخَل أو المحدد"
+  },
+  "text_translation_provider": {
+    "message": "خدمة ترجمة النص المُدخَل أو المحدد"
+  },
+  "text_reverse_language": {
+    "message": "لغة الترجمة العكسية للنص المُدخَل أو المحدد"
+  },
+  "shared_favorite_source_languages": {
+    "message": "لغات المصدر المفضلة للنصوص والصفحات"
+  },
+  "shared_favorite_target_languages": {
+    "message": "لغات الترجمة المفضلة للنصوص والصفحات"
+  },
+  "typing_delay_ms": {
+    "message": "مدة الانتظار بعد الكتابة (مللي ثانية)"
+  },
+  "web_pages": {
+    "message": "صفحات الويب"
+  },
+  "translate_pdf_selection": {
+    "message": "فتح ملفات PDF في XTranslate لترجمة النص المحدد"
+  },
+  "pages_pdf": {
+    "message": "صفحات الويب وملفات PDF"
+  },
+  "selection_card": {
+    "message": "بطاقة النص المحدد"
+  },
+  "keyboard_shortcuts": {
+    "message": "اختصارات لوحة المفاتيح"
+  },
+  "history_data": {
+    "message": "السجل والبيانات"
+  },
+  "app_interface": {
+    "message": "الواجهة"
+  },
+  "xtranslate_website": {
+    "message": "موقع XTranslate"
+  },
+  "sign_in_to_xtranslate": {
+    "message": "تسجيل الدخول إلى XTranslate"
+  },
+  "open_xtranslate_account": {
+    "message": "فتح حساب XTranslate"
+  },
+  "account_pro": {
+    "message": "الحساب وPro"
+  },
+  "listen_original": {
+    "message": "الاستماع إلى النص الأصلي"
+  },
+  "listen_translation": {
+    "message": "الاستماع إلى الترجمة"
+  },
+  "quick_search": {
+    "message": "البحث في الإعدادات والأقسام"
+  },
+  "no_results": {
+    "message": "لا توجد نتائج"
+  },
+  "saved_items": {
+    "message": "المحفوظات"
+  },
+  "save_item": {
+    "message": "حفظ"
+  },
+  "saved_item": {
+    "message": "تم الحفظ"
+  },
+  "input_auto": {
+    "message": "الترجمة أثناء الكتابة"
+  },
+  "selection_limit": {
+    "message": "طلب التأكيد قبل ترجمة النصوص الطويلة (عدد الأحرف)"
+  },
+  "interface_theme": {
+    "message": "سمة الواجهة"
+  },
+  "interface_language": {
+    "message": "لغة الواجهة"
+  },
+  "theme_system": {
+    "message": "النظام"
+  },
+  "theme_light": {
+    "message": "فاتح"
+  },
+  "theme_dark": {
+    "message": "داكن"
+  },
+  "box_shadow_blur": {
+    "message": "تمويه ظل البطاقة"
+  },
+  "google_domain": {
+    "message": "نطاق ترجمة Google"
+  },
+  "icon_position": {
+    "message": "موضع أيقونة التحديد"
+  },
+  "pro_voice": {
+    "message": "صوت Pro"
+  },
+  "keep_history": {
+    "message": "حفظ الترجمات في السجل"
+  },
+  "always_this_site": {
+    "message": "ترجمة هذا الموقع دائمًا إلى { $lang }"
+  },
+  "empty_history": {
+    "message": "ستظهر ترجماتك هنا."
+  },
+  "empty_saved": {
+    "message": "احفظ ترجمة للعثور عليها هنا."
+  },
+  "original_text": {
+    "message": "النص الأصلي"
+  },
+  "result_text": {
+    "message": "الترجمة"
+  },
+  "dictionary_title": {
+    "message": "القاموس"
+  },
+  "summary_title": {
+    "message": "الملخص"
+  },
+  "summary_example": {
+    "message": "مثال على ملخص"
+  },
+  "summary_example_text": {
+    "message": "تساعد القراءة قليلًا كل يوم على توسيع المفردات بمرور الوقت."
+  },
+  "copy_action": {
+    "message": "نسخ"
+  },
+  "copied_action": {
+    "message": "تم النسخ"
+  },
+  "advanced_settings": {
+    "message": "إعدادات متقدمة"
+  },
+  "secondary_background": {
+    "message": "لون نهاية التدرج"
+  },
+  "back_button": {
+    "message": "رجوع"
+  },
+  "case_auto": {
+    "message": "مطابقة حالة الأحرف في الجملة"
+  },
+  "app_version": {
+    "message": "الإصدار"
+  },
+  "theme_custom": {
+    "message": "مخصص"
+  },
+  "remove_entry": {
+    "message": "حذف الإدخال"
+  },
   "short_description": {
     "message": "ترجمة النصوص على صفحات الويب بسهولة"
   },
@@ -534,7 +747,7 @@
     "message": "تحويل نص إلى كلام شبيه بالبشر مع 6 أصوات للاختيار (بدعم من { $provider })"
   },
   "pro_version_ai_summarize_feature": {
-    "message": "حول أي نص إلى ملخص موجز (يعزز التعلم والفهم السريع)"
+    "message": "اقرأ أهم النقاط في نص طويل بلغتك."
   },
   "pro_upgrade_button_label": {
     "message": "الترقية إلى PRO"

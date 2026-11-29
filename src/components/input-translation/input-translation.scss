@@ -1,109 +1,40 @@
-@use "../colors" as *;
-@use "../mixins" as *;
-
 .InputTranslation {
-  .input {
-    @include hidden-scrollbar;
-    flex: 1;
-
-    label {
-      padding-bottom: var(--theme-spacing-half);
-    }
-
-    a {
-      cursor: pointer;
-    }
-  }
-
-  .rememberTextIcon {
-    &.active {
-      opacity: .5;
-    }
-  }
-
-  .source-languages {
-    .link:not(:last-child) {
-      margin-right: .25em;
-
-      &:after {
-        content: ",";
-      }
-    }
-  }
-
-  .translation-results {
-    &.rtl {
-      direction: rtl;
-    }
-
-    .translation {
-      margin-bottom: var(--theme-spacing);
-
-      .value {
-        white-space: pre-line;
-        overflow: auto;
-      }
-
-      .transcription {
-        margin-left: var(--theme-spacing-half);
-        opacity: .75;
-      }
-    }
-
-    .lang {
-      padding-left: var(--theme-spacing);
-      white-space: nowrap;
-      line-height: 2;
-      opacity: .5;
-    }
-
-    .link {
-      @include pseudo-link;
-    }
-
-    .dictionary {
-      margin-top: var(--theme-spacing);
-
-      * {
-        vertical-align: top;
-      }
-
-      .word-type {
-        font-weight: bold;
-        padding: var(--theme-spacing-half);
-      }
-
-      .word {
-        padding: 0 var(--theme-spacing-double);
-      }
-
-      .word-meanings {
-      }
-    }
-  }
-
-  .translation-error {
-    color: $red-300;
-
-    * {
-      color: inherit;
-    }
-  }
-
-  .ttsPaused {
-    opacity: .5;
-
-    &:after {
-      content: "";
-      border-left: 3px solid;
-      border-right: 3px solid;
-      display: block;
-      width: 10px;
-      height: 50%;
-    }
-  }
-
-  .hint {
-    opacity: .55;
-  }
+  display: grid; gap: 12px;
+  .SelectLanguage { align-items: center; gap: 12px; }
+  .SelectLanguage > div { min-width: 0; }
+  .SelectLanguage small, .card-heading, .provider-row small { font-size: 12px; font-weight: 550; color: var(--theme-color-text2); }
+  .SelectLanguage small { margin-bottom: 3px; }
+  .source-card, .result-card { border-radius: 12px; padding: 14px; }
+  .source-card { border: 1px solid var(--theme-border-color); }
+  .source-card:focus-within { border-color: var(--theme-color-primary); }
+  .source-card textarea { width: 100%; resize: vertical; min-height: 62px; max-height: 32vh; padding: 6px 0; outline: none; background: transparent; font: inherit; line-height: 1.55; }
+  .card-heading, .result-actions, .source-actions, .workspace-action, .quiet-icon { display: flex; align-items: center; gap: 7px; }
+  .card-heading { justify-content: space-between; margin-bottom: 3px; }
+  .quiet-icon { padding: 3px; background: transparent; color: var(--theme-color-text2); }
+  .source-actions, .result-actions { flex-wrap: wrap; margin-top: 6px; }
+  .workspace-action { color: var(--theme-color-primary); padding: 7px 11px; font-size: 13px; font-weight: 600; }
+  .workspace-action:hover { background: var(--surface-soft); }
+  .workspace-action.primary { color: white; background: #6740b0; }
+  .workspace-action kbd { font: inherit; font-size: 11px; opacity: .85; }
+  .workspace-action:disabled { opacity: .55; cursor: default; }
+  .result-region:empty { display: none; }
+  .result-region { display: grid; gap: 8px; }
+  .result-card { background: var(--surface-result); overflow-wrap: anywhere; }
+  .result-card p { white-space: pre-wrap; }
+  .result-card .value { font-size: 19px; line-height: 1.55; }
+  .result-card h2 { font-size: 14px; margin-bottom: .3em; }
+  .transcription, .word-type { font-size: 13px; color: var(--theme-color-text2); }
+  .dictionary { padding-top: 10px; }
+  summary { cursor: pointer; font-size: 13px; font-weight: 600; }
+  table { width: 100%; font-size: 14px; }
+  td { vertical-align: top; padding: 2px; }
+  .link { color: var(--theme-color-primary); background: transparent; }
+  .provider-row { margin-inline-start: auto; }
+  .provider-row small { display: none; }
+  .provider-row > div { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; }
+  .provider-row > div > div { min-width: 104px; }
+  .summary-action.featured { background: var(--surface-soft); border-radius: 9px; }
+  .summary-action small { font-size: 11px; }
+  .summary-example { padding: 10px; p { margin: .4em 0; } }
+  .translation-error { color: light-dark(#9b241c, #ffafa7); overflow-wrap: anywhere; }
 }

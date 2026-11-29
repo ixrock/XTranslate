@@ -20,7 +20,6 @@
   padding: 0;
   margin: 0;
   border: 0;
-  outline: none;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -73,10 +72,11 @@ h4 {
 #XTranslateWindowApp {
   //@include custom-scrollbar($overlay: true);
   margin: auto;
-  min-width: var(--theme-content-min-width);
+  min-width: min(100vw, var(--theme-content-min-width));
   max-width: var(--theme-content-width);
   min-height: var(--theme-content-height);
-  padding: var(--theme-spacing-double) calc(var(--theme-spacing) * 3);
+  padding: 10px 18px 16px;
+  width: 100%;
 }
 
 .PageContent {
@@ -88,3 +88,15 @@ h4 {
     text-align: center;
   }
 }
+
+html[data-view="popup"] { min-width: var(--theme-content-min-width); }
+body { line-height: 1.45; }
+.App button { font: inherit; cursor: pointer; }
+.app-header button, .settings-home button, .settings-section button, .site-action, .workspace-action, .history-tabs button {
+  font: inherit; color: inherit; background: transparent; border-radius: 8px;
+}
+.App :focus-visible, dialog :focus-visible { outline: 2px solid var(--theme-color-primary); outline-offset: 2px; }
+.site-action { display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 0; text-align: start; }
+.site-domain { color: var(--theme-color-text2); margin-inline-start: auto; font-size: 12px; overflow-wrap: anywhere; }
+.site-action[aria-pressed=true] { color: var(--theme-color-primary); }
+.site-action small { display: block; color: var(--theme-color-text2); }

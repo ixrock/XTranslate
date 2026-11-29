@@ -10,6 +10,7 @@ import { cssNames, IClassName } from "@/utils";
 export interface SelectVoiceProps {
   className?: IClassName;
   currentIndex?: number;
+  inputId?: string;
   onChange?(voiceIndex: number): void;
 }
 
@@ -51,6 +52,8 @@ export class SelectVoice extends React.Component<SelectVoiceProps> {
     return (
       <div className={cssNames(styles.SelectVoice, className)}>
         <ReactSelect
+          inputId={this.props.inputId}
+          aria-label={getMessage("tts_default_system_voice")}
           menuPlacement="auto"
           placeholder={getMessage("tts_select_voice_title")}
           value={this.selectedVoice}

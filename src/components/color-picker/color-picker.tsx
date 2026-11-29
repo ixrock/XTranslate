@@ -5,6 +5,8 @@ import { cssNames, IClassName, noop } from "@/utils";
 import { toCssColor } from "@/utils/toCssColor";
 
 export interface Props {
+  id?: string;
+  label?: string;
   className?: IClassName;
   disabled?: boolean
   defaultOpen?: boolean;
@@ -94,7 +96,9 @@ export class ColorPicker extends React.Component<Props, State> {
             onChange={this.onChange}
           />
         )}
-        <span
+        <button
+          type="button" id={this.props.id} aria-label={this.props.label}
+          disabled={disabled} aria-expanded={isOpen}
           className={styles.value}
           style={{ color }}
           onClick={this.toggle}

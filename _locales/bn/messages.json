@@ -1,4 +1,217 @@
 {
+  "subscription": {
+    "message": "সাবস্ক্রিপশন"
+  },
+  "language_pairs": {
+    "message": "ভাষার জোড়া"
+  },
+  "save_language_pair": {
+    "message": "ভাষার জোড়া সংরক্ষণ করুন"
+  },
+  "remove_language_pair": {
+    "message": "ভাষার জোড়া সরান"
+  },
+  "show_translation_bar": {
+    "message": "অনুবাদ বার দেখান"
+  },
+  "translation_bar": {
+    "message": "অনুবাদ বার"
+  },
+  "stop_page_translation": {
+    "message": "অনুবাদ বন্ধ করুন"
+  },
+  "auto_detect_language": {
+    "message": "স্বয়ংক্রিয় শনাক্তকরণ"
+  },
+  "always_local_files": {
+    "message": "স্থানীয় ফাইল সবসময় { $lang }-এ অনুবাদ করুন"
+  },
+  "more_actions": {
+    "message": "আরও বিকল্প"
+  },
+  "card_shadow": {
+    "message": "কার্ডের ছায়া"
+  },
+  "type_shadow": {
+    "message": "লেখার ছায়া"
+  },
+  "text_and_selections": {
+    "message": "টাইপ করা লেখা ও নির্বাচিত লেখার অনুবাদ পপআপ"
+  },
+  "page_source_language": {
+    "message": "পৃষ্ঠার মূল ভাষা"
+  },
+  "page_target_language": {
+    "message": "যে ভাষায় পৃষ্ঠা অনুবাদ হবে"
+  },
+  "page_translation_provider": {
+    "message": "পৃষ্ঠা অনুবাদের পরিষেবা"
+  },
+  "text_source_language": {
+    "message": "টাইপ করা বা নির্বাচিত লেখার মূল ভাষা"
+  },
+  "text_target_language": {
+    "message": "যে ভাষায় টাইপ করা বা নির্বাচিত লেখা অনুবাদ হবে"
+  },
+  "text_translation_provider": {
+    "message": "টাইপ করা বা নির্বাচিত লেখা অনুবাদের পরিষেবা"
+  },
+  "text_reverse_language": {
+    "message": "টাইপ করা বা নির্বাচিত লেখার বিপরীত অনুবাদের ভাষা"
+  },
+  "shared_favorite_source_languages": {
+    "message": "লেখা ও পৃষ্ঠার জন্য পছন্দের উৎস ভাষা"
+  },
+  "shared_favorite_target_languages": {
+    "message": "লেখা ও পৃষ্ঠার জন্য পছন্দের লক্ষ্য ভাষা"
+  },
+  "typing_delay_ms": {
+    "message": "টাইপ করার পর অপেক্ষার সময় (মিলিসেকেন্ড)"
+  },
+  "web_pages": {
+    "message": "ওয়েব পৃষ্ঠা"
+  },
+  "translate_pdf_selection": {
+    "message": "নির্বাচিত লেখা অনুবাদ করতে XTranslate-এ PDF খুলুন"
+  },
+  "pages_pdf": {
+    "message": "ওয়েব পৃষ্ঠা ও PDF"
+  },
+  "selection_card": {
+    "message": "নির্বাচিত লেখার কার্ড"
+  },
+  "keyboard_shortcuts": {
+    "message": "কিবোর্ড শর্টকাট"
+  },
+  "history_data": {
+    "message": "ইতিহাস ও ডেটা"
+  },
+  "app_interface": {
+    "message": "ইন্টারফেস"
+  },
+  "xtranslate_website": {
+    "message": "XTranslate ওয়েবসাইট"
+  },
+  "sign_in_to_xtranslate": {
+    "message": "XTranslate-এ সাইন ইন করুন"
+  },
+  "open_xtranslate_account": {
+    "message": "আমার XTranslate অ্যাকাউন্ট খুলুন"
+  },
+  "account_pro": {
+    "message": "অ্যাকাউন্ট ও Pro"
+  },
+  "listen_original": {
+    "message": "মূল লেখা শুনুন"
+  },
+  "listen_translation": {
+    "message": "অনুবাদ শুনুন"
+  },
+  "quick_search": {
+    "message": "সেটিংস ও বিভাগ খুঁজুন"
+  },
+  "no_results": {
+    "message": "কিছু পাওয়া যায়নি"
+  },
+  "saved_items": {
+    "message": "সংরক্ষিত"
+  },
+  "save_item": {
+    "message": "সংরক্ষণ করুন"
+  },
+  "saved_item": {
+    "message": "সংরক্ষিত"
+  },
+  "input_auto": {
+    "message": "টাইপ করার সময় অনুবাদ করুন"
+  },
+  "selection_limit": {
+    "message": "দীর্ঘ নির্বাচন অনুবাদের আগে জিজ্ঞাসা করুন (অক্ষর সংখ্যা)"
+  },
+  "interface_theme": {
+    "message": "ইন্টারফেসের থিম"
+  },
+  "interface_language": {
+    "message": "ইন্টারফেসের ভাষা"
+  },
+  "theme_system": {
+    "message": "সিস্টেম"
+  },
+  "theme_light": {
+    "message": "হালকা"
+  },
+  "theme_dark": {
+    "message": "গাঢ়"
+  },
+  "box_shadow_blur": {
+    "message": "কার্ডের ছায়ার ঝাপসা ভাব"
+  },
+  "google_domain": {
+    "message": "Google অনুবাদের ডোমেন"
+  },
+  "icon_position": {
+    "message": "নির্বাচন আইকনের অবস্থান"
+  },
+  "pro_voice": {
+    "message": "Pro কণ্ঠস্বর"
+  },
+  "keep_history": {
+    "message": "ইতিহাসে অনুবাদ সংরক্ষণ করুন"
+  },
+  "always_this_site": {
+    "message": "এই সাইটটি সবসময় { $lang }-এ অনুবাদ করুন"
+  },
+  "empty_history": {
+    "message": "আপনার অনুবাদ এখানে দেখা যাবে।"
+  },
+  "empty_saved": {
+    "message": "এখানে খুঁজে পেতে অনুবাদটি সংরক্ষণ করুন।"
+  },
+  "original_text": {
+    "message": "মূল লেখা"
+  },
+  "result_text": {
+    "message": "অনুবাদ"
+  },
+  "dictionary_title": {
+    "message": "অভিধান"
+  },
+  "summary_title": {
+    "message": "সারাংশ"
+  },
+  "summary_example": {
+    "message": "সারাংশের উদাহরণ"
+  },
+  "summary_example_text": {
+    "message": "প্রতিদিন অল্প পড়ার অভ্যাস ধীরে ধীরে শব্দভান্ডার বাড়াতে সাহায্য করে।"
+  },
+  "copy_action": {
+    "message": "কপি করুন"
+  },
+  "copied_action": {
+    "message": "কপি করা হয়েছে"
+  },
+  "advanced_settings": {
+    "message": "উন্নত সেটিংস"
+  },
+  "secondary_background": {
+    "message": "গ্রেডিয়েন্টের শেষ রং"
+  },
+  "back_button": {
+    "message": "ফিরে যান"
+  },
+  "case_auto": {
+    "message": "বাক্যের বড় ও ছোট হাতের অক্ষর মেলান"
+  },
+  "app_version": {
+    "message": "সংস্করণ"
+  },
+  "theme_custom": {
+    "message": "কাস্টম"
+  },
+  "remove_entry": {
+    "message": "এন্ট্রি সরান"
+  },
   "short_description": {
     "message": "ওয়েব পেজে টেক্সট সহজে অনুবাদ করুন"
   },
@@ -534,7 +747,7 @@
     "message": "৬টি কণ্ঠস্বরের পছন্দ সহ AI-ভিত্তিক মানুষের মতো টেক্সট-টু-স্পীচ ({ $provider } দ্বারা চালিত)"
   },
   "pro_version_ai_summarize_feature": {
-    "message": "যেকোনো পাঠ্যকে একটি সংক্ষিপ্ত সারাংশে পরিণত করুন (দ্রুত শেখার এবং বোঝার প্রচার করে)"
+    "message": "দীর্ঘ লেখার মূল বিষয়গুলো নিজের ভাষায় পড়ুন।"
   },
   "pro_upgrade_button_label": {
     "message": "PRO তে আপগ্রেড করুন"
