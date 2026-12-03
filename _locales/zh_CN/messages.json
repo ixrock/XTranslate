@@ -26,8 +26,8 @@
   "always_local_files": {
     "message": "始终将本地文件翻译为{ $lang }"
   },
-  "more_actions": {
-    "message": "更多操作"
+  "popup_tts_tooltip": {
+    "message": "朗读原文。按住 { $modifier } 并点击可朗读译文。"
   },
   "card_shadow": {
     "message": "卡片阴影"

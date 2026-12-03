@@ -26,8 +26,8 @@
   "always_local_files": {
     "message": "로컬 파일 항상 번역 (대상 언어: { $lang })"
   },
-  "more_actions": {
-    "message": "추가 작업"
+  "popup_tts_tooltip": {
+    "message": "원문 듣기. 번역문을 들으려면 { $modifier } 키를 누른 채 클릭하세요."
   },
   "card_shadow": {
     "message": "카드 그림자"

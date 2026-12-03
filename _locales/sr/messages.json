@@ -26,8 +26,8 @@
   "always_local_files": {
     "message": "Uvek prevodi lokalne datoteke na { $lang }"
   },
-  "more_actions": {
-    "message": "Još radnji"
+  "popup_tts_tooltip": {
+    "message": "Poslušajte original. Za prevod držite taster { $modifier } i kliknite."
   },
   "card_shadow": {
     "message": "Senka kartice"

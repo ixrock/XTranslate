@@ -26,8 +26,8 @@
   "always_local_files": {
     "message": "Vždy prekladať lokálne súbory (cieľový jazyk: { $lang })"
   },
-  "more_actions": {
-    "message": "Ďalšie akcie"
+  "popup_tts_tooltip": {
+    "message": "Vypočuť si originál. Ak si chcete vypočuť preklad, podržte { $modifier } a kliknite."
   },
   "card_shadow": {
     "message": "Tieň karty"
