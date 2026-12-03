@@ -232,9 +232,9 @@ export class Popup extends React.Component<PopupProps> {
     return (
       <div className={styles.providerSelect} id={providerIconTooltipId}>
         <Icon
-          small interactive
+          interactive
           svg={providerName}
-          className={styles.providerSelectIcon}
+          className={styles.icon}
         />
         <Tooltip
           following
@@ -317,18 +317,14 @@ export class Popup extends React.Component<PopupProps> {
   }
 
   renderResult(): React.ReactNode {
-    if (!this.translation) return;
-    let { translation, transcription, dictionary = [], vendor, langFrom, langTo, langDetected } = this.translation;
-    if (langDetected) langFrom = langDetected;
+    const result = this.translation;
+    if (!result) return;
+    const { translation, transcription, dictionary = [], vendor, langTo } = result;
+    const originalText = result.originalText ?? this.props.lastParams?.text;
+    const langFrom = result.langDetected || result.langFrom;
 
     const translator = getTranslator(vendor);
     const directionResults = isRTL(langTo) ? "rtl" : "ltr";
-    const longText = (this.translation.originalText?.length ?? 0) >= 280;
-    const trial = this.renderFreeTrialActionsOrUpgradeToProSuggestion();
-    const reader = !this.props.previewMode && (<Icon material="open_in_new" small className={styles.icon} aria-label={getMessage("open_in_window")} tooltip={getMessage("open_in_window")} onClick={() => void openTranslationWindow({
-              params: { page: "translate", from: langFrom, to: langTo, provider: vendor, text: this.translation.originalText },
-              translation: this.translation, summary: this.props.summarized,
-            })}/>);
 
     return (
       <div className={styles.translationResult} style={this.resultStyles}>
@@ -338,48 +334,65 @@ export class Popup extends React.Component<PopupProps> {
             {transcription ? <i className={styles.transcription}>{" "}[{transcription}]</i> : null}
           </div>
           <div className={styles.icons}>
-            {this.settings.showTextToSpeechIcon && <Icon className={styles.icon} material={materialIcons.ttsPlay} size={24}
-              aria-label={getMessage("listen_translation")} tooltip={getMessage("listen_translation")} disabled={this.props.previewMode}
-              onClick={() => void translator.speak(translation, langTo)}/>}
-            {longText && this.renderSummarizeIcon()}
+            {this.settings.showTextToSpeechIcon && (
+              <Icon
+                className={styles.icon}
+                material={materialIcons.ttsPlay}
+                disabled={this.props.previewMode}
+                tooltip={getMessage("popup_tts_tooltip", { modifier: navigator.platform.includes("Mac") ? "Cmd" : "Ctrl" })}
+                onClick={evt => {
+                  if (evt.metaKey || evt.ctrlKey) {
+                    void translator.speak(translation, langTo);
+                  } else {
+                    void translator.speak(originalText, langFrom);
+                  }
+                }}
+              />
+            )}
+            {this.renderSummarizeIcon()}
             {this.renderSaveToFavoritesIcon()}
-            {this.renderCopyTranslationIcon(this.translation)}
+            {this.renderCopyTranslationIcon(result)}
             {this.renderProviderSelectIcon()}
-            {longText && reader}
-            {(this.props.previewMode || !longText || trial || this.settings.showTextToSpeechIcon) && <details className={styles.moreActions}>
-              <summary aria-label={getMessage("more_actions")} title={getMessage("more_actions")}><Icon small material="more_horiz"/></summary>
-              <div className={styles.additionalActions}>
-                {this.settings.showTextToSpeechIcon && <button type="button" disabled={this.props.previewMode}
-                  onClick={() => void translator.speak(this.translation.originalText, langFrom)}>{getMessage("listen_original")}</button>}
-                {!longText && this.settings.showPopupSummarizeIcon && <button type="button" onClick={this.props.summarize} disabled={this.props.isSummarizing}>{getMessage("summarize_button")} · Pro</button>}
-                {!longText && reader}
-                {trial}
-              </div>
-            </details>}
+            {!this.props.previewMode && (
+              <Icon
+                material="open_in_new"
+                className={styles.icon}
+                tooltip={getMessage("open_in_window")}
+                onClick={() => void openTranslationWindow({
+                  params: { page: "translate", from: langFrom, to: langTo, provider: vendor, text: originalText },
+                  translation: result, summary: this.props.summarized,
+                })}
+              />
+            )}
           </div>
         </div>
-        {dictionary.length > 0 && <details><summary>{getMessage("dictionary_title")}</summary>{dictionary.map(({ wordType, meanings }) =>
-          <div key={wordType} className={styles.dictionary} style={{ direction: directionResults }}>
-            <div className={styles.wordType}>{wordType}</div>
-            <div className={styles.wordMeanings}>
-              {meanings.map((meaning, i, list) => {
-                const translation = meaning.translation.join(", ");
-                const examples: React.ReactNode = meaning.examples?.map((example, i) => <div key={i}>{example.join(" - ")}</div>);
-                return (
-                  <React.Fragment key={i}>
-                    {meaning.word && <div className={styles.dictWord}>{meaning.word}</div>}
-                    {translation && (
-                      <div className={styles.dictTranslation}>
-                        {translation}{" "}
-                        {examples && <Icon small material="info_outline" tooltip={examples}/>}
-                      </div>
-                    )}
-                  </React.Fragment>
-                )
-              })}
-            </div>
-          </div>
-        )}</details>}
+        {dictionary.length > 0 && (
+          <section>
+            <strong>{getMessage("dictionary_title")}</strong>
+            {dictionary.map(({ wordType, meanings }) =>
+              <div key={wordType} className={styles.dictionary} style={{ direction: directionResults }}>
+                <div className={styles.wordType}>{wordType}</div>
+                <div className={styles.wordMeanings}>
+                  {meanings.map((meaning, i) => {
+                    const translation = meaning.translation.join(", ");
+                    const examples = meaning.examples?.map((example, i) => <div key={i}>{example.join(" - ")}</div>);
+                    return (
+                      <React.Fragment key={i}>
+                        {meaning.word && <div className={styles.dictWord}>{meaning.word}</div>}
+                        {translation && (
+                          <div className={styles.dictTranslation}>
+                            {translation}{" "}
+                            {examples && <Icon small material="info_outline" tooltip={examples}/>}
+                          </div>
+                        )}
+                      </React.Fragment>
+                    )
+                  })}
+                </div>
+              </div>
+            )}
+          </section>
+        )}
         {this.renderSummarized()}
         {this.props.showSummaryExample && <SummaryExample/>}
         {this.props.isSummarizing && <Icon svg="spinner"/>}
@@ -393,6 +406,7 @@ export class Popup extends React.Component<PopupProps> {
             </div>
           )
         }
+        {this.renderFreeTrialActionsOrUpgradeToProSuggestion()}
       </div>
     );
   }

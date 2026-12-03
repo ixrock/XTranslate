@@ -26,8 +26,8 @@
   "always_local_files": {
     "message": "ローカルファイルを常に{ $lang }に翻訳"
   },
-  "more_actions": {
-    "message": "その他の操作"
+  "popup_tts_tooltip": {
+    "message": "原文を読み上げます。{ $modifier } キーを押しながらクリックすると訳文を読み上げます。"
   },
   "card_shadow": {
     "message": "カードの影"

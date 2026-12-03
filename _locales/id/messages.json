@@ -26,8 +26,8 @@
   "always_local_files": {
     "message": "Selalu terjemahkan berkas lokal ke { $lang }"
   },
-  "more_actions": {
-    "message": "Tindakan lainnya"
+  "popup_tts_tooltip": {
+    "message": "Dengarkan teks asli. Tahan { $modifier } sambil mengeklik untuk mendengarkan terjemahannya."
   },
   "card_shadow": {
     "message": "Bayangan kartu"

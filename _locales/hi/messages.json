@@ -26,8 +26,8 @@
   "always_local_files": {
     "message": "स्थानीय फ़ाइलों का हमेशा { $lang } में अनुवाद करें"
   },
-  "more_actions": {
-    "message": "अन्य कार्रवाइयाँ"
+  "popup_tts_tooltip": {
+    "message": "मूल पाठ सुनें। अनुवाद सुनने के लिए { $modifier } दबाकर क्लिक करें।"
   },
   "card_shadow": {
     "message": "कार्ड की छाया"

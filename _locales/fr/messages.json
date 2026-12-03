@@ -26,8 +26,8 @@
   "always_local_files": {
     "message": "Toujours traduire les fichiers locaux en { $lang }"
   },
-  "more_actions": {
-    "message": "Autres actions"
+  "popup_tts_tooltip": {
+    "message": "Écouter le texte original. Pour écouter la traduction, cliquez en maintenant { $modifier } enfoncée."
   },
   "card_shadow": {
     "message": "Ombre de la carte"

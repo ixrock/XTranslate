@@ -26,8 +26,8 @@
   "always_local_files": {
     "message": "Yerel dosyaları her zaman { $lang } diline çevir"
   },
-  "more_actions": {
-    "message": "Diğer işlemler"
+  "popup_tts_tooltip": {
+    "message": "Özgün metni dinle. Çeviriyi dinlemek için { $modifier } tuşunu basılı tutarak tıkla."
   },
   "card_shadow": {
     "message": "Kart gölgesi"

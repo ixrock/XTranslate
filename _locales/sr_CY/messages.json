@@ -26,8 +26,8 @@
   "always_local_files": {
     "message": "Увек преводи локалне датотеке на { $lang }"
   },
-  "more_actions": {
-    "message": "Још радњи"
+  "popup_tts_tooltip": {
+    "message": "Послушајте оригинал. За превод држите тастер { $modifier } и кликните."
   },
   "card_shadow": {
     "message": "Сенка картице"

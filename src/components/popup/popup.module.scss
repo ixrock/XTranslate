@@ -18,21 +18,16 @@
   .transcription { font-weight: normal; }
   .icons { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .35em; }
   .icon, .providerSelect { cursor: pointer; color: inherit; }
-  .icon { --icon-size: 1.15em; box-sizing: content-box; width: 1em; height: 1em; padding: .15em; }
+  .icon { --icon-size: 24px; box-sizing: content-box; padding: .15em; }
   a { color: inherit; }
-  summary { cursor: pointer; font-size: .86em; }
   .dictionary { margin-block: .35em; }
   .wordType { font-weight: bold; }
   .wordMeanings { display: grid; grid-template-columns: auto 1fr; gap: 0 .6em; }
   .dictWord { font-style: italic; } .dictTranslation { font-size: .88em; }
   .providerSelect { position: relative; display: inline-flex; }
-  .providerSelectIcon { --icon-size: 1.1em; }
+  // Provider logos fill their SVG viewBox. Match the inset of the Material glyphs.
+  .providerSelect svg { box-sizing: border-box; padding: 2px; }
   .providerSelect select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
-  .moreActions summary { display: grid; place-items: center; list-style: none; }
-  .moreActions summary::-webkit-details-marker { display: none; }
-  .moreActions[open] { flex-basis: 100%; }
-  .additionalActions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5em; }
-  .additionalActions button { background: transparent; color: inherit; font: inherit; cursor: pointer; border: 0; }
   .freeTrialDemo { font-size: .85em; }
   .freeTrialExhausted, .aiFeatureDetails, .translationError { white-space: pre-line; }
   .freeTrialExhausted { position: relative; } .closeIcon { float: inline-end; }

@@ -26,8 +26,8 @@
   "always_local_files": {
     "message": "Luôn dịch tệp cục bộ sang { $lang }"
   },
-  "more_actions": {
-    "message": "Thao tác khác"
+  "popup_tts_tooltip": {
+    "message": "Nghe văn bản gốc. Để nghe bản dịch, hãy giữ phím { $modifier } rồi nhấp chuột."
   },
   "card_shadow": {
     "message": "Bóng thẻ"
