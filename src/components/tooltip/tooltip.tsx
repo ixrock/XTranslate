@@ -88,26 +88,14 @@ export class Tooltip extends React.Component<TooltipProps> {
       return;
     }
 
-    var offset = 10;
-    var viewportWidth = this.anchorElem.ownerDocument.documentElement.clientWidth;
-    var viewportHeight = this.anchorElem.ownerDocument.documentElement.clientHeight;
-
-    var style = this.elem.style;
-    var { x = 0, y = 0 } = this.lastMousePos;
-    style.left = x + offset + "px"
-    style.top = y + offset + "px"
-
-    // correct position if not fitting to viewport
-    var { right, bottom, width, height } = this.elem.getBoundingClientRect();
-    var leftMirrorPos = x - width - offset;
-    var topMirrorPos = y - height - offset;
-
-    if (right > viewportWidth && leftMirrorPos > 0) {
-      style.left = leftMirrorPos + "px"
-    }
-    if (bottom > viewportHeight) {
-      style.top = topMirrorPos + "px";
-    }
+    const offset = 10;
+    const viewport = this.elem.ownerDocument.documentElement;
+    const { x, y } = this.lastMousePos;
+    const { width, height } = this.elem.getBoundingClientRect();
+    const left = x + width + offset <= viewport.clientWidth ? x + offset : x - width - offset;
+    const top = y + height + offset <= viewport.clientHeight ? y + offset : y - height - offset;
+    this.elem.style.left = Math.max(0, left) + "px";
+    this.elem.style.top = Math.max(0, top) + "px";
   });
 
   bindRef(elem: HTMLElement) {

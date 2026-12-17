@@ -15,6 +15,9 @@
 
   &.following {
     position: fixed;
+    width: max-content;
+    max-width: calc(100vw - 20px);
+    overflow-wrap: anywhere;
   }
 
   &.nowrap {
