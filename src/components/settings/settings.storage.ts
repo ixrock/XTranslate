@@ -44,7 +44,7 @@ export const settingsStorage = createStorage("settings", {
     showPopupOnClickBySelection: false,
     showPopupOnDoubleClick: true,
     showPopupOnHotkey: true,
-    showTranslatedFrom: true,
+    showTranslatedFrom: false,
     showPopupAdvancedCustomization: false,
     showPopupSummarizeIcon: true,
     rememberLastText: false,

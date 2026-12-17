@@ -27,11 +27,25 @@ function flag(key: Flag, label: LocalizationKey, advanced = false): Setting {
     <input id={id} type="checkbox" checked={settingsStore.data[key]} onChange={evt => settingsStore.data[key] = evt.target.checked}/> };
 }
 
-function numberField(key: "textInputTranslateDelayMs" | "safeTranslationLimit" | "historyPageSize", label: LocalizationKey, min = 0): Setting {
-  return { id: key, label, control: id =>
-    <input id={id} type="number" min={min} max={key === "historyPageSize" ? 100000 : undefined} value={settingsStore.data[key]} onChange={evt => {
-      if (evt.target.validity.valid && Number.isFinite(evt.target.valueAsNumber)) settingsStore.data[key] = evt.target.valueAsNumber;
-    }}/> };
+type NumberKey = "textInputTranslateDelayMs" | "safeTranslationLimit" | "historyPageSize";
+
+const NumberSetting = observer(({ id, field, min }: { id: string; field: NumberKey; min: number }) => {
+  const [draft, setDraft] = React.useState<string>();
+  return <input id={id} type="number" min={min} max={field === "historyPageSize" ? 100000 : undefined}
+    step={field === "textInputTranslateDelayMs" ? 100 : 1}
+    value={draft ?? settingsStore.data[field]} onBlur={() => setDraft(undefined)} onChange={({ target }) => {
+      if (target.validity.valid && Number.isFinite(target.valueAsNumber)) {
+        settingsStore.data[field] = target.valueAsNumber;
+        setDraft(undefined);
+      } else {
+        // Keep partial input while typing a value that satisfies the step or minimum.
+        setDraft(target.value);
+      }
+    }}/>;
+});
+
+function numberField(key: NumberKey, label: LocalizationKey, min = 0): Setting {
+  return { id: key, label, control: id => <NumberSetting id={id} field={key} min={min}/> };
 }
 
 function language(field: "source" | "target" | "reverse", page = false): Setting {

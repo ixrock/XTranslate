@@ -232,7 +232,6 @@ export class Popup extends React.Component<PopupProps> {
     return (
       <div className={styles.providerSelect} id={providerIconTooltipId}>
         <Icon
-          interactive
           svg={providerName}
           className={styles.icon}
         />
@@ -285,14 +284,14 @@ export class Popup extends React.Component<PopupProps> {
           </div>
         )}
         {!finished && !aiDemoTranslation && (
-          <>
+          <div className={styles.aiSuggestion}>
             <span>{getMessage("pro_self_improve_with_ai_suggestion")}</span>
             <Button
               outline
               label={getMessage("pro_self_improve_with_ai_action_label")}
               onClick={aiDemoTranslationRequest}
             />
-          </>
+          </div>
         )}
         {finished && (
           <div className={styles.freeTrialExhausted}>

@@ -17,13 +17,13 @@ export const cardColors = {
 
 export const themeStorage = createStorage("theme", {
   area: "sync",
-  migrations: [data => ({ borderRadius: 5, borderWidth: 2, fontSize: 15, ...data, palette: data.palette ?? "custom" })],
+  migrations: [data => ({ borderRadius: 5, borderWidth: 2, ...data, palette: data.palette ?? "custom" })],
   defaultValue: {
     palette: "auto" as CardPalette,
     bgcMain: "#000" as Color,
     bgcSecondary: { r: 98, g: 101, b: 101, a: .95 } as Color,
     bgcLinear: true,
-    fontSize: 16,
+    fontSize: 14,
     fontFamily: "Open Sans",
     textColor: { r: 255, g: 255, b: 255, a: .85 } as Color,
     textShadowRadius: 0,
